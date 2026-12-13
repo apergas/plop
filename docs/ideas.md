@@ -10,19 +10,9 @@ La idea del juego, su arquitectura y la preparación ya están en el [spec de la
 - **La música al abrir la web.** El navegador no deja sonar nada hasta el primer toque, así que la melodía del título puede empezar de golpe, sin su entrada suave. Si se nota, empezarla con el primer toque.
 - **El tirón al crear la música.** Cada melodía se genera una vez (unos 100 ms en el ordenador); en un móvil lento podría notarse al abrir el título o la primera partida. Si se nota, prepararla antes.
 
-## 2026-12-13 · Los evolutivos del usuario: 0.5.0, 0.6.0 y 0.7.0
+## 2026-12-13 · Los evolutivos del usuario: 0.6.0 y 0.7.0
 
-El usuario diseñó cuatro evolutivos; se repartieron en cuatro versiones. La primera, «más jugoso», ya es la [0.4.0](legacy/specs/2026-12-13-version-0-4-0-design.md). Estas son las otras tres, con lo que se propuso y lo que queda por decidir.
-
-### 0.5.0 · La habitación (la historia del niño)
-
-El juego es la colección de un niño. Choca con la dirección de ahora (un tarro mágico, fondo morado, motas de luz), así que se propone unirlas:
-
-- **La habitación del niño, de noche.** El morado se queda (es de noche); se añaden una ventana con la luna (el Lobo «aúlla a la tapa del tarro como si fuera la luna»), una estantería o un escritorio. Todo low-poly hecho en código, como las criaturas: sin texturas.
-- **Las criaturas son bichos que el niño ha cazado,** no canicas: así sus textos del bestiario siguen teniendo sentido.
-- **Un tarro de cristal de verdad:** brillos (tiras claras) y una tapa, con mallas; nada de shaders que la web no aguante.
-- **El Bestiario como álbum de cromos:** número de cromo, cartas algo torcidas, las que faltan en silueta (el modo silueta ya existe), colores de papel como tokens nuevos de `design/tokens.json`. Quizá cambiar de nombre a «Álbum».
-- **Por decidir:** ¿el niño se llega a ver o se nombra? ¿Cambian los textos del bestiario?
+El usuario diseñó cuatro evolutivos; se repartieron en cuatro versiones. La primera, «más jugoso», ya es la [0.4.0](legacy/specs/2026-12-13-version-0-4-0-design.md), y la segunda, «la habitación», la [0.5.0](specs/2026-12-13-version-0-5-0-design.md). Estas son las otras dos, con lo que se propuso y lo que queda por decidir.
 
 ### 0.6.0 · Poderes
 
