@@ -7,8 +7,10 @@ class_name SfxLibrary extends RefCounted
 ## end, slid linearly; for noise, how many new random values per second), "time" (seconds),
 ## "volume", "decay" (power of the fade-out: 1 is linear, higher fades sooner) and optional
 ## "notes" (pitches played one after the other, each "time" long, instead of the slide). The
-## «¡plop!» of a merge has one effect per level made (plop_id()): the bigger the creature, the
-## lower it sounds. build() caches each stream.
+## «¡plop!» of a merge has one effect per level made (plop_id()) and the «clack» of a knock one
+## per level of the creature (clack_id()): the bigger the creature, the lower they sound. The coin
+## of each spark reaching the score (coin_id()) climbs a little with each one. build() caches each
+## stream.
 
 const CURSOR := "cursor"
 const ACCEPT := "accept"
@@ -18,6 +20,8 @@ const PRIZE := "prize"
 const LOSE := "lose"
 const SWAP := "swap"
 const BREAK := "break"
+const EARN := "earn"
+const WHOOSH := "whoosh"
 const RATE := 22050
 const NOISE_SEED := 4321
 ## Samples of fade-in at the start of every sound (no click).
@@ -26,6 +30,14 @@ const FADE_IN := 40
 const PLOP_BASE_HZ := 760.0
 const PLOP_STEP := 0.84
 const PLOP_PREFIX := "plop_"
+## The clack of a level-1 creature; each level up is PLOP_STEP times lower.
+const CLACK_BASE_HZ := 1500.0
+const CLACK_PREFIX := "clack_"
+## The coin of the first spark; each next one is COIN_STEP times higher.
+const COIN_LOW_HZ := 987.77
+const COIN_HIGH_HZ := 1318.51
+const COIN_STEP := 1.06
+const COIN_PREFIX := "coin_"
 const SOUNDS := {
 	CURSOR: {"wave": "square", "from": 880.0, "to": 880.0, "time": 0.04, "volume": 0.25,
 		"decay": 1.0},
@@ -48,6 +60,12 @@ const SOUNDS := {
 	# Romper: a dry burst of noise, falling.
 	BREAK: {"wave": "noise", "from": 3000.0, "to": 600.0, "time": 0.18, "volume": 0.35,
 		"decay": 1.5},
+	# A help earns a charge: a bright ding, brighter and longer than a coin.
+	EARN: {"wave": "triangle", "notes": [1318.51, 2637.02], "time": 0.08, "volume": 0.4,
+		"decay": 0.6},
+	# Two dragons take off: noise rising.
+	WHOOSH: {"wave": "noise", "from": 500.0, "to": 5000.0, "time": 0.55, "volume": 0.3,
+		"decay": 0.7},
 }
 
 static var _cache := {}
@@ -56,6 +74,16 @@ static var _cache := {}
 ## The plop of a merge that makes a creature of level.
 static func plop_id(level: int) -> String:
 	return "%s%d" % [PLOP_PREFIX, level]
+
+
+## The clack of a creature of level knocking.
+static func clack_id(level: int) -> String:
+	return "%s%d" % [CLACK_PREFIX, level]
+
+
+## The coin of the spark number index (from 0) reaching the score.
+static func coin_id(index: int) -> String:
+	return "%s%d" % [COIN_PREFIX, index]
 
 
 ## Drops the cached streams, so none is left at exit (AudioDirector._exit_tree()).
@@ -92,13 +120,23 @@ static func to_stream(samples: PackedFloat32Array, rate := RATE) -> AudioStreamW
 	return stream
 
 
-## The parameters of id: a plop is made for its level, the rest are in SOUNDS.
+## The parameters of id: a plop, a clack and a coin are made for their number, the rest are in
+## SOUNDS.
 static func _sound(id: String) -> Dictionary:
 	if id.begins_with(PLOP_PREFIX):
 		var level := id.trim_prefix(PLOP_PREFIX).to_int()
 		var base := PLOP_BASE_HZ * pow(PLOP_STEP, level - 2)
 		return {"wave": "triangle", "from": base * 0.7, "to": base * 1.5,
 			"time": 0.08 + 0.012 * level, "volume": 0.5, "decay": 1.6}
+	if id.begins_with(CLACK_PREFIX):
+		var size := id.trim_prefix(CLACK_PREFIX).to_int()
+		var pitch := CLACK_BASE_HZ * pow(PLOP_STEP, size - 1)
+		return {"wave": "triangle", "from": pitch, "to": pitch * 0.6, "time": 0.035,
+			"volume": 0.45, "decay": 3.0}
+	if id.begins_with(COIN_PREFIX):
+		var step := pow(COIN_STEP, id.trim_prefix(COIN_PREFIX).to_int())
+		return {"wave": "square", "notes": [COIN_LOW_HZ * step, COIN_HIGH_HZ * step],
+			"time": 0.045, "volume": 0.2, "decay": 1.0}
 	return SOUNDS[id]
 
 

@@ -12,7 +12,7 @@ class_name AudioDirector extends Node
 
 const CROSSFADE := 0.5
 const MUSIC_PLAYERS := 3
-const SFX_PLAYERS := 6
+const SFX_PLAYERS := 10
 
 var music_volume := GameOptions.DEFAULT_MUSIC
 var sfx_volume := GameOptions.DEFAULT_SFX
@@ -77,11 +77,12 @@ func play_music(id: String) -> void:
 	_fade.chain().tween_callback(_stop_others.bind(new))
 
 
-func play_sfx(id: String) -> void:
+## An effect, volume_db louder or softer than the effects' volume (the clacks: Impact).
+func play_sfx(id: String, volume_db := 0.0) -> void:
 	var player := _sfx[_next_sfx]
 	_next_sfx = (_next_sfx + 1) % SFX_PLAYERS
 	player.stream = SfxLibrary.build(id)
-	player.volume_linear = 0.0 if _muted else sfx_volume
+	player.volume_linear = 0.0 if _muted else sfx_volume * db_to_linear(volume_db)
 	_start(player)
 
 
