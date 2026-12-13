@@ -17,7 +17,7 @@ Viene de los evolutivos que el usuario diseñó el 2026-12-13 (la 0.4.0 fue el p
 | ¿Qué entra? | Las cuatro partes juntas: la habitación, el tarro de cristal, las notas del niño y el álbum |
 | ¿Se ve al niño? ¿Tiene nombre? | **No.** Se nota por sus cosas: la habitación, sus notas y su álbum. Así no hay que modelar una persona y deja sitio a quien juega |
 | ¿Dónde se ve la habitación? | **Alrededor del tarro** (el boceto A): una ventana con la luna arriba a la izquierda, una estantería arriba a la derecha y el escritorio debajo. El fondo del tarro sigue oscuro como ahora, para que las criaturas se lean igual de bien |
-| ¿Y la tapa? | El tarro está **abierto** (las criaturas caen desde arriba). La tapa está tumbada en el escritorio y asoma por detrás del tarro, a la derecha |
+| ¿Y la tapa? | El tarro está **abierto** (las criaturas caen desde arriba). La tapa está de pie en la estantería, junto a los libros |
 | ¿Cambian los textos de las criaturas? | **Sí:** pasan a ser notas del niño, en primera persona (dónde lo cazó, qué hace) |
 | ¿El Bestiario cambia de nombre? | **Sí: «Álbum».** El botón del título y la ventana |
 | ¿Cómo es el álbum? | **Huecos numerados** (el boceto C): una página con un hueco impreso para cada cromo, con su número y la silueta; los conseguidos van pegados encima, un poco torcidos. El título cuenta cuántos llevas («3 de 8») |
@@ -38,7 +38,7 @@ Viene de los evolutivos que el usuario diseñó el 2026-12-13 (la 0.4.0 fue el p
 
 - **Brillos:** dos tiras verticales claras y casi transparentes en el cristal de delante, cerca del borde izquierdo (una ancha y otra fina), como reflejos de la ventana. Van delante de las criaturas pero son tan suaves que no las tapan; no reciben toques.
 - **La boca:** un reborde algo más grueso arriba del tarro, del color del marco, para que se lea que está abierto.
-- **La tapa:** un disco metálico tumbado en el escritorio, detrás del tarro, que asoma por su lado derecho.
+- **La tapa:** un disco metálico de pie en la estantería, apoyado en los libros.
 - **El fondo del tarro** (`jar-back`) no cambia: oscuro y algo translúcido.
 - **La física no cambia:** las paredes invisibles, el suelo y `JarSpec` siguen igual; todo lo nuevo es dibujo.
 

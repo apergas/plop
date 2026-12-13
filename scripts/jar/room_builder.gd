@@ -1,7 +1,7 @@
 class_name RoomBuilder extends RefCounted
 ## Constructor: static; builds the boy's room around the jar, at night, and keeps no state: the
 ## desk the jar stands on, the window with the moon and its stars (up on the left), the shelf with
-## its books (up on the right) and the jar's lid lying on the desk behind it. Every piece is an
+## its books (up on the right) and the jar's lid standing by them. Every piece is an
 ## unshaded mesh in a dim room-* token, between the wall (JarBuilder.BACKDROP_Z) and the jar's
 ## back (JarBuilder.BACK_Z), so the creatures and the HUD always read over it. Metres of the jar:
 ## the floor at y 0. JarBuilder.backdrop() calls room().
@@ -32,18 +32,16 @@ const BOOKS: Array[Vector3] = [Vector3(0.26, 0.82, 0.0), Vector3(0.2, 0.7, 0.0),
 	Vector3(0.3, 0.9, 0.0), Vector3(0.22, 0.62, 0.0), Vector3(0.28, 0.78, 14.0)]
 const BOOK_GAP := 0.04
 const BOOK_COLORS: Array[StringName] = [&"room-book-1", &"room-book-2", &"room-book-3"]
-## The lid, lying on the desk behind the jar; from the front, a band that peeks out on the right.
-const LID_AT := 3.5
-const LID_SIZE := Vector2(1.7, 0.22)
-const LID_Z := -2.4
+## The lid, a disc seen head on, standing on the shelf right of the books, leaning on them.
+const LID_AT := Vector2(3.2, 0.0)
+const LID_RADIUS := 0.4
+const LID_TILT := -8.0
 
 
 static func room(root: Node3D) -> void:
 	_desk(root)
 	_window(root)
 	_shelf(root)
-	root.add_child(_box(LID_SIZE, Vector3(LID_AT, DESK_TOP + LID_SIZE.y / 2.0, LID_Z),
-		&"room-lid"))
 
 
 static func _desk(root: Node3D) -> void:
@@ -80,8 +78,15 @@ static func _shelf(root: Node3D) -> void:
 			Vector3(x + book.x / 2.0, top + book.y / 2.0, SHELF_Z + 0.02),
 			BOOK_COLORS[i % BOOK_COLORS.size()])
 		node.rotation_degrees.z = book.z
+		if book.z != 0.0:
+			node.position.z += 0.005
 		root.add_child(node)
 		x += book.x + BOOK_GAP
+	var lid := Node3D.new()
+	lid.position = Vector3(LID_AT.x, top + LID_RADIUS, SHELF_Z + 0.03)
+	lid.rotation_degrees.z = LID_TILT
+	lid.add_child(_disc(LID_RADIUS, Vector3.ZERO, &"room-lid"))
+	root.add_child(lid)
 
 
 ## A flat box of size (width × height) facing the camera, unshaded in the token's colour.
