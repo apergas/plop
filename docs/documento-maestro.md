@@ -20,10 +20,10 @@ Lo que se ha hecho y lo que queda por hacer en *¡Plop!*. Una fila por versión 
 | 0.2.0 · M-13 | Pulido de la 0.1.0: la línea de puntería, las alas, la pausa detrás de Opciones | hecho |
 | 0.3.0 · M-14 | Las ayudas Romper y Cambiar, ganadas jugando y guardadas con el tarro ([spec](legacy/specs/2026-11-16-version-0-3-0-design.md) · [plan](legacy/plans/2026-11-16-version-0-3-0.md)) | hecho |
 | 0.3.0 · M-15 | Música sintetizada en código para el título y el tarro, con su volumen en Opciones | hecho |
-| 0.4.0 · M-16 | La fusión épica de los Dragones: vuelo, fuego y temblor ([spec](specs/2026-12-13-version-0-4-0-design.md) · [plan](plans/2026-12-13-version-0-4-0.md)) | plan |
-| 0.4.0 · M-17 | Los puntos viajeros hasta el marcador | plan |
-| 0.4.0 · M-18 | Criaturas de juguete: achatarse y sonar al chocar | plan |
-| 0.4.0 · M-19 | Romper y Cambiar enseñan su carga y avisan al ganarla | plan |
+| 0.4.0 · M-16 | La fusión épica de los Dragones: vuelo, fuego y temblor ([spec](legacy/specs/2026-12-13-version-0-4-0-design.md) · [plan](legacy/plans/2026-12-13-version-0-4-0.md)) | hecho |
+| 0.4.0 · M-17 | Los puntos viajeros hasta el marcador | hecho |
+| 0.4.0 · M-18 | Criaturas de juguete: achatarse y sonar al chocar | hecho |
+| 0.4.0 · M-19 | Romper y Cambiar enseñan su carga y avisan al ganarla | hecho |
 | 0.5.0 | La habitación: la historia del niño, el tarro de cristal y el álbum de cromos ([ideas](ideas.md)) | idea |
 | 0.6.0 | Poderes: el Imán y las habilidades de las criaturas ([ideas](ideas.md)) | idea |
 | 0.7.0 | Legendarias: las criaturas 9 y 10, Coloso y Albor ([ideas](ideas.md)) | idea |

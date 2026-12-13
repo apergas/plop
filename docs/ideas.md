@@ -12,7 +12,7 @@ La idea del juego, su arquitectura y la preparación ya están en el [spec de la
 
 ## 2026-12-13 · Los evolutivos del usuario: 0.5.0, 0.6.0 y 0.7.0
 
-El usuario diseñó cuatro evolutivos; se repartieron en cuatro versiones. La primera, «más jugoso», ya es la [0.4.0](specs/2026-12-13-version-0-4-0-design.md). Estas son las otras tres, con lo que se propuso y lo que queda por decidir.
+El usuario diseñó cuatro evolutivos; se repartieron en cuatro versiones. La primera, «más jugoso», ya es la [0.4.0](legacy/specs/2026-12-13-version-0-4-0-design.md). Estas son las otras tres, con lo que se propuso y lo que queda por decidir.
 
 ### 0.5.0 · La habitación (la historia del niño)
 

@@ -40,6 +40,7 @@ Physics is not exactly the same between runs, even with `--seed`: read the balan
   ```
   {"version": 2, "best_score": 900, "discovered": ["gota", "slime_verde", "slime_azul", "seta"], "options": {}, "round": {"score": 340, "combo": 0, "max_level": 4, "since_merge": 1.0, "current": 2, "next": 1, "can_drop": true, "wait_left": 0.0, "aim_x": 0.0, "danger_time": 0.0, "elapsed": 42.0, "rng_state": "12345", "creatures": [{"level": 4, "x": -2.0, "y": 0.66, "angle": 0.0, "vx": 0.0, "vy": 0.0, "spin": 0.0, "age": 30.0}, {"level": 3, "x": 0.5, "y": 0.52, "angle": 0.4, "vx": 0.0, "vy": 0.0, "spin": 0.0, "age": 20.0}, {"level": 1, "x": 2.2, "y": 0.3, "angle": 0.0, "vx": 0.0, "vy": 0.0, "spin": 0.0, "age": 5.0}]}}
   ```
+- **A merge on cue:** the same kept round with two equal creatures touching (e.g. two level-8 at x ±1.45, y 1.48) merges as the game resumes; at `--fixed-fps 30` the game starts about frame 300.
 
 ## Measured
 
@@ -47,3 +48,4 @@ Physics is not exactly the same between runs, even with `--seed`: read the balan
 - 0.2.0 (Task 7), the same run: mean 12876 puntos, most frequent biggest dragon (17 of 20), mean round 2 min 38 s, creature 6 or more in 20 of 20; about 1 min of real time. Nothing of the balance changed since 0.1.0.
 - 0.3.0 (Task 4), with the helps, the same run: mean 12889 puntos, most frequent biggest dragon (15 of 20), mean round 2 min 52 s, creature 6 or more in 20 of 20, helps 3.0 Romper and 7.5 Cambiar a round; about 1 min 20 s of real time. PowerUps START 1, MAX 3, SWAP_EVERY 1000, BREAK_FROM_LEVEL 6.
 - 0.3.0 (Task 7), the same run: mean 13412 puntos, most frequent biggest dragon (20 of 20), mean round 2 min 50 s, creature 6 or more in 20 of 20, helps 3.0 Romper and 9.6 Cambiar a round; about 1 min 18 s of real time. Music renders: `Música: jar (92 ms)` (desktop, one tune). Nothing of the balance changed since Task 4.
+- 0.4.0 (Task 8), the same run: mean 14586 puntos, most frequent biggest dragon (18 of 20), mean round 3 min 3 s, creature 6 or more in 20 of 20, helps 3.0 Romper and 10.7 Cambiar a round; about 2 min 7 s of real time. Music renders: `Música: jar (131 ms)`. Nothing of the balance changed since 0.3.0 (only looks and sounds).

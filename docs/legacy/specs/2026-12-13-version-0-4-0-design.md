@@ -6,7 +6,7 @@ La cuarta versión de *¡Plop!* hace que lo que ya pasa en el tarro se vea y se 
 - las criaturas se achatan y suenan al chocar, como juguetes;
 - Romper y Cambiar enseñan cuánto les falta para cargarse.
 
-**No cambia ninguna regla del juego:** ni los puntos, ni la física, ni el guardado. Cubre M-16 a M-19 del [documento maestro](../documento-maestro.md). Empieza cuando la 0.3.0 está en `develop`.
+**No cambia ninguna regla del juego:** ni los puntos, ni la física, ni el guardado. Cubre M-16 a M-19 del [documento maestro](../../documento-maestro.md). Empieza cuando la 0.3.0 está en `develop`.
 
 Viene de los evolutivos que el usuario diseñó el 2026-12-13. Se repartieron en cuatro versiones:
 - **0.4.0, más jugoso:** este spec.
@@ -14,7 +14,7 @@ Viene de los evolutivos que el usuario diseñó el 2026-12-13. Se repartieron en
 - **0.6.0, poderes:** el Imán y las habilidades de las criaturas.
 - **0.7.0, legendarias:** las criaturas 9 y 10.
 
-Las tres últimas quedan apuntadas en [ideas.md](../ideas.md) con sus dudas.
+Las tres últimas quedan apuntadas en [ideas.md](../../ideas.md) con sus dudas.
 
 ## Decisiones tomadas
 
@@ -178,7 +178,7 @@ Las tres últimas quedan apuntadas en [ideas.md](../ideas.md) con sus dudas.
 
 - Cambiar la física (rebote, fricción) para que se sientan como juguetes: sería una versión de equilibrio.
 - El temblor en otras fusiones.
-- **0.5.0, la habitación; 0.6.0, poderes; 0.7.0, legendarias:** en [ideas.md](../ideas.md).
+- **0.5.0, la habitación; 0.6.0, poderes; 0.7.0, legendarias:** en [ideas.md](../../ideas.md).
 
 ## Verificación
 

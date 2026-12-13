@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 0.4.0 (2026)
+
+- Con el design system v1.0.0.
+- Dos Dragones que se juntan ya no desaparecen sin más: vuelan juntos dejando una estela de fuego y estallan arriba, y la pantalla tiembla. El temblor se quita con la opción «Vibración y temblor» (antes «Vibración»).
+- Las fusiones grandes (del Murciélago en adelante) lanzan chispas que vuelan hasta el marcador; los puntos suben cuando llegan, con un saltito y una moneda.
+- Las criaturas son de juguete: al chocar con fuerza se achatan y vuelven, y suenan con un «clac», más grave cuanto más grandes.
+- Romper y Cambiar enseñan una barra con lo que les falta para la siguiente carga, y brillan con un «¡ding!» al ganarla.
+
 ## 0.3.0 (2026)
 
 - Con el design system v1.0.0.
