@@ -76,6 +76,7 @@ Toda la interfaz se dibuja 1,25 veces más grande que sus tokens (`DisplaySettin
 | `slider-w` | 240 | los deslizadores de volumen (música y efectos) |
 | `hud-combo-top` | 196 | dónde empieza «¡Combo ×n!», sobre la boca del tarro, y la pista de Romper |
 | `power-button-w` × `hud-button` | 176 × 64 | los botones de las ayudas, Romper y Cambiar, en las esquinas de abajo |
+| `power-bar-h` | 6 | la barra de carga de Romper y Cambiar, dentro del botón y bajo su texto: `text-accent` lleno sobre `surface-track` vacío; no sale con 3 cargas ni, en Romper, con el Dragón |
 
 ## Capas
 

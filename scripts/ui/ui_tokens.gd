@@ -103,6 +103,7 @@ const BESTIARY_VIEW := 160
 const SLIDER_W := 240
 const HUD_COMBO_TOP := 196
 const POWER_BUTTON_W := 176
+const POWER_BAR_H := 6
 
 # layer
 const LAYER_HUD := 1

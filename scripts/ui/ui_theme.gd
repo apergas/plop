@@ -1,11 +1,11 @@
 class_name UiTheme extends DsTheme
 ## Constructor: static; the game's theme: the design system core's DsTheme plus the game's own
-## part (the points, the combo and the logo labels) and its big buttons. Its only state is
-## DsTheme's: the fonts and the theme applied, and DsTheme.touch, which it writes. The screens
-## call everything through UiTheme (UiTheme.big_button(), UiTheme.CAPTION...): the generic
-## part comes from DsTheme. apply(), ensure() and build() keep DsTheme's signatures (GDScript
-## checks a redefined static function against its parent's) and hand it _extend(). Pattern
-## taken from Villaclaro's scripts/ui/ui_theme.gd.
+## part (the points, the combo and the logo labels, the helps' charge bar) and its big buttons.
+## Its only state is DsTheme's: the fonts and the theme applied, and DsTheme.touch, which it
+## writes. The screens call everything through UiTheme (UiTheme.big_button(), UiTheme.CAPTION...):
+## the generic part comes from DsTheme. apply(), ensure() and build() keep DsTheme's signatures
+## (GDScript checks a redefined static function against its parent's) and hand it _extend().
+## Pattern taken from Villaclaro's scripts/ui/ui_theme.gd.
 
 ## The points in the HUD and in the end window: display-m, text-accent, outline-m.
 const SCORE := &"ScoreLabel"
@@ -14,6 +14,8 @@ const COMBO := &"ComboLabel"
 ## The game's name on the title, display-xl, and its second line, title-l.
 const LOGO := &"LogoLabel"
 const LOGO_SUB := &"LogoSubLabel"
+## A help's charge bar (PowerButton): surface-track empty, text-accent full, rounded RADIUS_S.
+const POWER_BAR := &"PowerBar"
 
 
 ## Puts the theme on (again only if high_contrast changed). DisplaySettings.apply() calls it.
@@ -62,3 +64,15 @@ static func _extend(theme: Theme) -> void:
 	_label(theme, COMBO, &"title-l", &"text-accent", UiTokens.OUTLINE_L)
 	_label(theme, LOGO, &"display-xl", &"text-accent", UiTokens.OUTLINE_XL)
 	_label(theme, LOGO_SUB, &"title-l", &"text-primary", UiTokens.OUTLINE_L)
+	_power_bar(theme)
+
+
+static func _power_bar(theme: Theme) -> void:
+	theme.set_type_variation(POWER_BAR, &"ProgressBar")
+	var track := StyleBoxFlat.new()
+	track.bg_color = UiTokens.color(&"surface-track")
+	track.set_corner_radius_all(UiTokens.RADIUS_S)
+	var fill := track.duplicate() as StyleBoxFlat
+	fill.bg_color = UiTokens.color(&"text-accent")
+	theme.set_stylebox(&"background", POWER_BAR, track)
+	theme.set_stylebox(&"fill", POWER_BAR, fill)

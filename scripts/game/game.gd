@@ -246,10 +246,11 @@ func _stop_picking() -> void:
 	get_tree().paused = false
 
 
-## The helps' buttons: their charges and whether they can be used now.
+## The helps' buttons: their charges, whether they can be used now and their bars.
 func _show_power_ups() -> void:
 	_hud.set_power_ups(state.breaks, state.swaps,
-		PowerUps.can_break(state, _jar.creatures().size()), PowerUps.can_swap(state))
+		PowerUps.can_break(state, _jar.creatures().size()), PowerUps.can_swap(state),
+		PowerUps.break_progress(state), PowerUps.swap_progress(state))
 
 
 ## Opciones over the pause: each change is put into effect and saved, as on the title. The pause
@@ -372,10 +373,21 @@ func _on_merge_found(a: CreatureBody, b: CreatureBody) -> void:
 	_vibrate(made if made > 0 else Chain.MAX_LEVEL)
 	_hud.set_score(state.score)
 	_hud.show_combo(state.combo)
-	PowerUps.earn(state, old_score, old_max)
+	_announce_earned(PowerUps.earn(state, old_score, old_max))
 	_show_power_ups()
 	if _autopilot:
 		_autopilot.on_merged(Chain.IDS[made - 1] if made > 0 else "", state.combo)
+
+
+## Charges just earned (what PowerUps.earn() really added, so none past the cap): their buttons
+## glow, with a ding.
+func _announce_earned(earned: Dictionary) -> void:
+	if earned.breaks > 0:
+		_hud.pulse_power(Hud.BREAK)
+	if earned.swaps > 0:
+		_hud.pulse_power(Hud.SWAP)
+	if earned.breaks > 0 or earned.swaps > 0:
+		_audio.play_sfx(SfxLibrary.EARN)
 
 
 ## A creature knocked (the Jar's bumped, already thinned): its clack, louder for a harder knock.
