@@ -10,7 +10,7 @@ Se tomaron sin preguntar, con la opción recomendada; cualquiera se puede cambia
 
 | Pregunta | Decisión |
 |---|---|
-| Nombre | *¡Plop!* (la carpeta y el repo siguen siendo `juego-fusion`) |
+| Nombre | *¡Plop!* (la carpeta y el repo se llamaron `juego-fusion` hasta el 2026-12-13; desde entonces, `plop`) |
 | 2D o 3D | **3D** con cámara ortográfica de frente: las criaturas son low-poly facetadas, como las de Villaclaro, y la física es la de Jolt, encerrada en un plano |
 | Criaturas | Un constructor nuevo y pequeño (`CreatureLooks`), no el `CreatureBuilder` de Villaclaro: aquel cuelga de `BattleActor` y `ActorLooks`. Se copia `LowPoly`, recortado a lo que se usa |
 | Ayudas (Romper, Cambiar) | Fuera de la 0.1.0; van en la 0.2.0 |

@@ -1,7 +1,9 @@
 class_name Jar extends Node3D
 ## Node: the jar of one round and its creatures as physics bodies (CreatureBody). It only reports
 ## what happens (released: the finger let the waiting creature go; merge_found: two equal
-## creatures touch) and plays back what Game tells it (drop, show_waiting, merge, vanish,
+## creatures touch; bumped: a creature knocked, already thinned by Impact.ClackGate on the Jar's
+## own clock; vanished: two of the last level burst at the top of their flight) and plays back
+## what Game tells it (drop, show_waiting, merge, vanish (the Dragones' flight, FusionFx.epic()),
 ## break_creature (Romper), and rebuild() for a kept round; snapshot() gives its creatures to
 ## RoundSnapshot; creature_at() finds the one under a point). Built by JarBuilder, with its
 ## backdrop and camera; its pieces are DropAim, MergeWatcher, DangerLine and FusionFx. Game creates
@@ -10,6 +12,8 @@ class_name Jar extends Node3D
 
 signal released(x: float)
 signal merge_found(a: CreatureBody, b: CreatureBody)
+signal bumped(level: int, volume_db: float)
+signal vanished(top: Vector3)
 
 var camera: Camera3D
 var _bodies: Array[CreatureBody] = []
@@ -17,6 +21,9 @@ var _aim: DropAim
 var _watcher: MergeWatcher
 var _danger: DangerLine
 var _fx: FusionFx
+## The Jar's clock (step()): the clacks' limiter reads it, so it stops with the pause.
+var _clock := 0.0
+var _gate := Impact.ClackGate.new()
 
 
 func _ready() -> void:
@@ -39,8 +46,9 @@ func _ready() -> void:
 
 
 func step(delta: float) -> void:
+	_clock += delta
 	for body in _bodies:
-		body.age += delta
+		body.step(delta)
 	_aim.step(delta)
 	_watcher.step(_bodies)
 	_danger.step(delta)
@@ -67,13 +75,17 @@ func merge(a: CreatureBody, b: CreatureBody, data: CreatureData) -> CreatureBody
 	return body
 
 
-## Two of the last level vanish, with a flash.
-func vanish(a: CreatureBody, b: CreatureBody) -> void:
+## Two of the last level vanish: out of the physics at once (a round kept now is right), while
+## their figures meet, fly up in fire and burst (FusionFx.epic()); there value rises (the
+## «+500»), the screen shakes if shake, and vanished(top) is reported.
+func vanish(a: CreatureBody, b: CreatureBody, value: int, shake: bool) -> void:
 	var at := (a.position + b.position) / 2.0
 	var radius := a.data.radius
+	var colors: Array[Color] = [a.data.color, a.data.accent]
+	var figures: Array[Node3D] = [_take_figure(a), _take_figure(b)]
 	_remove(a)
 	_remove(b)
-	_fx.flash(at, radius)
+	_fx.epic(figures, at, radius, colors, _on_soared.bind(value, shake))
 
 
 ## The points a merge won, rising over at.
@@ -155,6 +167,12 @@ func world_point(screen: Vector2) -> Vector2:
 	return Vector2(origin.x, origin.y)
 
 
+## The point of the screen over a point of the jar, in the canvas units the HUD and the touches
+## use (the inverse of world_point()).
+func screen_point(world: Vector3) -> Vector2:
+	return camera.unproject_position(world)
+
+
 ## The creature under point (PowerUps.hit()), or null; the ones taken by a merge don't count. A
 ## creature is where its body is (its figure only stays upright while the body rolls).
 func creature_at(point: Vector2) -> CreatureBody:
@@ -186,9 +204,16 @@ func _fit() -> void:
 func _spawn(data: CreatureData, at: Vector3) -> CreatureBody:
 	var body := CreatureBody.new(data)
 	body.position = at
+	body.bumped.connect(_on_bumped)
 	add_child(body)
 	_bodies.append(body)
 	return body
+
+
+## A creature knocked: its clack, unless the gate holds it back.
+func _on_bumped(body: CreatureBody, strength: float) -> void:
+	if _gate.allow(_clock, body.get_instance_id()):
+		bumped.emit(body.data.level, Impact.volume_db(strength))
 
 
 ## Out of the physics space at once (the frame may still have physics steps to run).
@@ -196,3 +221,21 @@ func _remove(body: CreatureBody) -> void:
 	_bodies.erase(body)
 	remove_child(body)
 	body.queue_free()
+
+
+## body's figure, moved to the FusionFx where body is, upright and at its own size.
+func _take_figure(body: CreatureBody) -> Node3D:
+	var figure := body.figure
+	body.remove_child(figure)
+	_fx.add_child(figure)
+	figure.position = body.position
+	figure.rotation = Vector3.ZERO
+	figure.scale = Vector3.ONE
+	return figure
+
+
+func _on_soared(top: Vector3, value: int, shake: bool) -> void:
+	_fx.points(top, value)
+	if shake:
+		_fx.shake(camera)
+	vanished.emit(top)

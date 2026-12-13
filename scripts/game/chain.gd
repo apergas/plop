@@ -2,7 +2,8 @@ class_name Chain extends RefCounted
 ## The chain of creatures, from the Gota de rocío (level 1) to the Dragón pequeño (level 8):
 ## their ids in order, their data (data/creatures/<id>.tres, loaded once and never changed),
 ## what a merge makes and the points it gives, and how long it vibrates. Pure: no nodes. Two of
-## the last level merge into nothing: next_level() is 0 and they give TOP_PAIR_POINTS.
+## the last level merge into nothing: next_level() is 0 and they give TOP_PAIR_POINTS. travels()
+## says how many sparks a big merge sends to the score.
 
 const IDS: Array[String] = ["gota", "slime_verde", "slime_azul", "seta", "murcielago", "lobo",
 	"golem", "dragon"]
@@ -15,6 +16,8 @@ const TOP_PAIR_POINTS := 500
 ## A merge vibrates VIBRATION_BASE_MS plus VIBRATION_STEP_MS per level made.
 const VIBRATION_BASE_MS := 20
 const VIBRATION_STEP_MS := 5
+## Merges of this level or more send sparks to the score (two Setas make a Murciélago).
+const TRAVEL_FROM := 4
 
 static var _cache := {}
 
@@ -47,3 +50,9 @@ static func merge_points(level: int) -> int:
 ## How long a merge that makes level (MAX_LEVEL for the two that vanish) vibrates.
 static func vibration_ms(level: int) -> int:
 	return VIBRATION_BASE_MS + VIBRATION_STEP_MS * level
+
+
+## How many sparks fly to the score when two creatures of level merge: none under TRAVEL_FROM,
+## then level - 2 (2 for two Setas, 6 for two Dragones).
+static func travels(level: int) -> int:
+	return level - 2 if level >= TRAVEL_FROM else 0

@@ -1,7 +1,7 @@
 class_name OptionsWindow extends ModalWindow
 ## Node: Opciones, from the title or over the pause (the core's OptionRow): the music and the
 ## effects volumes (two sliders in steps of 10 %, each with its value beside it), vibration and
-## high contrast (two selectors, Sí / No). Each change is applied at once: it changes the
+## shake, and high contrast (two selectors, Sí / No). Each change is applied at once: it changes the
 ## GameOptions it was given and emits changed; its owner puts it into effect and saves. There is
 ## no Aceptar: Volver, the scrim or Esc close it (closed).
 
@@ -11,7 +11,7 @@ signal closed
 const TITLE_TEXT := "Opciones"
 const MUSIC_TEXT := "Música"
 const SFX_TEXT := "Efectos"
-const VIBRATION_TEXT := "Vibración"
+const VIBRATION_TEXT := "Vibración y temblor"
 const CONTRAST_TEXT := "Alto contraste"
 const YES_TEXT := "Sí"
 const NO_TEXT := "No"

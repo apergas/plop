@@ -4,11 +4,14 @@ class_name PowerUps extends RefCounted
 ## starts with START of each (start()); Cambiar earns one every SWAP_EVERY points and Romper one
 ## each time the round's biggest reaches a new level from BREAK_FROM_LEVEL on (earn(), after each
 ## merge); neither holds more than MAX. hit() tells which creature is under the finger.
+## swap_progress() and break_progress() fill the buttons' bars.
 
 const START := 1
 const MAX := 3
 const SWAP_EVERY := 1000
 const BREAK_FROM_LEVEL := 6
+## A help with no bar: it is full (MAX) or no level is left to earn one.
+const NO_BAR := -1.0
 
 
 static func start(state: GameState) -> void:
@@ -26,6 +29,25 @@ static func earn(state: GameState, old_score: int, old_max: int) -> Dictionary:
 	state.breaks = mini(MAX, state.breaks + breaks)
 	state.swaps = mini(MAX, state.swaps + maxi(0, swaps))
 	return {"breaks": state.breaks - had_breaks, "swaps": state.swaps - had_swaps}
+
+
+## How far Cambiar is from its next charge, 0..1: the points since the last SWAP_EVERY. NO_BAR
+## with MAX charges.
+static func swap_progress(state: GameState) -> float:
+	if state.swaps >= MAX:
+		return NO_BAR
+	return float(state.score % SWAP_EVERY) / SWAP_EVERY
+
+
+## Romper's, by levels: before BREAK_FROM_LEVEL the round's biggest over it; from there each
+## level gives its charge whole, so the bar is empty until it comes. NO_BAR with MAX charges or
+## once the biggest is the last of the chain (no level is left to earn one).
+static func break_progress(state: GameState) -> float:
+	if state.breaks >= MAX or state.max_level >= Chain.MAX_LEVEL:
+		return NO_BAR
+	if state.max_level < BREAK_FROM_LEVEL:
+		return float(state.max_level) / BREAK_FROM_LEVEL
+	return 0.0
 
 
 ## Cambiar needs a charge, «Siguiente» different from the waiting creature and a round on. It works
