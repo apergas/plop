@@ -15,6 +15,16 @@ const BACKDROP_SIZE := Vector2(40.0, 26.0)
 ## The glass frame seen around the jar, and its depth.
 const FRAME := 0.18
 const FRAME_DEPTH := 0.5
+## The lip on top of each wall, wider than the frame: the jar's open mouth.
+const RIM := 0.16
+const RIM_WIDTH := 0.4
+## The glass's two shines: in front of every creature (the biggest reaches z 0.74), behind the
+## lines (FRONT_Z). Each is (x from the left wall, width); both from SHINE_FROM to SHINE_TO of the
+## jar's height.
+const SHINE_Z := 1.2
+const SHINES: Array[Vector2] = [Vector2(0.45, 0.26), Vector2(0.85, 0.08)]
+const SHINE_FROM := 0.22
+const SHINE_TO := 0.86
 ## The invisible walls and floor: thick, and tall enough that nothing jumps out.
 const COLLIDER := 1.0
 const COLLIDER_HEIGHT := 16.0
@@ -79,7 +89,7 @@ static func light(root: Node, clear := false) -> void:
 
 
 ## The jar: invisible static walls and floor with the creatures' physics material, the dark
-## glass back and the light frame.
+## glass back, the light frame with a rim on top of each wall, and the glass's two shines.
 static func jar(root: Node3D) -> void:
 	var half := JarSpec.WIDTH / 2.0
 	root.add_child(_wall(Vector3(JarSpec.WIDTH + 2.0 * COLLIDER, COLLIDER, COLLIDER_DEPTH),
@@ -98,6 +108,15 @@ static func jar(root: Node3D) -> void:
 	for side: float in [-1.0, 1.0]:
 		root.add_child(_box(Vector3(FRAME, JarSpec.HEIGHT + FRAME, FRAME_DEPTH),
 			Vector3(side * (half + FRAME / 2.0), (JarSpec.HEIGHT - FRAME) / 2.0, 0.0), frame))
+	for side: float in [-1.0, 1.0]:
+		root.add_child(_box(Vector3(RIM_WIDTH, RIM, FRAME_DEPTH),
+			Vector3(side * (half + FRAME / 2.0), JarSpec.HEIGHT + RIM / 2.0, 0.0), frame))
+	var shine := unshaded(UiTokens.color(&"jar-shine"))
+	var low := JarSpec.HEIGHT * SHINE_FROM
+	var high := JarSpec.HEIGHT * SHINE_TO
+	for strip: Vector2 in SHINES:
+		root.add_child(_box(Vector3(strip.y, high - low, 0.02),
+			Vector3(-half + strip.x, (low + high) / 2.0, SHINE_Z), shine))
 
 
 ## The orthographic camera, head on, made current. The owner calls fit_camera() now and on

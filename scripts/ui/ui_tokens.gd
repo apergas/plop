@@ -40,6 +40,7 @@ const JUEGO := {
 	&"scene-mote": Color("#fff1b880"),
 	&"jar-back": Color("#0a0618a6"),
 	&"jar-frame": Color("#e9e0ffb3"),
+	&"jar-shine": Color("#ffffff24"),
 	&"room-wood": Color("#4a3428"),
 	&"room-wood-dark": Color("#2a1d17"),
 	&"room-window": Color("#1a2450"),

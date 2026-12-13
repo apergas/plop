@@ -51,6 +51,7 @@ No son de la interfaz, pero son la paleta del juego: `JarBuilder`, `DropAim`, `D
 | `scene-mote` | las motas de luz que flotan despacio |
 | `jar-back` | el fondo del tarro, algo más oscuro que la escena |
 | `jar-frame` | el marco claro del tarro, como de cristal |
+| `jar-shine` | los dos brillos del cristal, delante de las criaturas y tan suaves que se ven a través |
 | `room-wood`, `room-wood-dark` | la madera de la habitación a la luz de la luna: el canto del escritorio, el marco de la ventana y la estantería; el frente del escritorio, en sombra |
 | `room-window` | el cristal de la ventana, el cielo de noche |
 | `room-moon`, `room-moon-halo` | la luna y las estrellas; el halo de la luna |
