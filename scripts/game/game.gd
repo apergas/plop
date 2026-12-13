@@ -6,7 +6,7 @@ class_name Game extends Node
 ## round's time, the wait after a drop, the combo's clock and the danger's count, all on the
 ## physics frame) and the profile's record, bestiary and kept round, which it saves at the end of
 ## each round, at each discovery and whenever the player leaves a round still going
-## (keep_round()). The Jar only reports (released, merge_found); the rules (Chain, Spawner,
+## (keep_round()). The Jar only reports (released, merge_found, bumped); the rules (Chain, Spawner,
 ## Scoring, Danger, Bestiary, RoundSnapshot, PowerUps) decide; Game plays it back through the Jar,
 ## the Hud and the windows. Its pieces: the Hud, the PauseWindow, the OptionsWindow over it and the
 ## EndWindow (created when needed), the BreakPicker and GameAutoplay (only with --autoplay). Esc,
@@ -318,6 +318,7 @@ func _new_jar() -> void:
 	_jar = Jar.new()
 	_jar.released.connect(drop_at)
 	_jar.merge_found.connect(_on_merge_found)
+	_jar.bumped.connect(_on_bumped)
 	add_child(_jar)
 
 
@@ -375,6 +376,11 @@ func _on_merge_found(a: CreatureBody, b: CreatureBody) -> void:
 	_show_power_ups()
 	if _autopilot:
 		_autopilot.on_merged(Chain.IDS[made - 1] if made > 0 else "", state.combo)
+
+
+## A creature knocked (the Jar's bumped, already thinned): its clack, louder for a harder knock.
+func _on_bumped(level: int, volume_db: float) -> void:
+	_audio.play_sfx(SfxLibrary.clack_id(level), volume_db)
 
 
 ## A creature has come into the jar (dropped or made by a merge): the round's biggest and, the

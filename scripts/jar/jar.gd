@@ -1,7 +1,8 @@
 class_name Jar extends Node3D
 ## Node: the jar of one round and its creatures as physics bodies (CreatureBody). It only reports
 ## what happens (released: the finger let the waiting creature go; merge_found: two equal
-## creatures touch) and plays back what Game tells it (drop, show_waiting, merge, vanish,
+## creatures touch; bumped: a creature knocked, already thinned by Impact.ClackGate on the Jar's
+## own clock) and plays back what Game tells it (drop, show_waiting, merge, vanish,
 ## break_creature (Romper), and rebuild() for a kept round; snapshot() gives its creatures to
 ## RoundSnapshot; creature_at() finds the one under a point). Built by JarBuilder, with its
 ## backdrop and camera; its pieces are DropAim, MergeWatcher, DangerLine and FusionFx. Game creates
@@ -10,6 +11,7 @@ class_name Jar extends Node3D
 
 signal released(x: float)
 signal merge_found(a: CreatureBody, b: CreatureBody)
+signal bumped(level: int, volume_db: float)
 
 var camera: Camera3D
 var _bodies: Array[CreatureBody] = []
@@ -17,6 +19,9 @@ var _aim: DropAim
 var _watcher: MergeWatcher
 var _danger: DangerLine
 var _fx: FusionFx
+## The Jar's clock (step()): the clacks' limiter reads it, so it stops with the pause.
+var _clock := 0.0
+var _gate := Impact.ClackGate.new()
 
 
 func _ready() -> void:
@@ -39,8 +44,9 @@ func _ready() -> void:
 
 
 func step(delta: float) -> void:
+	_clock += delta
 	for body in _bodies:
-		body.age += delta
+		body.step(delta)
 	_aim.step(delta)
 	_watcher.step(_bodies)
 	_danger.step(delta)
@@ -186,9 +192,16 @@ func _fit() -> void:
 func _spawn(data: CreatureData, at: Vector3) -> CreatureBody:
 	var body := CreatureBody.new(data)
 	body.position = at
+	body.bumped.connect(_on_bumped)
 	add_child(body)
 	_bodies.append(body)
 	return body
+
+
+## A creature knocked: its clack, unless the gate holds it back.
+func _on_bumped(body: CreatureBody, strength: float) -> void:
+	if _gate.allow(_clock, body.get_instance_id()):
+		bumped.emit(body.data.level, Impact.volume_db(strength))
 
 
 ## Out of the physics space at once (the frame may still have physics steps to run).
