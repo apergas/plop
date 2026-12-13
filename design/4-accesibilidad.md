@@ -23,6 +23,14 @@ Sobre la escena (el HUD no lleva ventana; todo su texto lleva contorno negro):
 | `text-primary` | 15,8:1 | 19,6:1 |
 | `text-accent` | 11,4:1 | 14,1:1 |
 
+La barra de carga de las ayudas, lleno sobre vacío (`surface-track` sobre el botón):
+
+| Par | `juego` | `alto-contraste` |
+| --- | --- | --- |
+| `text-accent` sobre `surface-track` | 14,2:1 (`#0000008c` sobre `purple-900`) | 15,2:1 (`black`) |
+
+La barra nunca es el único aviso: el número del botón («Romper ×1») dice las cargas.
+
 ## Tema «Alto contraste»
 
 La opción de Opciones: ventanas opacas (`purple-950`), texto secundario y desactivado más claros, separadores visibles (7:1) y lo elegido más claro.

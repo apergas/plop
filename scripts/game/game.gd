@@ -1,19 +1,19 @@
 class_name Game extends Node
 ## One play session, created by TitleScreen (setup() before add_child); run on its own
 ## (res://scenes/game/game.tscn) it loads the save and makes its own AudioDirector; it plays the
-## jar's tune (MusicScore.JAR). A coordinator:
-## it owns the round's GameState, the current Jar (a new one each round), the game's clock (the
-## round's time, the wait after a drop, the combo's clock and the danger's count, all on the
-## physics frame) and the profile's record, bestiary and kept round, which it saves at the end of
-## each round, at each discovery and whenever the player leaves a round still going
-## (keep_round()). The Jar only reports (released, merge_found); the rules (Chain, Spawner,
-## Scoring, Danger, Bestiary, RoundSnapshot, PowerUps) decide; Game plays it back through the Jar,
-## the Hud and the windows. Its pieces: the Hud, the PauseWindow, the OptionsWindow over it and the
-## EndWindow (created when needed), the BreakPicker and GameAutoplay (only with --autoplay). Esc,
-## the HUD's button and losing the focus (FOCUS_LOST, never on autoplay) open the pause; a kept
-## round comes back in the pause (resume_round()). The HUD's Cambiar swaps the waiting creature
-## with «Siguiente» (swap_waiting()). Its Romper pauses the tree while its piece BreakPicker takes
-## the tap (toggle_break(), break_creature()). Salir and Salir al título go back to the title
+## jar's tune (MusicScore.JAR). A coordinator: it owns the round's GameState, the current Jar (a new
+## one each round), the game's clock (the round's time, the wait after a drop, the combo's clock and
+## the danger's count, all on the physics frame) and the profile's record, bestiary and kept round,
+## which it saves at the end of each round, at each discovery and whenever the player leaves a round
+## still going (keep_round()). The Jar only reports (released, merge_found, bumped, vanished); the
+## rules (Chain, Spawner, Scoring, Danger, Bestiary, RoundSnapshot, PowerUps) decide; Game plays it
+## back through the Jar, the Hud and the windows. Its pieces: the Hud, the PointsFlight (the sparks
+## of a big merge), the PauseWindow, the OptionsWindow over it and the EndWindow (created when
+## needed), the BreakPicker and GameAutoplay (only with --autoplay). Esc, the HUD's button and
+## losing the focus (FOCUS_LOST, never on autoplay) open the pause; a kept round comes back in the
+## pause (resume_round()). The HUD's Cambiar swaps the waiting creature with «Siguiente»
+## (swap_waiting()). Its Romper pauses the tree while its piece BreakPicker takes the tap
+## (toggle_break(), break_creature()). Salir and Salir al título go back to the title
 ## (quit_to_title).
 
 signal quit_to_title
@@ -33,6 +33,7 @@ var _pause: PauseWindow
 var _options_window: OptionsWindow
 var _autopilot: GameAutoplay
 var _picker: BreakPicker
+var _flight: PointsFlight
 ## How many rounds this session has started: the seed of each is --seed=<n> plus it.
 var _round := 0
 ## The session starts from the profile's kept round (the title's Seguir).
@@ -68,6 +69,9 @@ func _ready() -> void:
 	_picker.cancelled.connect(_stop_picking)
 	add_child(_picker)
 	add_child(_hud)
+	_flight = PointsFlight.new()
+	_flight.landed.connect(_on_spark_landed)
+	add_child(_flight)
 	if RunFlags.autoplay():
 		_autopilot = GameAutoplay.new()
 		_autopilot.setup(func() -> GameState: return state, func() -> Jar: return _jar,
@@ -246,10 +250,11 @@ func _stop_picking() -> void:
 	get_tree().paused = false
 
 
-## The helps' buttons: their charges and whether they can be used now.
+## The helps' buttons: their charges, whether they can be used now and their bars.
 func _show_power_ups() -> void:
 	_hud.set_power_ups(state.breaks, state.swaps,
-		PowerUps.can_break(state, _jar.creatures().size()), PowerUps.can_swap(state))
+		PowerUps.can_break(state, _jar.creatures().size()), PowerUps.can_swap(state),
+		PowerUps.break_progress(state), PowerUps.swap_progress(state))
 
 
 ## Opciones over the pause: each change is put into effect and saved, as on the title. The pause
@@ -318,11 +323,14 @@ func _new_jar() -> void:
 	_jar = Jar.new()
 	_jar.released.connect(drop_at)
 	_jar.merge_found.connect(_on_merge_found)
+	_jar.bumped.connect(_on_bumped)
+	_jar.vanished.connect(_on_vanished)
 	add_child(_jar)
 
 
-## The HUD of the round in state.
+## The HUD of the round in state; no spark of the round before is left flying.
 func _show_round() -> void:
+	_flight.clear()
 	_hud.clear()
 	_hud.set_score(state.score)
 	_hud.set_record(_profile.best_score)
@@ -346,7 +354,8 @@ func _present() -> void:
 
 
 ## Two equal creatures touch (the Jar's merge_found): the combo and the points (Scoring), then the
-## creature they make (Chain), or nothing for two of the last level.
+## creature they make (Chain), or, for two of the last level, their flight (the Jar's vanish(),
+## then _on_vanished()); the score shows them at once or when their sparks land (_send_points()).
 func _on_merge_found(a: CreatureBody, b: CreatureBody) -> void:
 	if state.over:
 		return
@@ -358,23 +367,65 @@ func _on_merge_found(a: CreatureBody, b: CreatureBody) -> void:
 	var points := Scoring.points(Chain.merge_points(level), state.combo)
 	state.score += points
 	var made := Chain.next_level(level)
-	var at := (a.position + b.position) / 2.0
 	if made == 0:
-		_jar.vanish(a, b)
-		_audio.play_sfx(SfxLibrary.PRIZE)
+		_jar.vanish(a, b, points, _feels())
+		_audio.play_sfx(SfxLibrary.WHOOSH)
 	else:
+		var at := (a.position + b.position) / 2.0
 		var data := Chain.data(made)
 		_jar.merge(a, b, data)
 		_audio.play_sfx(SfxLibrary.plop_id(made))
 		_note_creature(data)
-	_jar.show_points(at, points)
+		_jar.show_points(at, points)
+		_send_points(level, at)
 	_vibrate(made if made > 0 else Chain.MAX_LEVEL)
-	_hud.set_score(state.score)
 	_hud.show_combo(state.combo)
-	PowerUps.earn(state, old_score, old_max)
+	_announce_earned(PowerUps.earn(state, old_score, old_max))
 	_show_power_ups()
 	if _autopilot:
 		_autopilot.on_merged(Chain.IDS[made - 1] if made > 0 else "", state.combo)
+
+
+## The score after a merge of level at at: a small merge shows it at once; a big one sends its
+## sparks (Chain.travels()) and the score changes when the first lands (_on_spark_landed()).
+func _send_points(level: int, at: Vector3) -> void:
+	var sparks := Chain.travels(level)
+	if sparks == 0:
+		_hud.set_score(state.score)
+		return
+	_flight.fly(_jar.screen_point(at), _hud.score_point(), sparks)
+
+
+## A spark reached the score: the first shows the points (all of them: the round's, by then), each
+## makes them jump, with a coin a little higher than the one before.
+func _on_spark_landed(index: int) -> void:
+	if index == 0:
+		_hud.set_score(state.score)
+	_hud.bump_score()
+	_audio.play_sfx(SfxLibrary.coin_id(index))
+
+
+## Two of the last level burst at the top of their flight (the Jar's vanished): the prize and
+## their sparks from there.
+func _on_vanished(top: Vector3) -> void:
+	_audio.play_sfx(SfxLibrary.PRIZE)
+	_flight.fly(_jar.screen_point(top), _hud.score_point(), Chain.travels(Chain.MAX_LEVEL))
+
+
+## Charges just earned (what PowerUps.earn() really added, so none past the cap): their buttons
+## glow, with a ding.
+func _announce_earned(earned: Dictionary) -> void:
+	if earned.breaks > 0:
+		_hud.pulse_power(Hud.BREAK)
+	if earned.swaps > 0:
+		_hud.pulse_power(Hud.SWAP)
+	if earned.breaks > 0 or earned.swaps > 0:
+		_audio.play_sfx(SfxLibrary.EARN)
+
+
+## A creature knocked (the Jar's bumped, already thinned): its clack, louder for a harder knock.
+func _on_bumped(level: int, volume_db: float) -> void:
+	_audio.play_sfx(SfxLibrary.clack_id(level), volume_db)
 
 
 ## A creature has come into the jar (dropped or made by a merge): the round's biggest and, the
@@ -388,20 +439,28 @@ func _note_creature(data: CreatureData) -> void:
 		_autopilot.on_discovered(data.id)
 
 
-## A short vibration for a merge that makes level, if the player wants it (never on autoplay).
+## A short vibration for a merge that makes level, if the player wants it (never on autoplay); the
+## same option shakes the screen when two Dragones burst.
 func _vibrate(level: int) -> void:
-	if _options.vibration and _autopilot == null:
+	if _feels():
 		Input.vibrate_handheld(Chain.vibration_ms(level))
 
 
-## The jar overflowed: everything stops, the record is checked and saved (and the kept round
-## forgotten in the same save), the end window opens.
+## Whether the player feels the game: the phone's vibration and the screen's shake (the option
+## «Vibración y temblor»), never on autoplay.
+func _feels() -> bool:
+	return _options.vibration and _autopilot == null
+
+
+## The jar overflowed: everything stops, the score shows the real points, the record is checked and
+## saved (and the kept round forgotten in the same save), the end window opens.
 func _lose() -> void:
 	state.over = true
 	state.can_drop = false
 	_jar.freeze_all()
 	_jar.show_danger(0.0)
 	_show_power_ups()
+	_hud.set_score(state.score)
 	_audio.play_sfx(SfxLibrary.LOSE)
 	var new_record := Scoring.record(_profile, state.score)
 	_profile.saved_round = {}

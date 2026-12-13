@@ -3,10 +3,12 @@ class_name Hud extends CanvasLayer
 ## record; top right «Siguiente» with the creature after the waiting one (a CreatureView) and the
 ## pause button; «¡Combo ×n!» centred over the mouth of the jar from a combo of 2, for as long as
 ## the combo can go on (Scoring.COMBO_WINDOW); at the bottom corners the helps' PowerButtons,
-## Romper on the left and Cambiar on the right, off when they can't be used; while Romper chooses,
-## its button stays pressed and the hint (PICK_TEXT) takes the combo's place. Game calls it; it
-## reports pause_requested, break_requested and swap_requested. Everything but the buttons lets
-## the finger through to the jar.
+## Romper on the left and Cambiar on the right, off when they can't be used, with their charge
+## bars, glowing when one is earned (pulse_power()); while Romper chooses, its button stays
+## pressed and the hint (PICK_TEXT) takes the combo's place. Game calls it; score_point() is where
+## the sparks land and bump_score() makes the points jump when one does; it reports
+## pause_requested, break_requested and swap_requested. Everything but the buttons lets the finger
+## through to the jar.
 
 signal pause_requested
 signal break_requested
@@ -21,6 +23,12 @@ const PICK_TEXT := "Toca la criatura que quieres romper"
 const FADE := 0.2
 const COMBO_POP := 1.2
 const COMBO_POP_TIME := 0.15
+## Which help pulse_power() lights.
+const BREAK := &"break"
+const SWAP := &"swap"
+## A spark landing: the points grow to SCORE_BUMP and back, SCORE_BUMP_TIME each way.
+const SCORE_BUMP := 1.15
+const SCORE_BUMP_TIME := 0.08
 
 var _score: Label
 var _record: Label
@@ -33,6 +41,7 @@ var _swap: PowerButton
 var _hint: Label
 var _can_swap := false
 var _picking := false
+var _bump: Tween
 
 
 func _init() -> void:
@@ -97,7 +106,7 @@ func _init() -> void:
 	_swap = PowerButton.new()
 	_swap.pressed.connect(swap_requested.emit)
 	bottom.add_child(_swap)
-	set_power_ups(0, 0, false, false)
+	set_power_ups(0, 0, false, false, PowerUps.NO_BAR, PowerUps.NO_BAR)
 
 
 func set_score(score: int) -> void:
@@ -106,6 +115,21 @@ func set_score(score: int) -> void:
 
 func set_record(best: int) -> void:
 	_record.text = RECORD_TEXT % best
+
+
+## The middle of the points' digits (the Label is as wide as its column), where the sparks land.
+func score_point() -> Vector2:
+	var rect := _score.get_global_rect()
+	return Vector2(rect.position.x + _score.get_minimum_size().x / 2.0, rect.get_center().y)
+
+
+func bump_score() -> void:
+	_score.pivot_offset = Vector2(_score.get_minimum_size().x / 2.0, _score.size.y / 2.0)
+	if _bump:
+		_bump.kill()
+	_bump = create_tween()
+	_bump.tween_property(_score, "scale", Vector2.ONE * SCORE_BUMP, SCORE_BUMP_TIME)
+	_bump.tween_property(_score, "scale", Vector2.ONE, SCORE_BUMP_TIME)
 
 
 func set_next(data: CreatureData) -> void:
@@ -130,13 +154,22 @@ func show_combo(combo: int) -> void:
 	_combo_tween.tween_callback(_combo.hide)
 
 
-## The helps' charges, and whether each can be used now (a button that can't is off).
-func set_power_ups(breaks: int, swaps: int, can_break: bool, can_swap: bool) -> void:
+## The helps' charges, whether each can be used now (a button that can't is off) and how far
+## each is from its next charge (PowerUps.NO_BAR: no bar).
+func set_power_ups(breaks: int, swaps: int, can_break: bool, can_swap: bool,
+		break_progress: float, swap_progress: float) -> void:
 	_break.text = BREAK_TEXT % breaks
 	_break.disabled = not can_break
+	_break.set_progress(break_progress)
 	_swap.text = SWAP_TEXT % swaps
 	_can_swap = can_swap
 	_swap.disabled = _picking or not can_swap
+	_swap.set_progress(swap_progress)
+
+
+## A charge earned: its button (BREAK or SWAP) glows.
+func pulse_power(which: StringName) -> void:
+	(_break if which == BREAK else _swap).pulse()
 
 
 ## Romper is choosing (on) or not: its button pressed, the hint shown and Cambiar off (it does

@@ -76,7 +76,9 @@ Toda la interfaz se dibuja 1,25 veces más grande que sus tokens (`DisplaySettin
 | `slider-w` | 240 | los deslizadores de volumen (música y efectos) |
 | `hud-combo-top` | 196 | dónde empieza «¡Combo ×n!», sobre la boca del tarro, y la pista de Romper |
 | `power-button-w` × `hud-button` | 176 × 64 | los botones de las ayudas, Romper y Cambiar, en las esquinas de abajo |
+| `power-bar-h` | 6 | la barra de carga de Romper y Cambiar, dentro del botón y bajo su texto: `text-accent` lleno sobre `surface-track` vacío; no sale con 3 cargas ni, en Romper, con el Dragón |
+| `spark-size` | 14 | cada chispa de puntos que vuela de una fusión de nivel 5 o más al marcador, redonda, en `text-accent` |
 
 ## Capas
 
-`layer-hud` 1 (el HUD y el menú del título) · `layer-window` 5 (las ventanas con velo). Una pantalla nueva elige su capa de esta lista; si no encaja, se añade aquí antes de usarla.
+`layer-hud` 1 (el HUD y el menú del título) · `layer-sparks` 2 (las chispas de puntos, sobre el HUD) · `layer-window` 5 (las ventanas con velo). Una pantalla nueva elige su capa de esta lista; si no encaja, se añade aquí antes de usarla.
