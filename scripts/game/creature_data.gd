@@ -1,6 +1,7 @@
 class_name CreatureData extends Resource
 ## One link of the chain (data/creatures/<id>.tres): its id, name, level, radius in metres,
-## colours, look (which features CreatureLooks adds to its ball) and its line of the bestiary.
+## colours, look (which features CreatureLooks adds to its ball) and its note in the album (the
+## boy's).
 ## Read through Chain; never changed while playing.
 
 @export var id := ""

@@ -52,9 +52,9 @@ Los textos de las criaturas (`lore` en `data/creatures/<id>.tres`) se reescriben
 | Slime verde | Dos gotas se juntaron en el tarro y salió esto. No sé qué es, pero es mío. |
 | Slime azul | Más grande y con mofletes. Si lo miro mucho, se pone rojo. |
 | Seta saltarina | La encontré en el parque, al lado del banco. Salta cuando no la miro. |
-| Murciélago | Vivía en el desván. Duerme boca abajo, hasta dentro del tarro. |
-| Lobo de niebla | Por las noches aúlla a la tapa del tarro. Se cree que es la luna. |
-| Gólem de musgo | Lleva tanto tiempo quieto que le ha crecido musgo. No tiene ninguna prisa. |
+| Murciélago | Lo cacé en el desván. Duerme boca abajo, hasta dentro del tarro. |
+| Lobo de niebla | Por las noches aúlla a la tapa del tarro. Yo creo que se cree que es la luna. |
+| Gólem de musgo | Lo encontré en el bosque. Lleva tanto tiempo quieto que le ha crecido musgo. |
 | Dragón pequeño | Dice que es pequeño. Dos no caben en ningún tarro: lo sé porque lo probé. |
 
 Los nombres de las criaturas no cambian.
