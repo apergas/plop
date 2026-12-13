@@ -1,9 +1,10 @@
 class_name JarBuilder extends RefCounted
 ## Constructor: static; builds the scene of the jar for its caller and keeps no state but the
-## shared physics material: the light, the backdrop (the purple gradient and its slow motes of
-## light), the jar (its invisible walls and floor, its glass frame and back), the orthographic
-## camera, thin lines (the danger line, the aim line) and their materials. The colours are tokens
-## of the game's layer (scene-*, jar-*...), read with UiTokens.color().
+## shared physics material: the light, the backdrop (the purple wall, the boy's room around it
+## from RoomBuilder and the slow motes of dust in the moonlight), the jar (its invisible walls and
+## floor, its glass back, frame, rim and shines), the orthographic camera, thin lines (the danger
+## line, the aim line) and their materials. The colours are tokens of the game's layer (scene-*,
+## jar-*, room-*...), read with UiTokens.color().
 
 ## The jar's glass back, behind every creature (the biggest is 1.48 m round).
 const BACK_Z := -1.8
@@ -38,7 +39,7 @@ void fragment() {
 static var _physics: PhysicsMaterial
 
 
-## The light, the gradient behind everything and (with motes) the floating motes of light.
+## The light, the wall's gradient, the room and (with motes) the floating motes of dust.
 static func backdrop(root: Node3D, motes := true) -> void:
 	light(root)
 	var quad := QuadMesh.new()
@@ -54,6 +55,7 @@ static func backdrop(root: Node3D, motes := true) -> void:
 	back.material_override = material
 	back.position = Vector3(0.0, JarSpec.VIEW_CENTER_Y, BACKDROP_Z)
 	root.add_child(back)
+	RoomBuilder.room(root)
 	if motes:
 		root.add_child(_motes())
 
@@ -163,7 +165,7 @@ static func _wall(size: Vector3, at: Vector3) -> StaticBody3D:
 	return body
 
 
-## Motes of light that rise slowly behind the jar, fading in and out.
+## Motes of dust that rise slowly in the moonlight behind the jar, fading in and out.
 static func _motes() -> CPUParticles3D:
 	var particles := CPUParticles3D.new()
 	particles.amount = MOTES

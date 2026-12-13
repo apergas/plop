@@ -51,6 +51,11 @@ No son de la interfaz, pero son la paleta del juego: `JarBuilder`, `DropAim`, `D
 | `scene-mote` | las motas de luz que flotan despacio |
 | `jar-back` | el fondo del tarro, algo más oscuro que la escena |
 | `jar-frame` | el marco claro del tarro, como de cristal |
+| `room-wood`, `room-wood-dark` | la madera de la habitación a la luz de la luna: el canto del escritorio, el marco de la ventana y la estantería; el frente del escritorio, en sombra |
+| `room-window` | el cristal de la ventana, el cielo de noche |
+| `room-moon`, `room-moon-halo` | la luna y las estrellas; el halo de la luna |
+| `room-book-1`, `room-book-2`, `room-book-3` | los libros de la estantería, en tonos apagados |
+| `room-lid` | la tapa del tarro, tumbada en el escritorio |
 | `aim-line` | la línea blanca al 45 % que marca dónde caerá la criatura |
 | `danger-line` | la línea de peligro en calma |
 | `danger-line-alert` | la línea de peligro mientras cuenta: parpadea, más deprisa cuanto menos falta |
