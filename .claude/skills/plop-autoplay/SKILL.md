@@ -1,5 +1,5 @@
 ---
-name: fusion-autoplay
+name: plop-autoplay
 description: Use when running ¡Plop! on autoplay or headless, recording frames to check visuals (also at a phone's size), checking the save round trip, touring the menus, or measuring the balance (points, biggest creature, round length) over many rounds in this project.
 ---
 
