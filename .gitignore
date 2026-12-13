@@ -10,7 +10,7 @@
 /build/*
 !/build/.gdignore
 
-# Temporary phone-shaped viewport for frames (see the fusion-autoplay skill)
+# Temporary phone-shaped viewport for frames (see the plop-autoplay skill)
 /override.cfg
 
 # Local preview server config
