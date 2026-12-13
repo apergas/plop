@@ -2,7 +2,8 @@ class_name Jar extends Node3D
 ## Node: the jar of one round and its creatures as physics bodies (CreatureBody). It only reports
 ## what happens (released: the finger let the waiting creature go; merge_found: two equal
 ## creatures touch; bumped: a creature knocked, already thinned by Impact.ClackGate on the Jar's
-## own clock) and plays back what Game tells it (drop, show_waiting, merge, vanish,
+## own clock; vanished: two of the last level burst at the top of their flight) and plays back
+## what Game tells it (drop, show_waiting, merge, vanish (the Dragones' flight, FusionFx.epic()),
 ## break_creature (Romper), and rebuild() for a kept round; snapshot() gives its creatures to
 ## RoundSnapshot; creature_at() finds the one under a point). Built by JarBuilder, with its
 ## backdrop and camera; its pieces are DropAim, MergeWatcher, DangerLine and FusionFx. Game creates
@@ -12,6 +13,7 @@ class_name Jar extends Node3D
 signal released(x: float)
 signal merge_found(a: CreatureBody, b: CreatureBody)
 signal bumped(level: int, volume_db: float)
+signal vanished(top: Vector3)
 
 var camera: Camera3D
 var _bodies: Array[CreatureBody] = []
@@ -73,13 +75,17 @@ func merge(a: CreatureBody, b: CreatureBody, data: CreatureData) -> CreatureBody
 	return body
 
 
-## Two of the last level vanish, with a flash.
-func vanish(a: CreatureBody, b: CreatureBody) -> void:
+## Two of the last level vanish: out of the physics at once (a round kept now is right), while
+## their figures meet, fly up in fire and burst (FusionFx.epic()); there value rises (the
+## «+500»), the screen shakes if shake, and vanished(top) is reported.
+func vanish(a: CreatureBody, b: CreatureBody, value: int, shake: bool) -> void:
 	var at := (a.position + b.position) / 2.0
 	var radius := a.data.radius
+	var colors: Array[Color] = [a.data.color, a.data.accent]
+	var figures: Array[Node3D] = [_take_figure(a), _take_figure(b)]
 	_remove(a)
 	_remove(b)
-	_fx.flash(at, radius)
+	_fx.epic(figures, at, radius, colors, _on_soared.bind(value, shake))
 
 
 ## The points a merge won, rising over at.
@@ -215,3 +221,21 @@ func _remove(body: CreatureBody) -> void:
 	_bodies.erase(body)
 	remove_child(body)
 	body.queue_free()
+
+
+## body's figure, moved to the FusionFx where body is, upright and at its own size.
+func _take_figure(body: CreatureBody) -> Node3D:
+	var figure := body.figure
+	body.remove_child(figure)
+	_fx.add_child(figure)
+	figure.position = body.position
+	figure.rotation = Vector3.ZERO
+	figure.scale = Vector3.ONE
+	return figure
+
+
+func _on_soared(top: Vector3, value: int, shake: bool) -> void:
+	_fx.points(top, value)
+	if shake:
+		_fx.shake(camera)
+	vanished.emit(top)

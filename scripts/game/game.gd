@@ -6,14 +6,14 @@ class_name Game extends Node
 ## round's time, the wait after a drop, the combo's clock and the danger's count, all on the
 ## physics frame) and the profile's record, bestiary and kept round, which it saves at the end of
 ## each round, at each discovery and whenever the player leaves a round still going
-## (keep_round()). The Jar only reports (released, merge_found, bumped); the rules (Chain, Spawner,
-## Scoring, Danger, Bestiary, RoundSnapshot, PowerUps) decide; Game plays it back through the Jar,
-## the Hud and the windows. Its pieces: the Hud, the PointsFlight (the sparks of a big merge), the
-## PauseWindow, the OptionsWindow over it and the EndWindow (created when needed), the BreakPicker
-## and GameAutoplay (only with --autoplay). Esc,
-## the HUD's button and losing the focus (FOCUS_LOST, never on autoplay) open the pause; a kept
-## round comes back in the pause (resume_round()). The HUD's Cambiar swaps the waiting creature
-## with «Siguiente» (swap_waiting()). Its Romper pauses the tree while its piece BreakPicker takes
+## (keep_round()). The Jar only reports (released, merge_found, bumped, vanished); the rules
+## (Chain, Spawner, Scoring, Danger, Bestiary, RoundSnapshot, PowerUps) decide; Game plays it back
+## through the Jar, the Hud and the windows. Its pieces: the Hud, the PointsFlight (the sparks of a
+## big merge), the PauseWindow, the OptionsWindow over it and the EndWindow (created when needed),
+## the BreakPicker and GameAutoplay (only with --autoplay). Esc, the HUD's button and losing the
+## focus (FOCUS_LOST, never on autoplay) open the pause; a kept round comes back in the
+## pause (resume_round()). The HUD's Cambiar swaps the waiting creature with «Siguiente»
+## (swap_waiting()). Its Romper pauses the tree while its piece BreakPicker takes
 ## the tap (toggle_break(), break_creature()). Salir and Salir al título go back to the title
 ## (quit_to_title).
 
@@ -325,6 +325,7 @@ func _new_jar() -> void:
 	_jar.released.connect(drop_at)
 	_jar.merge_found.connect(_on_merge_found)
 	_jar.bumped.connect(_on_bumped)
+	_jar.vanished.connect(_on_vanished)
 	add_child(_jar)
 
 
@@ -354,8 +355,8 @@ func _present() -> void:
 
 
 ## Two equal creatures touch (the Jar's merge_found): the combo and the points (Scoring), then the
-## creature they make (Chain), or nothing for two of the last level; the score shows them at once
-## or when their sparks land (_send_points()).
+## creature they make (Chain), or, for two of the last level, their flight (the Jar's vanish(),
+## then _on_vanished()); the score shows them at once or when their sparks land (_send_points()).
 func _on_merge_found(a: CreatureBody, b: CreatureBody) -> void:
 	if state.over:
 		return
@@ -367,17 +368,17 @@ func _on_merge_found(a: CreatureBody, b: CreatureBody) -> void:
 	var points := Scoring.points(Chain.merge_points(level), state.combo)
 	state.score += points
 	var made := Chain.next_level(level)
-	var at := (a.position + b.position) / 2.0
 	if made == 0:
-		_jar.vanish(a, b)
-		_audio.play_sfx(SfxLibrary.PRIZE)
+		_jar.vanish(a, b, points, _options.vibration and _autopilot == null)
+		_audio.play_sfx(SfxLibrary.WHOOSH)
 	else:
+		var at := (a.position + b.position) / 2.0
 		var data := Chain.data(made)
 		_jar.merge(a, b, data)
 		_audio.play_sfx(SfxLibrary.plop_id(made))
 		_note_creature(data)
-	_jar.show_points(at, points)
-	_send_points(level, at)
+		_jar.show_points(at, points)
+		_send_points(level, at)
 	_vibrate(made if made > 0 else Chain.MAX_LEVEL)
 	_hud.show_combo(state.combo)
 	_announce_earned(PowerUps.earn(state, old_score, old_max))
@@ -403,6 +404,13 @@ func _on_spark_landed(index: int) -> void:
 		_hud.set_score(state.score)
 	_hud.bump_score()
 	_audio.play_sfx(SfxLibrary.coin_id(index))
+
+
+## Two of the last level burst at the top of their flight (the Jar's vanished): the prize and
+## their sparks from there.
+func _on_vanished(top: Vector3) -> void:
+	_audio.play_sfx(SfxLibrary.PRIZE)
+	_flight.fly(_jar.screen_point(top), _hud.score_point(), Chain.travels(Chain.MAX_LEVEL))
 
 
 ## Charges just earned (what PowerUps.earn() really added, so none past the cap): their buttons
@@ -432,7 +440,8 @@ func _note_creature(data: CreatureData) -> void:
 		_autopilot.on_discovered(data.id)
 
 
-## A short vibration for a merge that makes level, if the player wants it (never on autoplay).
+## A short vibration for a merge that makes level, if the player wants it (never on autoplay); the
+## same option shakes the screen when two Dragones burst.
 func _vibrate(level: int) -> void:
 	if _options.vibration and _autopilot == null:
 		Input.vibrate_handheld(Chain.vibration_ms(level))

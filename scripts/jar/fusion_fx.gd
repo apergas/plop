@@ -2,8 +2,9 @@ class_name FusionFx extends Node3D
 ## Node, a piece of Jar: what a merge looks like. pop() gives the new creature its little jump
 ## (its figure from POP_FROM to POP_OVER to full size in POP_TIME; its collider grows on its own,
 ## CreatureBody.grow()), burst() throws particles of its colour, flash() is the bigger burst and
-## glow of the two biggest vanishing, and points() shows the points won, rising and fading. All
-## in front of the creatures; each effect frees itself (and stops while the tree is paused).
+## glow of the two biggest vanishing, epic() their flight up in fire before it, shake() the
+## screen's tremble, and points() shows the points won, rising and fading. All in front of the
+## creatures; each effect frees itself (and stops while the tree is paused).
 
 const POP_FROM := 0.6
 const POP_OVER := 1.1
@@ -21,6 +22,18 @@ const RISE := 0.8
 const RISE_TIME := 0.8
 ## The Label3D's metres per font pixel: title-m about as big as the HUD's text (UI_SCALE included).
 const LABEL_PIXEL := 0.013
+## The Dragones' flight: they meet in GATHER_TIME, rise RISE_UP in FLY_TIME with a trail of TRAIL
+## particles of each colour, TRAIL_SPEED fast, TRAIL_SPREAD degrees wide.
+const GATHER_TIME := 0.25
+const RISE_UP := 3.0
+const FLY_TIME := 0.6
+const TRAIL := 24
+const TRAIL_SPEED := 2.0
+const TRAIL_SPREAD := 25.0
+## The shake: SHAKE_STEPS jumps of up to SHAKE metres, fading, in SHAKE_TIME.
+const SHAKE := 0.15
+const SHAKE_STEPS := 8
+const SHAKE_TIME := 0.4
 
 
 func pop(figure: Node3D) -> void:
@@ -31,17 +44,26 @@ func pop(figure: Node3D) -> void:
 
 
 func burst(at: Vector3, color: Color, amount := BURST, speed := BURST_SPEED) -> void:
-	var particles := CPUParticles3D.new()
+	var particles := _particles(amount, color)
 	particles.one_shot = true
 	particles.explosiveness = 1.0
-	particles.amount = amount
-	particles.lifetime = PARTICLE_LIFE
 	particles.direction = Vector3.UP
 	particles.spread = 180.0
-	particles.flatness = 0.0
 	particles.initial_velocity_min = speed * 0.5
 	particles.initial_velocity_max = speed
 	particles.gravity = PARTICLE_GRAVITY
+	particles.position = Vector3(at.x, at.y, JarBuilder.FRONT_Z)
+	add_child(particles)
+	particles.emitting = true
+	get_tree().create_timer(PARTICLE_LIFE + 0.2, false).timeout.connect(particles.queue_free)
+
+
+## Round unlit particles of color, PARTICLE_LIFE long, not yet in the tree.
+func _particles(amount: int, color: Color) -> CPUParticles3D:
+	var particles := CPUParticles3D.new()
+	particles.amount = amount
+	particles.lifetime = PARTICLE_LIFE
+	particles.flatness = 0.0
 	particles.scale_amount_min = 0.6
 	particles.scale_amount_max = 1.2
 	particles.color = color
@@ -51,10 +73,7 @@ func burst(at: Vector3, color: Color, amount := BURST, speed := BURST_SPEED) -> 
 	material.vertex_color_use_as_albedo = true
 	mesh.material = material
 	particles.mesh = mesh
-	particles.position = Vector3(at.x, at.y, JarBuilder.FRONT_Z)
-	add_child(particles)
-	particles.emitting = true
-	get_tree().create_timer(PARTICLE_LIFE + 0.2, false).timeout.connect(particles.queue_free)
+	return particles
 
 
 ## Two of the last level (radius) vanish at at: a big burst in the accent and a glow that grows
@@ -71,6 +90,59 @@ func flash(at: Vector3, radius: float) -> void:
 	tween.tween_property(glow, "scale", Vector3.ONE * FLASH_GROWTH, FLASH_TIME)
 	tween.tween_property(material, "albedo_color:a", 0.0, FLASH_TIME)
 	tween.chain().tween_callback(glow.queue_free)
+
+
+## Two of the last level (radius) vanish in style. Their figures, already out of their bodies and
+## children of this piece, meet at at (in front of the other creatures), fly RISE_UP higher
+## leaving a trail of colors, then burst there (flash()) and go; done.call(top) then, with the
+## top point in the jar's plane.
+func epic(figures: Array[Node3D], at: Vector3, radius: float, colors: Array[Color],
+		done: Callable) -> void:
+	var meet := Vector3(at.x, at.y, JarBuilder.FRONT_Z - radius)
+	var top := meet + Vector3.UP * RISE_UP
+	var tween := create_tween().set_parallel()
+	for figure in figures:
+		tween.tween_property(figure, "position", meet, GATHER_TIME).set_trans(Tween.TRANS_SINE)
+	tween.chain().tween_callback(_take_off.bind(figures, colors, radius))
+	for figure in figures:
+		tween.tween_property(figure, "position", top, FLY_TIME) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.chain().tween_callback(_burst_top.bind(figures, top, radius, done))
+
+
+## The screen trembles SHAKE_TIME, softly and fading: camera's offsets, not its framing.
+func shake(camera: Camera3D) -> void:
+	var tween := create_tween()
+	var step := SHAKE_TIME / (SHAKE_STEPS + 1)
+	for i in SHAKE_STEPS:
+		var push := Vector2.from_angle(randf() * TAU) * SHAKE * (1.0 - float(i) / SHAKE_STEPS)
+		tween.tween_property(camera, "h_offset", push.x, step)
+		tween.parallel().tween_property(camera, "v_offset", push.y, step)
+	tween.tween_property(camera, "h_offset", 0.0, step)
+	tween.parallel().tween_property(camera, "v_offset", 0.0, step)
+
+
+## Each figure gets a trail of each colour, falling behind it as it rises.
+func _take_off(figures: Array[Node3D], colors: Array[Color], radius: float) -> void:
+	for figure in figures:
+		for color in colors:
+			var trail := _particles(TRAIL, color)
+			trail.local_coords = false
+			trail.direction = Vector3.DOWN
+			trail.spread = TRAIL_SPREAD
+			trail.initial_velocity_min = TRAIL_SPEED * 0.5
+			trail.initial_velocity_max = TRAIL_SPEED
+			trail.gravity = Vector3.ZERO
+			trail.position = Vector3.DOWN * radius * 0.6
+			figure.add_child(trail)
+			trail.emitting = true
+
+
+func _burst_top(figures: Array[Node3D], top: Vector3, radius: float, done: Callable) -> void:
+	for figure in figures:
+		figure.queue_free()
+	flash(top, radius)
+	done.call(Vector3(top.x, top.y, 0.0))
 
 
 ## "+30" over at, rising RISE in RISE_TIME and fading.
