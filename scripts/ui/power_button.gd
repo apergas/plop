@@ -3,14 +3,16 @@ class_name PowerButton extends Button
 ## power-button-w × hud-button, more than a finger, with its name and how many are left
 ## («Romper ×1») and, under the text, a thin bar (UiTheme.POWER_BAR, power-bar-h high) with how
 ## far the next charge is (set_progress(); hidden with PowerUps.NO_BAR). pulse() makes it glow
-## PULSES times when it earns a charge. It keeps working while the tree is paused (Romper's
-## choosing pauses it); with toggle it stays pressed while its help is being used (the Hud sets it
-## without a signal).
+## PULSES times (brighter and a little bigger) when it earns a charge. It keeps working while the
+## tree is paused (Romper's choosing pauses it); with toggle it stays pressed while its help is
+## being used (the Hud sets it without a signal).
 
 ## A charge earned: PULSES times up to PULSE_GLOW (brighter) and back, PULSE_TIME each way.
 const PULSES := 3
 const PULSE_TIME := 0.2
-const PULSE_GLOW := 1.6
+const PULSE_GLOW := 2.5
+## How much the button grows at the top of each pulse.
+const PULSE_GROW := 1.08
 
 var _bar: ProgressBar
 var _pulse: Tween
@@ -40,12 +42,19 @@ func set_progress(progress: float) -> void:
 	_bar.value = maxf(progress, 0.0)
 
 
+## Glows and pops PULSES times; the scale grows around the centre, so the layout stays.
 func pulse() -> void:
 	if _pulse:
 		_pulse.kill()
 	var glow := Color.WHITE * PULSE_GLOW
 	glow.a = 1.0
 	modulate = Color.WHITE
+	scale = Vector2.ONE
+	pivot_offset = size / 2.0
 	_pulse = create_tween().set_loops(PULSES)
+	_pulse.set_parallel(true)
 	_pulse.tween_property(self, "modulate", glow, PULSE_TIME)
+	_pulse.tween_property(self, "scale", Vector2.ONE * PULSE_GROW, PULSE_TIME)
+	_pulse.chain()
 	_pulse.tween_property(self, "modulate", Color.WHITE, PULSE_TIME)
+	_pulse.tween_property(self, "scale", Vector2.ONE, PULSE_TIME)
