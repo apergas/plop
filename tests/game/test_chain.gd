@@ -40,3 +40,12 @@ func test_vibration_grows_with_the_level_made() -> void:
 	for level in range(2, Chain.MAX_LEVEL + 1):
 		assert_gt(Chain.vibration_ms(level), Chain.vibration_ms(level - 1))
 	assert_eq(Chain.vibration_ms(0), Chain.VIBRATION_BASE_MS)
+
+
+func test_only_big_merges_send_sparks_and_bigger_ones_more() -> void:
+	for level in range(1, Chain.TRAVEL_FROM):
+		assert_eq(Chain.travels(level), 0)
+	assert_eq(Chain.travels(Chain.TRAVEL_FROM), 2)
+	for level in range(Chain.TRAVEL_FROM + 1, Chain.MAX_LEVEL + 1):
+		assert_gt(Chain.travels(level), Chain.travels(level - 1))
+	assert_eq(Chain.travels(Chain.MAX_LEVEL), 6)

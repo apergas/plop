@@ -147,3 +147,45 @@ func test_romper_counts_only_levels_from_its_own_threshold() -> void:
 	state.breaks = 0
 	state.max_level = PowerUps.BREAK_FROM_LEVEL + 1
 	assert_eq(PowerUps.earn(state, 0, PowerUps.BREAK_FROM_LEVEL - 3).breaks, 2)
+
+
+func test_cambiar_fills_with_the_points_towards_its_next_charge() -> void:
+	var state := _round()
+	state.score = 0
+	assert_eq(PowerUps.swap_progress(state), 0.0)
+	state.score = floori(PowerUps.SWAP_EVERY / 2.0)
+	assert_almost_eq(PowerUps.swap_progress(state), 0.5, 0.001)
+	state.score = PowerUps.SWAP_EVERY - 1
+	assert_gt(PowerUps.swap_progress(state), 0.99)
+	assert_lt(PowerUps.swap_progress(state), 1.0)
+	state.score = PowerUps.SWAP_EVERY
+	assert_eq(PowerUps.swap_progress(state), 0.0)
+	state.score = PowerUps.SWAP_EVERY + floori(PowerUps.SWAP_EVERY / 5.0)
+	assert_almost_eq(PowerUps.swap_progress(state), 0.2, 0.001)
+
+
+func test_romper_fills_by_levels_then_waits_for_each_whole_level() -> void:
+	var state := _round()
+	var last := -1.0
+	for level in range(0, PowerUps.BREAK_FROM_LEVEL):
+		state.max_level = level
+		assert_gt(PowerUps.break_progress(state), last)
+		assert_lt(PowerUps.break_progress(state), 1.0)
+		last = PowerUps.break_progress(state)
+	for level in range(PowerUps.BREAK_FROM_LEVEL, Chain.MAX_LEVEL):
+		state.max_level = level
+		assert_eq(PowerUps.break_progress(state), 0.0)
+	state.max_level = Chain.MAX_LEVEL
+	assert_eq(PowerUps.break_progress(state), PowerUps.NO_BAR)
+
+
+func test_a_full_help_has_no_bar() -> void:
+	var state := _round()
+	state.breaks = PowerUps.MAX
+	state.swaps = PowerUps.MAX
+	assert_eq(PowerUps.break_progress(state), PowerUps.NO_BAR)
+	assert_eq(PowerUps.swap_progress(state), PowerUps.NO_BAR)
+	state.breaks = PowerUps.MAX - 1
+	state.swaps = PowerUps.MAX - 1
+	assert_ne(PowerUps.break_progress(state), PowerUps.NO_BAR)
+	assert_ne(PowerUps.swap_progress(state), PowerUps.NO_BAR)
