@@ -13,6 +13,8 @@ const FULL := 7.0
 const MAX_SQUASH := 0.25
 ## How long a squashed figure takes to spring back.
 const SQUASH_TIME := 0.18
+## How long the figure stays squashed before it springs back (part of SQUASH_TIME).
+const SQUASH_HOLD := 0.05
 ## The clack of the softest knock and of the hardest.
 const QUIET_DB := -16.0
 const LOUD_DB := 0.0

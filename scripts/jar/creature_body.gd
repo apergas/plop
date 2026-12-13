@@ -69,14 +69,16 @@ func _on_body_entered(other: Node) -> void:
 		bumped.emit(self, strength)
 
 
-## The figure at scale, springing back to its own size in Impact.SQUASH_TIME.
+## The figure at scale, held there for Impact.SQUASH_HOLD, then springing back to its own size
+## with a small overshoot, all in Impact.SQUASH_TIME.
 func _squash_figure(scale_now: Vector3) -> void:
 	if _squash:
 		_squash.kill()
 	figure.scale = scale_now
 	_squash = create_tween()
-	_squash.tween_property(figure, "scale", Vector3.ONE, Impact.SQUASH_TIME) \
-		.set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	_squash.tween_interval(Impact.SQUASH_HOLD)
+	_squash.tween_property(figure, "scale", Vector3.ONE, Impact.SQUASH_TIME - Impact.SQUASH_HOLD) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 ## The height of its top: what Danger compares with the line.
