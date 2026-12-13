@@ -7,7 +7,8 @@ class_name PowerButton extends Button
 ## tree is paused (Romper's choosing pauses it); with toggle it stays pressed while its help is
 ## being used (the Hud sets it without a signal).
 
-## A charge earned: PULSES times up to PULSE_GLOW (brighter) and back, PULSE_TIME each way.
+## A charge earned: PULSES times up to PULSE_GLOW (brighter) and PULSE_GROW (bigger) and
+## back, PULSE_TIME each way.
 const PULSES := 3
 const PULSE_TIME := 0.2
 const PULSE_GLOW := 2.5

@@ -1,20 +1,19 @@
 class_name Game extends Node
 ## One play session, created by TitleScreen (setup() before add_child); run on its own
 ## (res://scenes/game/game.tscn) it loads the save and makes its own AudioDirector; it plays the
-## jar's tune (MusicScore.JAR). A coordinator:
-## it owns the round's GameState, the current Jar (a new one each round), the game's clock (the
-## round's time, the wait after a drop, the combo's clock and the danger's count, all on the
-## physics frame) and the profile's record, bestiary and kept round, which it saves at the end of
-## each round, at each discovery and whenever the player leaves a round still going
-## (keep_round()). The Jar only reports (released, merge_found, bumped, vanished); the rules
-## (Chain, Spawner, Scoring, Danger, Bestiary, RoundSnapshot, PowerUps) decide; Game plays it back
-## through the Jar, the Hud and the windows. Its pieces: the Hud, the PointsFlight (the sparks of a
-## big merge), the PauseWindow, the OptionsWindow over it and the EndWindow (created when needed),
-## the BreakPicker and GameAutoplay (only with --autoplay). Esc, the HUD's button and losing the
-## focus (FOCUS_LOST, never on autoplay) open the pause; a kept round comes back in the
+## jar's tune (MusicScore.JAR). A coordinator: it owns the round's GameState, the current Jar (a new
+## one each round), the game's clock (the round's time, the wait after a drop, the combo's clock and
+## the danger's count, all on the physics frame) and the profile's record, bestiary and kept round,
+## which it saves at the end of each round, at each discovery and whenever the player leaves a round
+## still going (keep_round()). The Jar only reports (released, merge_found, bumped, vanished); the
+## rules (Chain, Spawner, Scoring, Danger, Bestiary, RoundSnapshot, PowerUps) decide; Game plays it
+## back through the Jar, the Hud and the windows. Its pieces: the Hud, the PointsFlight (the sparks
+## of a big merge), the PauseWindow, the OptionsWindow over it and the EndWindow (created when
+## needed), the BreakPicker and GameAutoplay (only with --autoplay). Esc, the HUD's button and
+## losing the focus (FOCUS_LOST, never on autoplay) open the pause; a kept round comes back in the
 ## pause (resume_round()). The HUD's Cambiar swaps the waiting creature with «Siguiente»
-## (swap_waiting()). Its Romper pauses the tree while its piece BreakPicker takes
-## the tap (toggle_break(), break_creature()). Salir and Salir al título go back to the title
+## (swap_waiting()). Its Romper pauses the tree while its piece BreakPicker takes the tap
+## (toggle_break(), break_creature()). Salir and Salir al título go back to the title
 ## (quit_to_title).
 
 signal quit_to_title
@@ -369,7 +368,7 @@ func _on_merge_found(a: CreatureBody, b: CreatureBody) -> void:
 	state.score += points
 	var made := Chain.next_level(level)
 	if made == 0:
-		_jar.vanish(a, b, points, _options.vibration and _autopilot == null)
+		_jar.vanish(a, b, points, _feels())
 		_audio.play_sfx(SfxLibrary.WHOOSH)
 	else:
 		var at := (a.position + b.position) / 2.0
@@ -443,8 +442,14 @@ func _note_creature(data: CreatureData) -> void:
 ## A short vibration for a merge that makes level, if the player wants it (never on autoplay); the
 ## same option shakes the screen when two Dragones burst.
 func _vibrate(level: int) -> void:
-	if _options.vibration and _autopilot == null:
+	if _feels():
 		Input.vibrate_handheld(Chain.vibration_ms(level))
+
+
+## Whether the player feels the game: the phone's vibration and the screen's shake (the option
+## «Vibración y temblor»), never on autoplay.
+func _feels() -> bool:
+	return _options.vibration and _autopilot == null
 
 
 ## The jar overflowed: everything stops, the score shows the real points, the record is checked and

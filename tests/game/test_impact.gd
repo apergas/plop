@@ -61,3 +61,8 @@ func test_the_gate_lets_clacks_through_again_with_time() -> void:
 		assert_true(gate.allow(i * 0.01, i))
 	assert_false(gate.allow(0.5, 100))
 	assert_true(gate.allow(1.2, 101))
+
+
+func test_the_squash_holds_for_part_of_its_time() -> void:
+	assert_gt(Impact.SQUASH_HOLD, 0.0)
+	assert_lt(Impact.SQUASH_HOLD, Impact.SQUASH_TIME)

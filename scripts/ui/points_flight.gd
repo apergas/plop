@@ -24,6 +24,7 @@ func _init() -> void:
 	add_child(_root)
 
 
+## count sparks from from to to, one every GAP seconds.
 func fly(from: Vector2, to: Vector2, count: int) -> void:
 	var bend := from.lerp(to, 0.5) + (to - from).orthogonal() * BOW
 	for i in count:
@@ -39,6 +40,7 @@ func fly(from: Vector2, to: Vector2, count: int) -> void:
 		tween.tween_callback(_land.bind(spark, i))
 
 
+## Drops every spark still flying (a new round).
 func clear() -> void:
 	for spark in _root.get_children():
 		spark.queue_free()
