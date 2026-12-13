@@ -5,9 +5,10 @@ class_name Hud extends CanvasLayer
 ## the combo can go on (Scoring.COMBO_WINDOW); at the bottom corners the helps' PowerButtons,
 ## Romper on the left and Cambiar on the right, off when they can't be used, with their charge
 ## bars, glowing when one is earned (pulse_power()); while Romper chooses, its button stays
-## pressed and the hint (PICK_TEXT) takes the combo's place. Game calls it; it
-## reports pause_requested, break_requested and swap_requested. Everything but the buttons lets
-## the finger through to the jar.
+## pressed and the hint (PICK_TEXT) takes the combo's place. Game calls it; score_point() is where
+## the sparks land and bump_score() makes the points jump when one does; it reports
+## pause_requested, break_requested and swap_requested. Everything but the buttons lets the finger
+## through to the jar.
 
 signal pause_requested
 signal break_requested
@@ -25,6 +26,9 @@ const COMBO_POP_TIME := 0.15
 ## Which help pulse_power() lights.
 const BREAK := &"break"
 const SWAP := &"swap"
+## A spark landing: the points grow to SCORE_BUMP and back, SCORE_BUMP_TIME each way.
+const SCORE_BUMP := 1.15
+const SCORE_BUMP_TIME := 0.08
 
 var _score: Label
 var _record: Label
@@ -37,6 +41,7 @@ var _swap: PowerButton
 var _hint: Label
 var _can_swap := false
 var _picking := false
+var _bump: Tween
 
 
 func _init() -> void:
@@ -110,6 +115,21 @@ func set_score(score: int) -> void:
 
 func set_record(best: int) -> void:
 	_record.text = RECORD_TEXT % best
+
+
+## The middle of the points' digits (the Label is as wide as its column), where the sparks land.
+func score_point() -> Vector2:
+	var rect := _score.get_global_rect()
+	return Vector2(rect.position.x + _score.get_minimum_size().x / 2.0, rect.get_center().y)
+
+
+func bump_score() -> void:
+	_score.pivot_offset = Vector2(_score.get_minimum_size().x / 2.0, _score.size.y / 2.0)
+	if _bump:
+		_bump.kill()
+	_bump = create_tween()
+	_bump.tween_property(_score, "scale", Vector2.ONE * SCORE_BUMP, SCORE_BUMP_TIME)
+	_bump.tween_property(_score, "scale", Vector2.ONE, SCORE_BUMP_TIME)
 
 
 func set_next(data: CreatureData) -> void:

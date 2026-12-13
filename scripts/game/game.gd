@@ -8,8 +8,9 @@ class_name Game extends Node
 ## each round, at each discovery and whenever the player leaves a round still going
 ## (keep_round()). The Jar only reports (released, merge_found, bumped); the rules (Chain, Spawner,
 ## Scoring, Danger, Bestiary, RoundSnapshot, PowerUps) decide; Game plays it back through the Jar,
-## the Hud and the windows. Its pieces: the Hud, the PauseWindow, the OptionsWindow over it and the
-## EndWindow (created when needed), the BreakPicker and GameAutoplay (only with --autoplay). Esc,
+## the Hud and the windows. Its pieces: the Hud, the PointsFlight (the sparks of a big merge), the
+## PauseWindow, the OptionsWindow over it and the EndWindow (created when needed), the BreakPicker
+## and GameAutoplay (only with --autoplay). Esc,
 ## the HUD's button and losing the focus (FOCUS_LOST, never on autoplay) open the pause; a kept
 ## round comes back in the pause (resume_round()). The HUD's Cambiar swaps the waiting creature
 ## with «Siguiente» (swap_waiting()). Its Romper pauses the tree while its piece BreakPicker takes
@@ -33,6 +34,7 @@ var _pause: PauseWindow
 var _options_window: OptionsWindow
 var _autopilot: GameAutoplay
 var _picker: BreakPicker
+var _flight: PointsFlight
 ## How many rounds this session has started: the seed of each is --seed=<n> plus it.
 var _round := 0
 ## The session starts from the profile's kept round (the title's Seguir).
@@ -68,6 +70,9 @@ func _ready() -> void:
 	_picker.cancelled.connect(_stop_picking)
 	add_child(_picker)
 	add_child(_hud)
+	_flight = PointsFlight.new()
+	_flight.landed.connect(_on_spark_landed)
+	add_child(_flight)
 	if RunFlags.autoplay():
 		_autopilot = GameAutoplay.new()
 		_autopilot.setup(func() -> GameState: return state, func() -> Jar: return _jar,
@@ -323,8 +328,9 @@ func _new_jar() -> void:
 	add_child(_jar)
 
 
-## The HUD of the round in state.
+## The HUD of the round in state; no spark of the round before is left flying.
 func _show_round() -> void:
+	_flight.clear()
 	_hud.clear()
 	_hud.set_score(state.score)
 	_hud.set_record(_profile.best_score)
@@ -348,7 +354,8 @@ func _present() -> void:
 
 
 ## Two equal creatures touch (the Jar's merge_found): the combo and the points (Scoring), then the
-## creature they make (Chain), or nothing for two of the last level.
+## creature they make (Chain), or nothing for two of the last level; the score shows them at once
+## or when their sparks land (_send_points()).
 func _on_merge_found(a: CreatureBody, b: CreatureBody) -> void:
 	if state.over:
 		return
@@ -370,13 +377,32 @@ func _on_merge_found(a: CreatureBody, b: CreatureBody) -> void:
 		_audio.play_sfx(SfxLibrary.plop_id(made))
 		_note_creature(data)
 	_jar.show_points(at, points)
+	_send_points(level, at)
 	_vibrate(made if made > 0 else Chain.MAX_LEVEL)
-	_hud.set_score(state.score)
 	_hud.show_combo(state.combo)
 	_announce_earned(PowerUps.earn(state, old_score, old_max))
 	_show_power_ups()
 	if _autopilot:
 		_autopilot.on_merged(Chain.IDS[made - 1] if made > 0 else "", state.combo)
+
+
+## The score after a merge of level at at: a small merge shows it at once; a big one sends its
+## sparks (Chain.travels()) and the score changes when the first lands (_on_spark_landed()).
+func _send_points(level: int, at: Vector3) -> void:
+	var sparks := Chain.travels(level)
+	if sparks == 0:
+		_hud.set_score(state.score)
+		return
+	_flight.fly(_jar.screen_point(at), _hud.score_point(), sparks)
+
+
+## A spark reached the score: the first shows the points (all of them: the round's, by then), each
+## makes them jump, with a coin a little higher than the one before.
+func _on_spark_landed(index: int) -> void:
+	if index == 0:
+		_hud.set_score(state.score)
+	_hud.bump_score()
+	_audio.play_sfx(SfxLibrary.coin_id(index))
 
 
 ## Charges just earned (what PowerUps.earn() really added, so none past the cap): their buttons
@@ -412,14 +438,15 @@ func _vibrate(level: int) -> void:
 		Input.vibrate_handheld(Chain.vibration_ms(level))
 
 
-## The jar overflowed: everything stops, the record is checked and saved (and the kept round
-## forgotten in the same save), the end window opens.
+## The jar overflowed: everything stops, the score shows the real points, the record is checked and
+## saved (and the kept round forgotten in the same save), the end window opens.
 func _lose() -> void:
 	state.over = true
 	state.can_drop = false
 	_jar.freeze_all()
 	_jar.show_danger(0.0)
 	_show_power_ups()
+	_hud.set_score(state.score)
 	_audio.play_sfx(SfxLibrary.LOSE)
 	var new_record := Scoring.record(_profile, state.score)
 	_profile.saved_round = {}

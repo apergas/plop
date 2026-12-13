@@ -161,6 +161,12 @@ func world_point(screen: Vector2) -> Vector2:
 	return Vector2(origin.x, origin.y)
 
 
+## The point of the screen over a point of the jar, in the canvas units the HUD and the touches
+## use (the inverse of world_point()).
+func screen_point(world: Vector3) -> Vector2:
+	return camera.unproject_position(world)
+
+
 ## The creature under point (PowerUps.hit()), or null; the ones taken by a merge don't count. A
 ## creature is where its body is (its figure only stays upright while the body rolls).
 func creature_at(point: Vector2) -> CreatureBody:

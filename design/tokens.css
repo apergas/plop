@@ -80,9 +80,11 @@
 	--hud-combo-top: 196px;
 	--power-button-w: 176px;
 	--power-bar-h: 6px;
+	--spark-size: 14px;
 	--opacity-window: 0.9;
 	--opacity-faded: 0.5;
 	--layer-hud: 1;
+	--layer-sparks: 2;
 	--layer-window: 5;
 	--shadow-window: 0 4px 12px #00000073;
 	--font-display: "Baloo 2", "Nunito", system-ui, sans-serif;
