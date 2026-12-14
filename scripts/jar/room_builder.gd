@@ -16,9 +16,12 @@ const DESK_TURN := 14.0
 const DESK_DEPTH := 6.0
 const DESK_WIDTH := 40.0
 const DESK_Z := -4.0
-## The window, up on the left, over the jar's mouth (behind the HUD).
-const WINDOW_AT := Vector2(-2.3, 9.8)
-const WINDOW_SIZE := Vector2(2.6, 2.2)
+## The window, up on the left, over the jar's mouth (behind the HUD): small enough that the score
+## and the record above it, and the jar's rim under it, stay clear of its frame and its sill.
+const WINDOW_AT := Vector2(-2.3, 9.7)
+const WINDOW_SIZE := Vector2(1.71, 1.44)
+## The width the moon and the stars below were placed for; they shrink with the window.
+const WINDOW_DESIGN := 2.6
 const WINDOW_BAR := 0.1
 const WINDOW_Z := -5.4
 ## The frame's wood: its bars' width and depth, and the sill under it (size, how far it sticks
@@ -64,6 +67,10 @@ const LID_RADIUS := 0.4
 const LID_THICK := 0.12
 const LID_TILT := -8.0
 const LID_TURN := -25.0
+## The lid's rim is rounded this much (a quarter circle in LID_ROUND_STEPS), its side has LID_SIDES.
+const LID_ROUND := 0.03
+const LID_ROUND_STEPS := 3
+const LID_SIDES := 40
 ## Its rim: a darker ring on its face (inner and outer radii as a share of LID_RADIUS), and a
 ## small light glint up on the left.
 const LID_RING := Vector2(0.7, 0.84)
@@ -93,18 +100,21 @@ static func _window(root: Node3D) -> void:
 	var at := Vector3(WINDOW_AT.x, WINDOW_AT.y, WINDOW_Z)
 	var wood := UiTokens.color(&"room-wood")
 	var glass := WINDOW_SIZE - Vector2.ONE * 2.0 * WINDOW_BAR
+	var fit := WINDOW_SIZE.x / WINDOW_DESIGN
 	root.add_child(_box(glass, at + Vector3(0.0, 0.0, 0.02), &"room-window"))
-	var moon := at + Vector3(MOON_AT.x, MOON_AT.y, 0.03)
-	root.add_child(_disc(MOON_HALO, moon, &"room-moon-halo"))
+	var moon := at + Vector3(MOON_AT.x * fit, MOON_AT.y * fit, 0.03)
+	var moon_radius := MOON_RADIUS * fit
+	root.add_child(_disc(MOON_HALO * fit, moon, &"room-moon-halo"))
 	var moon_color := UiTokens.color(&"room-moon")
-	root.add_child(_ball(MOON_RADIUS, moon, moon_color))
+	root.add_child(_ball(moon_radius, moon, moon_color))
 	for crater: Vector3 in CRATERS:
-		var face := Vector2(crater.x, crater.y) * MOON_RADIUS
-		var depth := sqrt(MOON_RADIUS * MOON_RADIUS - face.length_squared())
-		root.add_child(_ball(crater.z * MOON_RADIUS, moon + Vector3(face.x, face.y,
-			depth - crater.z * MOON_RADIUS * 0.6), moon_color.darkened(0.14)))
+		var face := Vector2(crater.x, crater.y) * moon_radius
+		var depth := sqrt(moon_radius * moon_radius - face.length_squared())
+		root.add_child(_ball(crater.z * moon_radius, moon + Vector3(face.x, face.y,
+			depth - crater.z * moon_radius * 0.6), moon_color.darkened(0.14)))
 	for star: Vector2 in STARS:
-		root.add_child(_disc(STAR / 2.0, at + Vector3(star.x, star.y, 0.04), &"room-moon"))
+		root.add_child(_disc(STAR * fit / 2.0, at + Vector3(star.x * fit, star.y * fit, 0.04),
+			&"room-moon"))
 	var half := WINDOW_SIZE / 2.0 - Vector2.ONE * FRAME_WOOD.x / 2.0
 	var bars := at + Vector3(0.0, 0.0, BARS_Z)
 	for side: float in [-1.0, 1.0]:
@@ -135,19 +145,14 @@ static func _shelf(root: Node3D) -> void:
 		node.rotation_degrees = Vector3(BOOK_TURN.x, BOOK_TURN.y, book.z)
 		for band: float in BOOK_BANDS:
 			var stripe := _solid(Vector3(book.x + 0.012, BOOK_BAND, BOOK_DEPTH + 0.012),
-				Vector3(0.0, band * book.y, 0.0), color.lightened(0.3))
-			stripe.material_overlay = null
+				Vector3(0.0, band * book.y, 0.0), color.lightened(0.3), false)
 			node.add_child(stripe)
 		root.add_child(node)
 		x += book.x + BOOK_GAP
 	var lid := Node3D.new()
 	lid.position = Vector3(LID_AT.x, top + LID_RADIUS, SHELF_Z + 0.1)
 	lid.rotation_degrees = Vector3(0.0, LID_TURN, LID_TILT)
-	var body := CylinderMesh.new()
-	body.top_radius = LID_RADIUS
-	body.bottom_radius = LID_RADIUS
-	body.height = LID_THICK
-	body.radial_segments = 40
+	var body := LowPoly.blob(_lid_profile(), LID_SIDES)
 	var cap := ToonLook.outlined(_mesh(body, UiTokens.color(&"room-lid")), ROOM_OUTLINE)
 	cap.rotation_degrees.x = 90.0
 	lid.add_child(cap)
@@ -165,25 +170,38 @@ static func _shelf(root: Node3D) -> void:
 	root.add_child(lid)
 
 
-## A block with depth and rounded edges, toon-shaded in color with an outline.
-static func _solid(size: Vector3, at: Vector3, color: Color) -> MeshInstance3D:
+## The lid's side profile for LowPoly.blob: a disc LID_THICK deep, its rim rounded by LID_ROUND, so
+## the smooth normals leave no crack for the outline along either edge.
+static func _lid_profile() -> Array[Vector2]:
+	var half := LID_THICK / 2.0
+	var edge := LID_RADIUS - LID_ROUND
+	var inner := half - LID_ROUND
+	var profile: Array[Vector2] = [Vector2(0.0, -half)]
+	for k in LID_ROUND_STEPS + 1:
+		var angle := PI / 2.0 * k / LID_ROUND_STEPS
+		profile.append(Vector2(edge + LID_ROUND * sin(angle), -inner - LID_ROUND * cos(angle)))
+	for k in LID_ROUND_STEPS + 1:
+		var angle := PI / 2.0 * k / LID_ROUND_STEPS
+		profile.append(Vector2(edge + LID_ROUND * cos(angle), inner + LID_ROUND * sin(angle)))
+	profile.append(Vector2(0.0, half))
+	return profile
+
+
+## A block with depth and rounded edges, toon-shaded in color, with an outline unless outline
+## is false.
+static func _solid(size: Vector3, at: Vector3, color: Color, outline := true) -> MeshInstance3D:
 	var thin := minf(size.x, minf(size.y, size.z))
 	var mesh := LowPoly.rounded_box(size, minf(thin * ROUND_SHARE, ROUND_MAX))
-	var node := ToonLook.outlined(_mesh(mesh, color), ROOM_OUTLINE)
+	var node := _mesh(mesh, color)
+	if outline:
+		node = ToonLook.outlined(node, ROOM_OUTLINE)
 	node.position = at
 	return node
 
 
 ## A ball of radius, toon-shaded without a rim.
 static func _ball(radius: float, at: Vector3, color: Color) -> MeshInstance3D:
-	var mesh := SphereMesh.new()
-	mesh.radius = radius
-	mesh.height = radius * 2.0
-	mesh.radial_segments = 32
-	mesh.rings = 16
-	var node := MeshInstance3D.new()
-	node.mesh = mesh
-	node.material_override = ToonLook.material(color, 0.0)
+	var node := _mesh(LowPoly.sphere(radius, 32), color)
 	node.position = at
 	return node
 
@@ -208,13 +226,8 @@ static func _box(size: Vector2, at: Vector3, token: StringName) -> MeshInstance3
 
 ## A flat round disc facing the camera (a cylinder turned towards it).
 static func _disc(radius: float, at: Vector3, token: StringName) -> MeshInstance3D:
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = radius
-	mesh.bottom_radius = radius
-	mesh.height = 0.02
-	mesh.radial_segments = 32
 	var node := MeshInstance3D.new()
-	node.mesh = mesh
+	node.mesh = LowPoly.cylinder(radius, 0.02, 32)
 	node.material_override = JarBuilder.unshaded(UiTokens.color(token))
 	node.rotation_degrees.x = 90.0
 	node.position = at

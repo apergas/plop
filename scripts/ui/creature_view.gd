@@ -1,7 +1,8 @@
 class_name CreatureView extends SubViewportContainer
 ## Node: one creature drawn in its own little 3D world, for the interface: the HUD's «Siguiente»
-## and the album's cards. Orthographic and head on, lit like the jar (JarBuilder.light()) over a
-## transparent background; with spin it turns slowly around its vertical axis. A silhouette is
+## and the album's cards. Orthographic and head on over a transparent background; the figure
+## carries its own fixed light (ToonLook), and the world's JarBuilder.light() stays though it
+## lights nothing of it. With spin it turns slowly around its vertical axis. A silhouette is
 ## unlit, in creature-silhouette (CreatureLooks).
 
 const SPIN_SPEED := 0.9

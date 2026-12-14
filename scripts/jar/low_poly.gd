@@ -1,29 +1,26 @@
 class_name LowPoly extends RefCounted
-## Constructor: static; builds simple meshes for its caller and keeps no state. A blob is a lathe
-## of rings taken from a side profile: smooth (shared normals, the rings aligned), it is a round
-## body (the creatures' bodies, the seta's cap, the golem's moss); faceted (one normal per face,
-## every other ring turned half a segment), a cut gem. The primitives (sphere, cone, cylinder)
-## are the creatures' eyes, ears and horns and the room's moon and lid; rounded_box is a block
-## with rounded edges (the room's wood and books, the jar's frame). First copied from
-## Villaclaro's scripts/battle/low_poly.gd.
+## Constructor: static; builds simple meshes for its caller and keeps no state. A blob is a
+## smooth lathe of rings taken from a side profile (shared normals, the rings aligned): a round
+## body (the creatures' bodies, the seta's cap, the golem's moss, the room's lid). The primitives
+## (sphere, cone, cylinder) are the creatures' eyes, ears and horns and the room's moon; rounded_box
+## is a block with rounded edges (the room's wood and books, the jar's frame); slab is a polygon
+## with thickness (the wings). First copied from Villaclaro's scripts/battle/low_poly.gd.
 
 
-## Lathe of profile (x = radius, y = height, bottom to top) around +Y with segments sides and
-## flat normals; smooth shares the normals instead and keeps the rings aligned (a round body).
-static func blob(profile: Array[Vector2], segments: int, smooth := false) -> ArrayMesh:
+## Lathe of profile (x = radius, y = height, bottom to top) around +Y with segments sides, the
+## normals shared and the rings aligned: a round body.
+static func blob(profile: Array[Vector2], segments: int) -> ArrayMesh:
 	var rings: Array[PackedVector3Array] = []
 	for i in profile.size():
 		var ring := PackedVector3Array()
-		var offset := 0.0 if smooth else 0.5 * (i % 2)
 		for s in segments:
-			var angle := TAU * (s + offset) / segments
+			var angle := TAU * s / segments
 			ring.append(Vector3(sin(angle) * profile[i].x, profile[i].y,
 				cos(angle) * profile[i].x))
 		rings.append(ring)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	# Smooth group 0xFFFFFFFF: no vertex is shared, every face keeps its own normal.
-	st.set_smooth_group(1 if smooth else 0xFFFFFFFF)
+	st.set_smooth_group(1)
 	for i in rings.size() - 1:
 		var lo := rings[i]
 		var hi := rings[i + 1]

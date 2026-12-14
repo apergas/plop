@@ -1,8 +1,9 @@
 class_name CreatureLooks extends RefCounted
 ## Constructor: static; builds the figure of a creature from its CreatureData for its caller
-## (CreatureBody, DropAim, CreatureView, the PWA icon tool) and keeps no state but a cache of
-## materials. Every creature is a smooth round body (LowPoly.blob, its hand-made profile cut
-## along a curve) facing the camera (+Z), drawn with ToonLook (two tones, a highlight, a rim of
+## (CreatureBody, DropAim, CreatureView, the PWA icon tool) and keeps no state but caches: the
+## materials and the meshes (immutable, so every figure of a size shares them). Every creature
+## is a smooth round body (LowPoly.blob, its hand-made profile cut along a curve) facing the
+## camera (+Z), drawn with ToonLook (two tones, a highlight, a rim of
 ## light) and a dark outline, with two eyes, plus the one or two features of its look
 ## (data.look), in data.accent:
 ## - gota: a drop, its tip up;
@@ -36,6 +37,8 @@ const WING_EDGE: Array[Vector2] = [Vector2(0.0, 0.95), Vector2(0.9, 1.85), Vecto
 const WING_THICK := 0.08
 
 static var _materials := {}
+## The built meshes by part and size ("ball:0.600"): a figure is built at every drop and merge.
+static var _meshes := {}
 
 
 static func build(data: CreatureData, silhouette := false) -> Node3D:
@@ -47,9 +50,9 @@ static func build(data: CreatureData, silhouette := false) -> Node3D:
 	var eye_y := 0.12
 	match data.look:
 		"gota":
-			_outlined(r, silhouette, _add(root, _blob(_drop(r), SEGMENTS), main))
+			_outlined(r, silhouette, _add(root, _drop_mesh(r), main))
 		"slime", "slime_mejillas":
-			_outlined(r, silhouette, _add(root, _blob(_slime(r), SEGMENTS), main))
+			_outlined(r, silhouette, _add(root, _slime_mesh(r), main))
 			_add(root, LowPoly.sphere(0.12 * r, PART_SIDES), _paint(EYE_COLOR, silhouette),
 				Vector3(0.0, -0.3 * r, 0.9 * r), Vector3.ZERO, Vector3(1.6, 0.6, 0.5))
 			if data.look == "slime_mejillas":
@@ -59,8 +62,8 @@ static func build(data: CreatureData, silhouette := false) -> Node3D:
 						Vector3(1.3, 0.7, 0.4))
 		"seta":
 			eye_y = -0.05
-			_outlined(r, silhouette, _add(root, _blob(_ball(r), SEGMENTS), second))
-			_outlined(r, silhouette, _add(root, _blob(_dome(1.0 * r, 0.75 * r), SEGMENTS), main,
+			_outlined(r, silhouette, _add(root, _ball_mesh(r), second))
+			_outlined(r, silhouette, _add(root, _dome_mesh(1.0 * r, 0.75 * r), main,
 				Vector3(0.0, 0.2 * r, 0.0)))
 			for dot: Vector3 in [Vector3(0.0, 0.82, 0.66), Vector3(-0.55, 0.52, 0.78),
 					Vector3(0.55, 0.52, 0.78), Vector3(-0.84, 0.3, 0.45),
@@ -68,34 +71,64 @@ static func build(data: CreatureData, silhouette := false) -> Node3D:
 				_add(root, LowPoly.sphere(0.12 * r, PART_SIDES), second, dot * r, Vector3.ZERO,
 					Vector3(1.0, 0.8, 0.5))
 		"murcielago":
-			_outlined(r, silhouette, _add(root, _blob(_ball(r), SEGMENTS), main))
-			_wings(root, r, _paint(main_color.darkened(0.2), silhouette))
+			_outlined(r, silhouette, _add(root, _ball_mesh(r), main))
+			_wings(root, r, _paint(main_color.darkened(0.2), silhouette), silhouette)
 		"lobo":
 			eye_y = 0.22
-			_outlined(r, silhouette, _add(root, _blob(_ball(r), SEGMENTS), main))
-			_ears(root, r, 0.24, 0.6, 0.4, 8.0, main)
+			_outlined(r, silhouette, _add(root, _ball_mesh(r), main))
+			_ears(root, r, 0.24, 0.6, 0.4, 8.0, main, silhouette)
 			_add(root, LowPoly.sphere(0.34 * r, PART_SIDES), second, Vector3(0.0, -0.18 * r, 0.82 * r),
 				Vector3.ZERO, Vector3(1.2, 0.85, 1.0))
 			_add(root, LowPoly.sphere(0.1 * r, PART_SIDES), _paint(EYE_COLOR, silhouette),
 				Vector3(0.0, -0.08 * r, 1.13 * r))
 		"golem":
 			eye_y = 0.1
-			_outlined(r, silhouette, _add(root, _lumpy(_blob(_ball(r), SEGMENTS)), main))
-			_outlined(r, silhouette, _add(root, _blob(_dome(0.85 * r, 0.4 * r), SEGMENTS), second,
+			_outlined(r, silhouette, _add(root, _golem_mesh(r), main))
+			_outlined(r, silhouette, _add(root, _dome_mesh(0.85 * r, 0.4 * r), second,
 				Vector3(0.0, 0.62 * r, 0.0)))
 		"dragon":
-			_outlined(r, silhouette, _add(root, _blob(_ball(r), SEGMENTS), main))
-			_ears(root, r, 0.18, 0.95, 0.17, 6.0, second)
-			_wings(root, r, _paint(main_color.darkened(0.25), silhouette))
+			_outlined(r, silhouette, _add(root, _ball_mesh(r), main))
+			_ears(root, r, 0.18, 0.95, 0.17, 6.0, second, silhouette)
+			_wings(root, r, _paint(main_color.darkened(0.25), silhouette), silhouette)
 		_:
-			_outlined(r, silhouette, _add(root, _blob(_ball(r), SEGMENTS), main))
+			_outlined(r, silhouette, _add(root, _ball_mesh(r), main))
 	_eyes(root, r, eye_y, silhouette)
 	return root
 
 
-## A smooth lathe of profile, its hand-made steps first cut along a curve.
-static func _blob(profile: Array[Vector2], segments: int) -> ArrayMesh:
-	return LowPoly.blob(_soft(profile), segments, true)
+## The mesh cached under key, made by make the first time.
+static func _cached(key: String, make: Callable) -> ArrayMesh:
+	if not _meshes.has(key):
+		_meshes[key] = make.call()
+	return _meshes[key]
+
+
+## A smooth lathe of a ball's profile, already round.
+static func _ball_mesh(r: float) -> ArrayMesh:
+	return _cached("ball:%.3f" % r, func() -> ArrayMesh:
+		return LowPoly.blob(_ball(r), SEGMENTS))
+
+
+static func _drop_mesh(r: float) -> ArrayMesh:
+	return _cached("drop:%.3f" % r, func() -> ArrayMesh: return _soft_blob(_drop(r)))
+
+
+static func _slime_mesh(r: float) -> ArrayMesh:
+	return _cached("slime:%.3f" % r, func() -> ArrayMesh: return _soft_blob(_slime(r)))
+
+
+static func _dome_mesh(radius: float, height: float) -> ArrayMesh:
+	return _cached("dome:%.3f:%.3f" % [radius, height],
+		func() -> ArrayMesh: return _soft_blob(_dome(radius, height)))
+
+
+static func _golem_mesh(r: float) -> ArrayMesh:
+	return _cached("golem:%.3f" % r, func() -> ArrayMesh: return _lumpy(_ball_mesh(r)))
+
+
+## A smooth lathe of a hand-made profile, its steps first cut along a curve.
+static func _soft_blob(profile: Array[Vector2]) -> ArrayMesh:
+	return LowPoly.blob(_soft(profile), SEGMENTS)
 
 
 ## A mesh with every point pushed in or out by a fixed pattern of its direction (three sines), the
@@ -119,8 +152,6 @@ static func _lumpy(mesh: ArrayMesh) -> ArrayMesh:
 ## Each step of profile cut in PROFILE_SUBDIVISIONS along a Catmull-Rom curve through its points
 ## (the ends kept): a few hand-placed rings become a round outline.
 static func _soft(profile: Array[Vector2]) -> Array[Vector2]:
-	if profile.size() > RINGS:
-		return profile
 	var result: Array[Vector2] = []
 	var last := profile.size() - 1
 	for i in last:
@@ -176,29 +207,33 @@ static func _dome(radius: float, height: float) -> Array[Vector2]:
 		Vector2(0.62 * radius, 0.8 * height), Vector2(0.0, height)]
 
 
-## Two cones for ears (or horns) on top, base radius and height in radii, at ±x, leaning up and slightly in.
+## Two cones for ears (or horns) on top, base radius and height in radii, at ±x, leaning up and
+## slightly in, each with its outline unless the figure is a silhouette.
 static func _ears(root: Node3D, r: float, radius: float, height: float, x: float,
-		lean: float, material: Material) -> void:
+		lean: float, material: Material, silhouette: bool) -> void:
 	for side: float in [-1.0, 1.0]:
 		var ear := _add(root, LowPoly.cone(radius * r, height * r, PART_SIDES), material,
 			Vector3(side * x * r, 0.92 * r, 0.0), Vector3(0.0, 0.0, side * lean))
-		if material is ShaderMaterial:
-			_outlined(r, false, ear)
+		_outlined(r, silhouette, ear)
 
 
 ## Two scalloped wings behind the head, each a thin slab (LowPoly.slab) with its outline: each
 ## rises from the upper shoulder to a tip up and out, with three scallops along its lower edge.
 ## WING_EDGE is the right wing's outline in radii (x out, y up), no point past 0.9 sideways
 ## (CreatureBody keeps the figure upright), so nothing pokes through the jar's wall.
-static func _wings(root: Node3D, r: float, material: Material) -> void:
+static func _wings(root: Node3D, r: float, material: Material, silhouette: bool) -> void:
 	for side: float in [-1.0, 1.0]:
+		var wing := _add(root, _wing_mesh(side, r), material, Vector3(0.0, 0.0, -0.15 * r))
+		_outlined(r, silhouette, wing)
+
+
+## The slab of one wing (side -1 left, 1 right) of a figure of radius r.
+static func _wing_mesh(side: float, r: float) -> ArrayMesh:
+	return _cached("wing:%d:%.3f" % [int(side), r], func() -> ArrayMesh:
 		var outline := PackedVector2Array()
 		for corner: Vector2 in WING_EDGE:
 			outline.append(Vector2(side * corner.x * r, corner.y * r))
-		var wing := _add(root, LowPoly.slab(outline, WING_THICK * r), material,
-			Vector3(0.0, 0.0, -0.15 * r))
-		if material is ShaderMaterial:
-			_outlined(r, false, wing)
+		return LowPoly.slab(outline, WING_THICK * r))
 
 
 ## Two eyes on the front of a ball of radius r, at height y (times r), each with its shine.
