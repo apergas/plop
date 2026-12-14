@@ -4,10 +4,6 @@ Ideas y pasos pendientes del juego. Cuando una idea pasa a un spec y al [documen
 
 La idea del juego, su arquitectura y la preparación ya están en el [spec de la 0.1.0](legacy/specs/2026-11-16-version-0-1-0-design.md), en el documento maestro y en [CLAUDE.md](../CLAUDE.md).
 
-## 2026-12-14 · Para la próxima versión
-
-- **«Seguir» desde el título entra al tarro con la pausa abierta.** Lo pide el usuario: al pulsar «Seguir» en el título, el tarro debe empezar a correr sin el menú de pausa. Hoy `Game.resume_round()` reanuda el tarro guardado *en la pausa*, así que el jugador pulsa «Seguir» dos veces, una en el título y otra en la pausa. El bot de QA lo vio (`recreo/plop/feedback.md`, punto 2). A cuidar: que el tarro no arranque de golpe (quizá una cuenta atrás corta o que espere al primer toque) y que `--autoplay-resume` siga leyendo el mismo tarro.
-
 ## 2026-12-13 · Los evolutivos del usuario: 0.7.0 y 0.8.0
 
 El usuario diseñó cuatro evolutivos; se repartieron en cuatro versiones. La primera, «más jugoso», ya es la [0.4.0](legacy/specs/2026-12-13-version-0-4-0-design.md), y la segunda, «la habitación», la [0.5.0](legacy/specs/2026-12-13-version-0-5-0-design.md). Estas son las otras dos, con lo que se propuso y lo que queda por decidir; se movieron una versión cuando la [0.6.0](legacy/specs/2026-12-14-version-0-6-0-design.md) pasó a ser la del aspecto redondo.
