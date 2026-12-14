@@ -98,7 +98,7 @@ static func _blob(profile: Array[Vector2], segments: int) -> ArrayMesh:
 	return LowPoly.blob(_soft(profile), segments, true)
 
 
-## mesh with every point pushed in or out by a fixed pattern of its direction (three sines), the
+## A mesh with every point pushed in or out by a fixed pattern of its direction (three sines), the
 ## normals made again: the same lumps every time, a smooth-lit stone and not a ball.
 static func _lumpy(mesh: ArrayMesh) -> ArrayMesh:
 	var tool := MeshDataTool.new()

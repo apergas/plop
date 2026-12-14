@@ -131,14 +131,13 @@ static func _rounded_triangle(st: SurfaceTool, inner: Vector3, r: float, out: Ve
 
 
 ## A slab thick metres deep from outline (a polygon in the XY plane, either winding, may be
-## concave), centred on z 0: flat front and back, sides that share their normals, so an outline
-## grown along them runs round it unbroken. The creatures' wings.
+## concave), centred on z 0, in one smooth group: every point is on the edge, so its normal leans
+## out, the outline grows round it and the face shades like a cushion. The creatures' wings.
 static func slab(outline: PackedVector2Array, thick: float) -> ArrayMesh:
 	var half := thick / 2.0
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	# Front and back: one flat normal each.
-	st.set_smooth_group(0xFFFFFFFF)
+	st.set_smooth_group(1)
 	var triangles := Geometry2D.triangulate_polygon(outline)
 	for face: float in [1.0, -1.0]:
 		for i in range(0, triangles.size(), 3):
@@ -147,8 +146,7 @@ static func slab(outline: PackedVector2Array, thick: float) -> ArrayMesh:
 			var c := outline[triangles[i + 2]]
 			_facing(st, Vector3(a.x, a.y, face * half), Vector3(b.x, b.y, face * half),
 				Vector3(c.x, c.y, face * half), Vector3(0.0, 0.0, face))
-	# The sides: shared normals, each quad facing out of the polygon.
-	st.set_smooth_group(1)
+	# The sides: each quad facing out of the polygon.
 	for i in outline.size():
 		var p := outline[i]
 		var q := outline[(i + 1) % outline.size()]
