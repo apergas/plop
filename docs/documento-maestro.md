@@ -34,6 +34,7 @@ Lo que se ha hecho y lo que queda por hacer en *¡Plop!*. Una fila por versión 
 | 0.6.0 · M-27 | El acabado: el color del contorno como token, el icono de la web y el rendimiento | hecho |
 | 0.6.1 · M-28 | El puente de QA: `window.plop` con el estado, solo en la web y con `?qa` ([spec](legacy/specs/2026-12-14-version-0-6-1-design.md) · [plan](legacy/plans/2026-12-14-version-0-6-1.md)) | hecho |
 | 0.6.1 · M-29 | El bot de Playwright en la carpeta de QA (`recreo/plop/`) y la revisión con él ([spec](legacy/specs/2026-12-14-version-0-6-1-design.md) · [plan](legacy/plans/2026-12-14-version-0-6-1.md)) | hecho |
+| 0.6.2 · M-30 | En la web, recargar o cerrar la pestaña a mitad de partida guarda el tarro ([spec](specs/2026-12-14-version-0-6-2-design.md) · [plan](plans/2026-12-14-version-0-6-2.md)) | plan |
 | 0.7.0 | Poderes: el Imán y las habilidades de las criaturas ([ideas](ideas.md)) | idea |
 | 0.8.0 | Legendarias: las criaturas 9 y 10, Coloso y Albor ([ideas](ideas.md)) | idea |
 | Más adelante | Tarros distintos, el reto del día y las misiones | idea |
