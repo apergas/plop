@@ -35,7 +35,7 @@ Lo que se ha hecho y lo que queda por hacer en *¡Plop!*. Una fila por versión 
 | 0.6.1 · M-28 | El puente de QA: `window.plop` con el estado, solo en la web y con `?qa` ([spec](legacy/specs/2026-12-14-version-0-6-1-design.md) · [plan](legacy/plans/2026-12-14-version-0-6-1.md)) | hecho |
 | 0.6.1 · M-29 | El bot de Playwright en la carpeta de QA (`recreo/plop/`) y la revisión con él ([spec](legacy/specs/2026-12-14-version-0-6-1-design.md) · [plan](legacy/plans/2026-12-14-version-0-6-1.md)) | hecho |
 | 0.6.2 · M-30 | En la web, recargar o cerrar la pestaña a mitad de partida guarda el tarro ([spec](legacy/specs/2026-12-14-version-0-6-2-design.md) · [plan](legacy/plans/2026-12-14-version-0-6-2.md)) | hecho |
-| 0.6.3 · M-31 | «Seguir» desde el título entra jugando, sin la pausa ([spec](specs/2026-12-14-version-0-6-3-design.md)) | spec |
+| 0.6.3 · M-31 | «Seguir» desde el título entra jugando, sin la pausa ([spec](specs/2026-12-14-version-0-6-3-design.md) · [plan](plans/2026-12-14-version-0-6-3.md)) | spec |
 | 0.6.3 · M-32 | El sonido se calla cuando no se está mirando el juego | spec |
 | 0.6.3 · M-33 | La ventana del final sale 1 s después: se ve cómo se perdió | spec |
 | 0.6.3 · M-34 | El error de Godot que salía a veces al usar Romper | spec |
