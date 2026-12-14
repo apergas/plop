@@ -1,10 +1,7 @@
 class_name Bestiary extends RefCounted
 ## Which creatures the player has seen. Pure: works on the Profile. A creature is discovered the
 ## first time it is in the jar, dropped or made by a merge, in silence: nothing in the round says
-## so, only the album shows it. The album shows UNKNOWN for the ones not yet discovered, and
-## count() of the chain's 8 found.
-
-const UNKNOWN := "???"
+## so, only the album shows it. count() is how many of the chain's 8 are found.
 
 
 ## True (and the profile changed) if id had not been discovered.

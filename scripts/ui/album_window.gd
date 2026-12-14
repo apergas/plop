@@ -30,6 +30,7 @@ func _init(profile: Profile) -> void:
 	var page := PanelContainer.new()
 	page.theme_type_variation = UiTheme.ALBUM_PAGE
 	page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	page.mouse_filter = Control.MOUSE_FILTER_PASS
 	scroll.add_child(page)
 	var grid := GridContainer.new()
 	grid.columns = COLUMNS
@@ -48,6 +49,7 @@ func _slot(data: CreatureData, known: bool) -> PanelContainer:
 	var slot := PanelContainer.new()
 	slot.theme_type_variation = UiTheme.ALBUM_SLOT
 	slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	slot.mouse_filter = Control.MOUSE_FILTER_PASS
 	if known:
 		var card := _card(data)
 		slot.add_child(card)
@@ -62,6 +64,7 @@ func _slot(data: CreatureData, known: bool) -> PanelContainer:
 func _card(data: CreatureData) -> PanelContainer:
 	var card := PanelContainer.new()
 	card.theme_type_variation = UiTheme.ALBUM_CARD
+	card.mouse_filter = Control.MOUSE_FILTER_PASS
 	card.add_child(_face(data, true))
 	return card
 

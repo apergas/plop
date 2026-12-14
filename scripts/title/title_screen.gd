@@ -1,7 +1,7 @@
 class_name TitleScreen extends Node
 ## Main scene. Shows the game's name over the empty jar and its backdrop, with its big buttons in
 ## the lower half: Seguir (only while a round is kept), Jugar, Álbum and Opciones. Owns the
-## only AudioDirector, the options and the profile (the record, the bestiary and the kept round),
+## only AudioDirector, the options and the profile (the record, the album and the kept round),
 ## loaded from the save (SaveStore) at the start, and creates a Game for each session; when the
 ## Game emits quit_to_title it frees it and shows the title again. Pattern taken from
 ## Villaclaro's scripts/title/title_screen.gd. Seguir resumes the kept round; Jugar with one kept

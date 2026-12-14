@@ -1,6 +1,7 @@
 class_name UiTheme extends DsTheme
 ## Constructor: static; the game's theme: the design system core's DsTheme plus the game's own
-## part (the points, the combo and the logo labels, the helps' charge bar, the album's paper and ink) and its big buttons.
+## part (the points, the combo and the logo labels, the helps' charge bar, the album's paper and
+## ink) and its big buttons.
 ## Its only state is DsTheme's: the fonts and the theme applied, and DsTheme.touch, which it
 ## writes. The screens call everything through UiTheme (UiTheme.big_button(), UiTheme.CAPTION...):
 ## the generic part comes from DsTheme. apply(), ensure() and build() keep DsTheme's signatures
