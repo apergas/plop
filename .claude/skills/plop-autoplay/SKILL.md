@@ -5,6 +5,8 @@ description: Use when running ¡Plop! on autoplay or headless, recording frames 
 
 # ¡Plop! on autoplay
 
+For the web build in a real browser (the QA bot of the recreo folder), use the `plop-qa` skill.
+
 Run every command from the project root in Git Bash with `./tools/godot.cmd` (see CLAUDE.md, Commands). **Every run sets `APPDATA` inline to a scratch folder, never the real one**: autoplay saves to `save_autoplay.json`, but a run without `--autoplay` uses the player's `save.json`. Make the folder first and delete it afterwards:
 
 ```bash
@@ -51,3 +53,4 @@ Physics is not exactly the same between runs, even with `--seed`: read the balan
 - 0.4.0 (Task 8), the same run: mean 14586 puntos, most frequent biggest dragon (18 of 20), mean round 3 min 3 s, creature 6 or more in 20 of 20, helps 3.0 Romper and 10.7 Cambiar a round; about 2 min 7 s of real time. Music renders: `Música: jar (131 ms)`. Nothing of the balance changed since 0.3.0 (only looks and sounds).
 - 0.5.0 (Task 5), the same run: mean 21725 puntos, most frequent biggest dragon (18 of 20), mean round 4 min 11 s, creature 6 or more in 20 of 20, helps 3.0 Romper and 14.9 Cambiar a round; about 2 min of real time. Music renders: `Música: jar (87 ms)`. The physics and the rules did not change since 0.4.0 (only the room, the jar's look and the album); the rise from 14586 points / 3 min 3 s is read as variance between runs (the rounds ranged 7871-49666 points).
 - 0.6.0 (Task 5), the same run: mean 14119 puntos, most frequent biggest dragon (18 of 20), mean round 2 min 56 s, creature 6 or more in 20 of 20, helps 3.2 Romper and 11.4 Cambiar a round; about 1 min 17 s of real time. Nothing of the balance changed since 0.5.0 (only the look: the creatures, the room and the jar's frame).
+- 0.6.1 (Task 6), the same run: mean 15707 puntos, most frequent biggest dragon (19 of 20), mean round 3 min 13 s, creature 6 or more in 20 of 20, helps 3.1 Romper and 12.8 Cambiar a round; about 2 min of real time. Nothing changed for the player (only the web's `?qa` bridge); only Jolt's job-system warning.

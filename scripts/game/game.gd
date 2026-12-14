@@ -49,6 +49,11 @@ func setup(audio: AudioDirector, options: GameOptions, profile: Profile,
 	_resume = resume
 
 
+## The current round's Jar (a new one each round), for the QA bridge to read.
+func jar() -> Jar:
+	return _jar
+
+
 func _ready() -> void:
 	if _options == null:
 		_options = GameOptions.new()
