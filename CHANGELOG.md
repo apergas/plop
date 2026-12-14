@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 0.6.0 (2026)
+
+- Con el design system v1.0.0.
+- Las criaturas son redondas, como de dibujo animado: lisas, con luz y sombra y un contorno oscuro. Las alas tienen volumen y el Gólem parece piedra.
+- La habitación tiene volumen: la luna es una bola, y la ventana, el escritorio, la estantería, los libros y la tapa tienen los cantos redondos.
+- El marco del tarro tiene los cantos redondos, y el halo de la luna es más pequeño.
+- El icono de la web es la Gota redonda.
+
 ## 0.5.0 (2026)
 
 - Con el design system v1.0.0.

@@ -12,7 +12,7 @@ La idea del juego, su arquitectura y la preparación ya están en el [spec de la
 
 ## 2026-12-13 · Los evolutivos del usuario: 0.7.0 y 0.8.0
 
-El usuario diseñó cuatro evolutivos; se repartieron en cuatro versiones. La primera, «más jugoso», ya es la [0.4.0](legacy/specs/2026-12-13-version-0-4-0-design.md), y la segunda, «la habitación», la [0.5.0](legacy/specs/2026-12-13-version-0-5-0-design.md). Estas son las otras dos, con lo que se propuso y lo que queda por decidir; se movieron una versión cuando la [0.6.0](specs/2026-12-14-version-0-6-0-design.md) pasó a ser la del aspecto redondo.
+El usuario diseñó cuatro evolutivos; se repartieron en cuatro versiones. La primera, «más jugoso», ya es la [0.4.0](legacy/specs/2026-12-13-version-0-4-0-design.md), y la segunda, «la habitación», la [0.5.0](legacy/specs/2026-12-13-version-0-5-0-design.md). Estas son las otras dos, con lo que se propuso y lo que queda por decidir; se movieron una versión cuando la [0.6.0](legacy/specs/2026-12-14-version-0-6-0-design.md) pasó a ser la del aspecto redondo.
 
 ### 0.7.0 · Poderes
 

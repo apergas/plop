@@ -5,9 +5,9 @@ La sexta versión de *¡Plop!* cambia cómo se ve: deja las figuras facetadas y 
 - la habitación tiene volumen: la luna es una bola, y los libros, la estantería, la ventana y el escritorio son bloques de cantos redondos;
 - el marco del tarro también tiene los cantos redondos.
 
-**No cambia ninguna regla del juego:** ni los puntos, ni la física, ni el guardado, ni los textos. Cubre M-24 a M-27 del [documento maestro](../documento-maestro.md). Empieza cuando la 0.5.0 está en `develop`.
+**No cambia ninguna regla del juego:** ni los puntos, ni la física, ni el guardado, ni los textos. Cubre M-24 a M-27 del [documento maestro](../../documento-maestro.md). Empieza cuando la 0.5.0 está en `develop`.
 
-Viene del prototipo de la rama `feature/toon-prototype`, que el usuario vio y aprobó el 2026-12-14 (las comparaciones de antes y después, en `.boost/proto/`). Esa rama es la base de la versión: lo que falta se hace encima de ella. Las versiones pensadas antes se mueven una: los poderes pasan a la 0.7.0 y las legendarias a la 0.8.0 (siguen en [ideas.md](../ideas.md)).
+Viene del prototipo de la rama `feature/toon-prototype`, que el usuario vio y aprobó el 2026-12-14 (las comparaciones de antes y después, en `.boost/proto/`). Esa rama es la base de la versión: lo que falta se hace encima de ella. Las versiones pensadas antes se mueven una: los poderes pasan a la 0.7.0 y las legendarias a la 0.8.0 (siguen en [ideas.md](../../ideas.md)).
 
 ## Decisiones tomadas
 
@@ -107,7 +107,7 @@ Ninguna nueva: no cambia ninguna regla ni ningún dato. Las de siempre tienen qu
 - Que las criaturas rueden al caer.
 - Texturas, sombras proyectadas, luces de verdad o postproceso.
 - Cambiar los colores de las criaturas, la habitación o la interfaz (salvo el halo y el contorno).
-- **0.7.0, poderes; 0.8.0, legendarias:** en [ideas.md](../ideas.md).
+- **0.7.0, poderes; 0.8.0, legendarias:** en [ideas.md](../../ideas.md).
 
 ## Verificación
 
