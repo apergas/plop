@@ -17,7 +17,7 @@ const DESK_DEPTH := 6.0
 const DESK_WIDTH := 40.0
 const DESK_Z := -4.0
 ## The window, up on the left, over the jar's mouth (behind the HUD).
-const WINDOW_AT := Vector2(-2.3, 10.0)
+const WINDOW_AT := Vector2(-2.3, 9.8)
 const WINDOW_SIZE := Vector2(2.6, 2.2)
 const WINDOW_BAR := 0.1
 const WINDOW_Z := -5.4

@@ -2,9 +2,10 @@ class_name JarBuilder extends RefCounted
 ## Constructor: static; builds the scene of the jar for its caller and keeps no state but the
 ## shared physics material: the light, the backdrop (the purple wall, the boy's room around it
 ## from RoomBuilder and the slow motes of dust in the moonlight), the jar (its invisible walls and
-## floor, its glass back, frame, rim and shines), the orthographic camera, thin lines (the danger
-## line, the aim line) and their materials. The colours are tokens of the game's layer (scene-*,
-## jar-*, room-*...), read with UiTokens.color().
+## floor, its glass back, its frame and rim as rounded blocks (LowPoly.rounded_box) and its
+## shines), the orthographic camera, thin lines (the danger line, the aim line) and their
+## materials. The colours are tokens of the game's layer (scene-*, jar-*, room-*...), read with
+## UiTokens.color().
 
 ## The jar's glass back, behind every creature (the biggest is 1.48 m round).
 const BACK_Z := -1.8
