@@ -63,6 +63,7 @@ No son de la interfaz, pero son la paleta del juego: `JarBuilder`, `DropAim`, `D
 | `danger-line` | la línea de peligro en calma |
 | `danger-line-alert` | la línea de peligro mientras cuenta: parpadea, más deprisa cuanto menos falta |
 | `creature-silhouette` | la silueta de una criatura sin descubrir en el álbum |
+| `creature-outline` | el contorno oscuro de las criaturas y de las cosas de la habitación |
 | `album-page`, `album-slot`, `album-card` | el papel del álbum: la página, el hueco impreso de cada cromo y el cromo conseguido (más claro); en alto contraste, casi blancos |
 | `album-ink`, `album-ink-soft` | la tinta del álbum: los números y los nombres; la nota del niño, solo sobre un cromo |
 
