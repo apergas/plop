@@ -2,7 +2,7 @@
 
 La 0.6.2 de *¡Plop!* arregla un fallo de la versión web que encontró el bot de QA de la 0.6.1: **recargar la página o cerrar la pestaña a mitad de partida pierde todo lo jugado desde la última pausa.** El título ofrece «Seguir», pero con el tarro de la última vez que se abrió la pausa (el bot midió 3377 puntos y 6 criaturas antes de recargar, y 1968 puntos y 5 criaturas después), o sin tarro si nunca se pausó.
 
-Cubre M-30 del [documento maestro](../documento-maestro.md).
+Cubre M-30 del [documento maestro](../../documento-maestro.md).
 
 ## Por qué pasa
 
