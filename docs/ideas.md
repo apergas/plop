@@ -10,11 +10,11 @@ La idea del juego, su arquitectura y la preparación ya están en el [spec de la
 - **La música al abrir la web.** El navegador no deja sonar nada hasta el primer toque, así que la melodía del título puede empezar de golpe, sin su entrada suave. Si se nota, empezarla con el primer toque.
 - **El tirón al crear la música.** Cada melodía se genera una vez (unos 100 ms en el ordenador); en un móvil lento podría notarse al abrir el título o la primera partida. Si se nota, prepararla antes.
 
-## 2026-12-13 · Los evolutivos del usuario: 0.6.0 y 0.7.0
+## 2026-12-13 · Los evolutivos del usuario: 0.7.0 y 0.8.0
 
-El usuario diseñó cuatro evolutivos; se repartieron en cuatro versiones. La primera, «más jugoso», ya es la [0.4.0](legacy/specs/2026-12-13-version-0-4-0-design.md), y la segunda, «la habitación», la [0.5.0](legacy/specs/2026-12-13-version-0-5-0-design.md). Estas son las otras dos, con lo que se propuso y lo que queda por decidir.
+El usuario diseñó cuatro evolutivos; se repartieron en cuatro versiones. La primera, «más jugoso», ya es la [0.4.0](legacy/specs/2026-12-13-version-0-4-0-design.md), y la segunda, «la habitación», la [0.5.0](legacy/specs/2026-12-13-version-0-5-0-design.md). Estas son las otras dos, con lo que se propuso y lo que queda por decidir; se movieron una versión cuando la [0.6.0](specs/2026-12-14-version-0-6-0-design.md) pasó a ser la del aspecto redondo.
 
-### 0.6.0 · Poderes
+### 0.7.0 · Poderes
 
 - **El Imán**, una tercera ayuda junto a Romper y Cambiar: se carga con puntos, máximo 3 (encaja con `PowerUps`), y atrae a las criaturas iguales cercanas con **fuerzas físicas**, no con `Tween` (pelearía con la física).
 - **Las habilidades de las criaturas:** Seta (esporas que rompen los niveles 1 y 2), Lobo (aullido que atrae a las cercanas), Dragón o Murciélago (aleteo que lo levanta para desatascar).
@@ -23,7 +23,7 @@ El usuario diseñó cuatro evolutivos; se repartieron en cuatro versiones. La pr
   - **¿Dragón o Murciélago?** El diseño dice «Dragón morado», pero el Dragón es naranja; el morado es el Murciélago.
 - Todo se mide con 20 partidas automáticas: cambia el equilibrio.
 
-### 0.7.0 · Legendarias (Coloso y Albor, niveles 9 y 10)
+### 0.8.0 · Legendarias (Coloso y Albor, niveles 9 y 10)
 
 - **Por decidir: el tamaño.** Siguiendo la escala, el nivel 10 mediría unos 4,4 m en un tarro de 6 m. Se propone romper la regla para ellas (del tamaño del Dragón o algo más, con su aspecto especial).
 - **Por decidir: cómo se consiguen.** El diseño propone fusionar 3 Dragones, que choca con la regla de pares. Se propone: dos Dragones forman el Coloso (ya no desaparecen), dos Colosos el Albor y dos Albores desaparecen con el bonus. Otra opción: que aparezcan raras veces como pieza que cae.
