@@ -10,6 +10,10 @@ La idea del juego, su arquitectura y la preparación ya están en el [spec de la
 - **La música al abrir la web.** El navegador no deja sonar nada hasta el primer toque, así que la melodía del título puede empezar de golpe, sin su entrada suave. Si se nota, empezarla con el primer toque.
 - **El tirón al crear la música.** Cada melodía se genera una vez (unos 100 ms en el ordenador); en un móvil lento podría notarse al abrir el título o la primera partida. Si se nota, prepararla antes.
 
+## 2026-12-14 · Para la próxima versión
+
+- **«Seguir» desde el título entra al tarro con la pausa abierta.** Lo pide el usuario: al pulsar «Seguir» en el título, el tarro debe empezar a correr sin el menú de pausa. Hoy `Game.resume_round()` reanuda el tarro guardado *en la pausa*, así que el jugador pulsa «Seguir» dos veces, una en el título y otra en la pausa. El bot de QA lo vio (`recreo/plop/feedback.md`, punto 2). A cuidar: que el tarro no arranque de golpe (quizá una cuenta atrás corta o que espere al primer toque) y que `--autoplay-resume` siga leyendo el mismo tarro.
+
 ## 2026-12-13 · Los evolutivos del usuario: 0.7.0 y 0.8.0
 
 El usuario diseñó cuatro evolutivos; se repartieron en cuatro versiones. La primera, «más jugoso», ya es la [0.4.0](legacy/specs/2026-12-13-version-0-4-0-design.md), y la segunda, «la habitación», la [0.5.0](legacy/specs/2026-12-13-version-0-5-0-design.md). Estas son las otras dos, con lo que se propuso y lo que queda por decidir; se movieron una versión cuando la [0.6.0](legacy/specs/2026-12-14-version-0-6-0-design.md) pasó a ser la del aspecto redondo.
