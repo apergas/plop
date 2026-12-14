@@ -38,7 +38,7 @@
 	--scene-mote: #fff1b880;
 	--jar-back: #0a0618a6;
 	--jar-frame: #e9e0ffb3;
-	--jar-shine: #ffffff24;
+	--jar-shine: #ffffff12;
 	--room-wood: #4a3428;
 	--room-wood-dark: #2a1d17;
 	--room-window: #1a2450;
@@ -48,6 +48,8 @@
 	--room-book-2: #6a3636;
 	--room-book-3: #2c4f4a;
 	--room-lid: #5c5a72;
+	--room-lid-dark: #3e3c50;
+	--room-lid-shine: #8a88a6;
 	--aim-line: #ffffff73;
 	--danger-line: #ffffff59;
 	--danger-line-alert: #ff4a4a;

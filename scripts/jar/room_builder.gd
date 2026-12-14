@@ -36,6 +36,11 @@ const BOOK_COLORS: Array[StringName] = [&"room-book-1", &"room-book-2", &"room-b
 const LID_AT := Vector2(3.2, 0.0)
 const LID_RADIUS := 0.4
 const LID_TILT := -8.0
+## Its rim: a darker disc, then the lid's again on top, so a ring shows (radii as a share of
+## LID_RADIUS), and a small light glint up on the left.
+const LID_RING := Vector2(0.84, 0.7)
+const LID_GLINT_AT := Vector2(-0.6, 0.55)
+const LID_GLINT_RADIUS := 0.07
 
 
 static func room(root: Node3D) -> void:
@@ -86,6 +91,10 @@ static func _shelf(root: Node3D) -> void:
 	lid.position = Vector3(LID_AT.x, top + LID_RADIUS, SHELF_Z + 0.03)
 	lid.rotation_degrees.z = LID_TILT
 	lid.add_child(_disc(LID_RADIUS, Vector3.ZERO, &"room-lid"))
+	lid.add_child(_disc(LID_RADIUS * LID_RING.x, Vector3(0.0, 0.0, 0.01), &"room-lid-dark"))
+	lid.add_child(_disc(LID_RADIUS * LID_RING.y, Vector3(0.0, 0.0, 0.02), &"room-lid"))
+	lid.add_child(_disc(LID_GLINT_RADIUS,
+		Vector3(LID_GLINT_AT.x, LID_GLINT_AT.y, 0.03) * LID_RADIUS, &"room-lid-shine"))
 	root.add_child(lid)
 
 

@@ -22,7 +22,7 @@ const RIM_WIDTH := 0.4
 ## lines (FRONT_Z). Each is (x from the left wall, width); both from SHINE_FROM to SHINE_TO of the
 ## jar's height.
 const SHINE_Z := 1.2
-const SHINES: Array[Vector2] = [Vector2(0.45, 0.26), Vector2(0.85, 0.08)]
+const SHINES: Array[Vector2] = [Vector2(0.45, 0.12), Vector2(0.75, 0.04)]
 const SHINE_FROM := 0.22
 const SHINE_TO := 0.86
 ## The invisible walls and floor: thick, and tall enough that nothing jumps out.

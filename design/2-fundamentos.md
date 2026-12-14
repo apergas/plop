@@ -57,6 +57,8 @@ No son de la interfaz, pero son la paleta del juego: `JarBuilder`, `DropAim`, `D
 | `room-moon`, `room-moon-halo` | la luna y las estrellas; el halo de la luna |
 | `room-book-1`, `room-book-2`, `room-book-3` | los libros de la estantería, en tonos apagados |
 | `room-lid` | la tapa del tarro, de pie en la estantería |
+| `room-lid-dark` | el aro oscuro de la tapa, un poco dentro de su borde |
+| `room-lid-shine` | el brillo de la tapa, un arco claro junto a su borde |
 | `aim-line` | la línea blanca al 45 % que marca dónde caerá la criatura |
 | `danger-line` | la línea de peligro en calma |
 | `danger-line-alert` | la línea de peligro mientras cuenta: parpadea, más deprisa cuanto menos falta |
