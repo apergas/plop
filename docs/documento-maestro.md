@@ -28,10 +28,10 @@ Lo que se ha hecho y lo que queda por hacer en *¡Plop!*. Una fila por versión 
 | 0.5.0 · M-21 | El tarro de cristal: brillos, la boca abierta y la tapa al lado | hecho |
 | 0.5.0 · M-22 | Las notas del niño en los cromos | hecho |
 | 0.5.0 · M-23 | El Bestiario pasa a ser el Álbum de cromos | hecho |
-| 0.6.0 · M-24 | Las criaturas redondas: lisas, con luz de dibujo animado y contorno ([spec](specs/2026-12-14-version-0-6-0-design.md)) | spec |
-| 0.6.0 · M-25 | La habitación con volumen: la luna, la ventana, el escritorio, la estantería, los libros y la tapa | spec |
-| 0.6.0 · M-26 | El marco del tarro con los cantos redondos | spec |
-| 0.6.0 · M-27 | El acabado: el color del contorno como token, el icono de la web y el rendimiento | spec |
+| 0.6.0 · M-24 | Las criaturas redondas: lisas, con luz de dibujo animado y contorno ([spec](specs/2026-12-14-version-0-6-0-design.md) · [plan](plans/2026-12-14-version-0-6-0.md)) | plan |
+| 0.6.0 · M-25 | La habitación con volumen: la luna, la ventana, el escritorio, la estantería, los libros y la tapa | plan |
+| 0.6.0 · M-26 | El marco del tarro con los cantos redondos | plan |
+| 0.6.0 · M-27 | El acabado: el color del contorno como token, el icono de la web y el rendimiento | plan |
 | 0.7.0 | Poderes: el Imán y las habilidades de las criaturas ([ideas](ideas.md)) | idea |
 | 0.8.0 | Legendarias: las criaturas 9 y 10, Coloso y Albor ([ideas](ideas.md)) | idea |
 | Más adelante | Tarros distintos, el reto del día y las misiones | idea |
