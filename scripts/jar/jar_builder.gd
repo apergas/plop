@@ -1,9 +1,10 @@
 class_name JarBuilder extends RefCounted
 ## Constructor: static; builds the scene of the jar for its caller and keeps no state but the
-## shared physics material: the light, the backdrop (the purple gradient and its slow motes of
-## light), the jar (its invisible walls and floor, its glass frame and back), the orthographic
-## camera, thin lines (the danger line, the aim line) and their materials. The colours are tokens
-## of the game's layer (scene-*, jar-*...), read with UiTokens.color().
+## shared physics material: the light, the backdrop (the purple wall, the boy's room around it
+## from RoomBuilder and the slow motes of dust in the moonlight), the jar (its invisible walls and
+## floor, its glass back, frame, rim and shines), the orthographic camera, thin lines (the danger
+## line, the aim line) and their materials. The colours are tokens of the game's layer (scene-*,
+## jar-*, room-*...), read with UiTokens.color().
 
 ## The jar's glass back, behind every creature (the biggest is 1.48 m round).
 const BACK_Z := -1.8
@@ -14,6 +15,16 @@ const BACKDROP_SIZE := Vector2(40.0, 26.0)
 ## The glass frame seen around the jar, and its depth.
 const FRAME := 0.18
 const FRAME_DEPTH := 0.5
+## The lip on top of each wall, wider than the frame: the jar's open mouth.
+const RIM := 0.16
+const RIM_WIDTH := 0.4
+## The glass's two shines: in front of every creature (the biggest reaches z 0.74), behind the
+## lines (FRONT_Z). Each is (x from the left wall, width); both from SHINE_FROM to SHINE_TO of the
+## jar's height.
+const SHINE_Z := 1.2
+const SHINES: Array[Vector2] = [Vector2(0.45, 0.12), Vector2(0.75, 0.04)]
+const SHINE_FROM := 0.22
+const SHINE_TO := 0.86
 ## The invisible walls and floor: thick, and tall enough that nothing jumps out.
 const COLLIDER := 1.0
 const COLLIDER_HEIGHT := 16.0
@@ -38,7 +49,7 @@ void fragment() {
 static var _physics: PhysicsMaterial
 
 
-## The light, the gradient behind everything and (with motes) the floating motes of light.
+## The light, the wall's gradient, the room and (with motes) the floating motes of dust.
 static func backdrop(root: Node3D, motes := true) -> void:
 	light(root)
 	var quad := QuadMesh.new()
@@ -54,6 +65,7 @@ static func backdrop(root: Node3D, motes := true) -> void:
 	back.material_override = material
 	back.position = Vector3(0.0, JarSpec.VIEW_CENTER_Y, BACKDROP_Z)
 	root.add_child(back)
+	RoomBuilder.room(root)
 	if motes:
 		root.add_child(_motes())
 
@@ -77,7 +89,7 @@ static func light(root: Node, clear := false) -> void:
 
 
 ## The jar: invisible static walls and floor with the creatures' physics material, the dark
-## glass back and the light frame.
+## glass back, the light frame with a rim on top of each wall, and the glass's two shines.
 static func jar(root: Node3D) -> void:
 	var half := JarSpec.WIDTH / 2.0
 	root.add_child(_wall(Vector3(JarSpec.WIDTH + 2.0 * COLLIDER, COLLIDER, COLLIDER_DEPTH),
@@ -96,6 +108,15 @@ static func jar(root: Node3D) -> void:
 	for side: float in [-1.0, 1.0]:
 		root.add_child(_box(Vector3(FRAME, JarSpec.HEIGHT + FRAME, FRAME_DEPTH),
 			Vector3(side * (half + FRAME / 2.0), (JarSpec.HEIGHT - FRAME) / 2.0, 0.0), frame))
+	for side: float in [-1.0, 1.0]:
+		root.add_child(_box(Vector3(RIM_WIDTH, RIM, FRAME_DEPTH),
+			Vector3(side * (half + FRAME / 2.0), JarSpec.HEIGHT + RIM / 2.0, 0.0), frame))
+	var shine := unshaded(UiTokens.color(&"jar-shine"))
+	var low := JarSpec.HEIGHT * SHINE_FROM
+	var high := JarSpec.HEIGHT * SHINE_TO
+	for strip: Vector2 in SHINES:
+		root.add_child(_box(Vector3(strip.y, high - low, 0.02),
+			Vector3(-half + strip.x, (low + high) / 2.0, SHINE_Z), shine))
 
 
 ## The orthographic camera, head on, made current. The owner calls fit_camera() now and on
@@ -163,7 +184,7 @@ static func _wall(size: Vector3, at: Vector3) -> StaticBody3D:
 	return body
 
 
-## Motes of light that rise slowly behind the jar, fading in and out.
+## Motes of dust that rise slowly in the moonlight behind the jar, fading in and out.
 static func _motes() -> CPUParticles3D:
 	var particles := CPUParticles3D.new()
 	particles.amount = MOTES

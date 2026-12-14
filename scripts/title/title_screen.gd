@@ -1,23 +1,23 @@
 class_name TitleScreen extends Node
 ## Main scene. Shows the game's name over the empty jar and its backdrop, with its big buttons in
-## the lower half: Seguir (only while a round is kept), Jugar, Bestiario and Opciones. Owns the
-## only AudioDirector, the options and the profile (the record, the bestiary and the kept round),
+## the lower half: Seguir (only while a round is kept), Jugar, Álbum and Opciones. Owns the
+## only AudioDirector, the options and the profile (the record, the album and the kept round),
 ## loaded from the save (SaveStore) at the start, and creates a Game for each session; when the
 ## Game emits quit_to_title it frees it and shows the title again. Pattern taken from
 ## Villaclaro's scripts/title/title_screen.gd. Seguir resumes the kept round; Jugar with one kept
-## asks first (a ConfirmWindow: Empezar forgets it). Bestiario and Opciones open a BestiaryWindow
+## asks first (a ConfirmWindow: Empezar forgets it). Álbum and Opciones open an AlbumWindow
 ## or an OptionsWindow over the title; an options change is put into effect at once
 ## (DisplaySettings, the volumes) and saved. It plays the title's tune (MusicScore.TITLE) whenever
 ## it shows itself. With --autoplay the Game starts at once (a new round)
 ## and the run quits when it goes back to the title; with --autoplay-menu too, the title first
-## shows itself, the bestiary, the options and, with a round kept, the question of Jugar
+## shows itself, the album, the options and, with a round kept, the question of Jugar
 ## (_tour()), then starts the Game (resuming the kept round, if there is one).
 
 const GAME_SCENE := preload("res://scenes/game/game.tscn")
 const TITLE_TEXT := "¡Plop!"
 const SUBTITLE_TEXT := "junta dos iguales"
 const PLAY_TEXT := "Jugar"
-const BESTIARY_TEXT := "Bestiario"
+const ALBUM_TEXT := "Álbum"
 const OPTIONS_TEXT := "Opciones"
 const RESUME_TEXT := "Seguir"
 const NEW_ROUND_TITLE := "¿Tarro nuevo?"
@@ -132,7 +132,7 @@ func _build_menu() -> void:
 	if _has_kept_round():
 		_add_button(RESUME_TEXT, _start_game.bind(true))
 	_add_button(PLAY_TEXT, _on_play)
-	_add_button(BESTIARY_TEXT, _open_bestiary)
+	_add_button(ALBUM_TEXT, _open_album)
 	_add_button(OPTIONS_TEXT, _open_options)
 	_bottom = Control.new()
 	_bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -182,10 +182,10 @@ func _start_new_round() -> void:
 	_start_game()
 
 
-func _open_bestiary() -> void:
+func _open_album() -> void:
 	if _window:
 		return
-	var window := BestiaryWindow.new(_profile)
+	var window := AlbumWindow.new(_profile)
 	window.closed.connect(_close_window)
 	_show_window(window)
 
@@ -244,16 +244,16 @@ func _on_quit_to_title() -> void:
 
 
 #region Autoplay
-## --autoplay-menu: the title, the bestiary (and its end), the options and, with a round kept, the
+## --autoplay-menu: the title, the album (and its end), the options and, with a round kept, the
 ## question of Jugar (closed with Volver), then the game, resuming the kept round if there is one.
 ## A window is looked up again after each wait: it may have gone.
 func _tour() -> void:
 	await get_tree().create_timer(TOUR_STEP).timeout
-	_open_bestiary()
+	_open_album()
 	await get_tree().create_timer(TOUR_STEP).timeout
-	var bestiary := _window as BestiaryWindow
-	if is_instance_valid(bestiary):
-		bestiary.scroll.scroll_vertical = int(bestiary.scroll.get_v_scroll_bar().max_value)
+	var album := _window as AlbumWindow
+	if is_instance_valid(album):
+		album.scroll.scroll_vertical = int(album.scroll.get_v_scroll_bar().max_value)
 	await get_tree().create_timer(TOUR_STEP).timeout
 	_close_window()
 	_open_options()

@@ -31,6 +31,16 @@ La barra de carga de las ayudas, lleno sobre vacío (`surface-track` sobre el bo
 
 La barra nunca es el único aviso: el número del botón («Romper ×1») dice las cargas.
 
+### El álbum
+
+| Par | `juego` | `alto-contraste` |
+| --- | --- | --- |
+| `album-ink` sobre `album-card` | 11,1:1 | 21,0:1 |
+| `album-ink` sobre `album-slot` | 6,4:1 | 15,5:1 |
+| `album-ink-soft` sobre `album-card` | 6,4:1 | 16,8:1 |
+
+La tinta suave solo va sobre un cromo. El título y la cuenta van sobre la ventana, como siempre.
+
 ## Tema «Alto contraste»
 
 La opción de Opciones: ventanas opacas (`purple-950`), texto secundario y desactivado más claros, separadores visibles (7:1) y lo elegido más claro.
@@ -39,6 +49,6 @@ La opción de Opciones: ventanas opacas (`purple-950`), texto secundario y desac
 
 - La línea de peligro, además de ponerse roja, parpadea, y más deprisa cuanto menos falta.
 - El récord nuevo se dice con palabras: «¡Nuevo récord!».
-- Una criatura sin descubrir es una silueta con «???».
+- Una criatura sin descubrir es un hueco con su número y la silueta, sin nombre.
 - En un selector, la opción activa va rellena y dice «Sí» o «No».
 - Una ayuda que no se puede usar se apaga, y su botón dice cuántas quedan («Romper ×0»); mientras se elige qué romper, el botón se queda pulsado y una pista lo dice con palabras.
