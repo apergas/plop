@@ -1,10 +1,11 @@
 class_name LowPoly extends RefCounted
-## Constructor: static; builds faceted low-poly meshes for its caller and keeps no state. A blob
-## is a lathe of rings taken from a side profile, every other ring turned half a segment, with
-## one normal per face (flat shading), so it reads as a cut gem instead of a smooth sphere: the
-## creatures' balls, the seta's cap and the golem's moss are blobs. The primitives (sphere, cone,
-## cylinder) are their eyes, ears, horns and wings. Copied from Villaclaro's
-## scripts/battle/low_poly.gd, trimmed to what the creatures use.
+## Constructor: static; builds simple meshes for its caller and keeps no state. A blob is a lathe
+## of rings taken from a side profile: smooth (shared normals, the rings aligned), it is a round
+## body (the creatures' bodies, the seta's cap, the golem's moss); faceted (one normal per face,
+## every other ring turned half a segment), a cut gem. The primitives (sphere, cone, cylinder)
+## are the creatures' eyes, ears and horns and the room's moon and lid; rounded_box is a block
+## with rounded edges (the room's wood and books, the jar's frame). First copied from
+## Villaclaro's scripts/battle/low_poly.gd.
 
 
 ## Lathe of profile (x = radius, y = height, bottom to top) around +Y with segments sides and

@@ -56,6 +56,7 @@ const JUEGO := {
 	&"danger-line": Color("#ffffff59"),
 	&"danger-line-alert": Color("#ff4a4a"),
 	&"creature-silhouette": Color("#0b0716"),
+	&"creature-outline": Color("#1a1020"),
 	&"album-page": Color("#d8c8a2"),
 	&"album-slot": Color("#c3b088"),
 	&"album-card": Color("#f3e8cf"),

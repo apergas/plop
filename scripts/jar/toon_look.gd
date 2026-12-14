@@ -4,9 +4,9 @@ class_name ToonLook extends RefCounted
 ## tones, lit or in shade, a soft highlight and a rim of light at the edge, lit by one fixed light
 ## up on the left, so it reads the same in every world) and a dark outline put on a mesh as its
 ## overlay (the mesh grown along its normals and seen from behind).
+## The outline's colour is the token creature-outline.
 
 const LIGHT_DIR := Vector3(-0.45, 0.65, 0.6)
-const OUTLINE_COLOR := Color("#1a1020")
 const TOON_SHADER := """
 shader_type spatial;
 render_mode unshaded;
@@ -70,7 +70,7 @@ static func outlined(node: MeshInstance3D, width: float) -> MeshInstance3D:
 			_outline.code = OUTLINE_SHADER
 		var result := ShaderMaterial.new()
 		result.shader = _outline
-		result.set_shader_parameter("color", OUTLINE_COLOR)
+		result.set_shader_parameter("color", UiTokens.color(&"creature-outline"))
 		result.set_shader_parameter("width", width)
 		_materials[key] = result
 	node.material_overlay = _materials[key]
