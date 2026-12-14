@@ -11,7 +11,8 @@ class_name TitleScreen extends Node
 ## it shows itself. With --autoplay the Game starts at once (a new round)
 ## and the run quits when it goes back to the title; with --autoplay-menu too, the title first
 ## shows itself, the album, the options and, with a round kept, the question of Jugar
-## (_tour()), then starts the Game (resuming the kept round, if there is one).
+## (_tour()), then starts the Game (resuming the kept round, if there is one). With --qa (on the
+## web, ?qa) it creates a QaBridge and hands it each Game.
 
 const GAME_SCENE := preload("res://scenes/game/game.tscn")
 const TITLE_TEXT := "¡Plop!"
@@ -36,6 +37,7 @@ var _window: ModalWindow
 ## The spacer under the buttons: as tall as it takes to lift them over the jar's floor.
 var _bottom: Control
 var _game: Game
+var _qa: QaBridge
 var _autoplay := false
 
 #region Autoplay
@@ -53,6 +55,10 @@ func _ready() -> void:
 	_audio = AudioDirector.new()
 	add_child(_audio)
 	_audio.set_volumes(_options.music_volume, _options.sfx_volume)
+	if RunFlags.qa():
+		_qa = QaBridge.new()
+		_qa.setup(_profile, _options)
+		add_child(_qa)
 	get_viewport().size_changed.connect(_fit)
 	if _autoplay and not RunFlags.autoplay_menu():
 		_start_game()
@@ -229,11 +235,15 @@ func _start_game(resume := false) -> void:
 	_game.setup(_audio, _options, _profile, resume)
 	_game.quit_to_title.connect(_on_quit_to_title)
 	add_child(_game)
+	if _qa:
+		_qa.watch(_game)
 
 
 func _on_quit_to_title() -> void:
 	if _game == null:
 		return
+	if _qa:
+		_qa.watch(null)
 	remove_child(_game)
 	_game.queue_free()
 	_game = null

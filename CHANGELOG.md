@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 0.6.1 (2026)
+
+- Con el design system v1.0.0.
+- Nada cambia al jugar.
+- La versión web, abierta con `?qa`, publica su estado para un bot de pruebas que la juega en el navegador.
+
 ## 0.6.0 (2026)
 
 - Con el design system v1.0.0.
