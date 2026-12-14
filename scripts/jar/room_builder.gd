@@ -1,16 +1,18 @@
 class_name RoomBuilder extends RefCounted
 ## Constructor: static; builds the boy's room around the jar, at night, and keeps no state: the
 ## desk the jar stands on, the window with the moon and its stars (up on the left), the shelf with
-## its books (up on the right) and the jar's lid standing by them. The wall's things (desk,
-## window) are flat unshaded meshes; the things in the room (the moon, the shelf, the books, the
-## lid) have volume, drawn with ToonLook like the creatures. All in dim room-* tokens, between
+## its books (up on the right) and the jar's lid standing by them. Only the window's glass, its
+## stars and the desk's front are flat; the rest is rounded blocks (LowPoly.rounded_box) and
+## balls with volume, drawn with ToonLook like the creatures. All in dim room-* tokens, between
 ## the wall (JarBuilder.BACKDROP_Z) and the jar's back (JarBuilder.BACK_Z), so the creatures and
 ## the HUD always read over it. Metres of the jar: the floor at y 0. JarBuilder.backdrop() calls
 ## room().
 
-## The desk: its top is level with the jar frame's bottom; a light edge, then the dark front.
+## The desk: a rounded board tipped towards the camera, so its top shows behind the jar (from
+## DESK_TOP down at its front edge), then the dark front.
 const DESK_TOP := -0.18
-const DESK_EDGE := 0.14
+const DESK_BOARD := Vector2(0.2, 1.4)
+const DESK_TURN := 14.0
 const DESK_DEPTH := 6.0
 const DESK_WIDTH := 40.0
 const DESK_Z := -4.0
@@ -19,6 +21,11 @@ const WINDOW_AT := Vector2(-2.3, 10.0)
 const WINDOW_SIZE := Vector2(2.6, 2.2)
 const WINDOW_BAR := 0.1
 const WINDOW_Z := -5.4
+## The frame's wood: its bars' width and depth, and the sill under it (size, how far it sticks
+## out at each side, its tip towards the camera).
+const FRAME_WOOD := Vector2(0.16, 0.24)
+const SILL := Vector3(0.18, 0.5, 0.15)
+const SILL_TURN := 18.0
 const MOON_AT := Vector2(0.55, 0.45)
 const MOON_RADIUS := 0.32
 const MOON_HALO := 0.4
@@ -47,6 +54,9 @@ const BOOK_BAND := 0.05
 const SHELF_DEPTH := 0.7
 const SHELF_TURN := 10.0
 const ROOM_OUTLINE := 0.02
+## How round the blocks' edges are: a share of their thinnest side, never past ROUND_MAX.
+const ROUND_SHARE := 0.35
+const ROUND_MAX := 0.07
 ## The lid, a short cylinder seen nearly head on, standing on the shelf right of the books,
 ## leaning on them and turned a little so its edge shows.
 const LID_AT := Vector2(3.2, 0.0)
@@ -68,15 +78,20 @@ static func room(root: Node3D) -> void:
 
 
 static func _desk(root: Node3D) -> void:
-	root.add_child(_box(Vector2(DESK_WIDTH, DESK_EDGE),
-		Vector3(0.0, DESK_TOP - DESK_EDGE / 2.0, DESK_Z), &"room-wood"))
+	var tip := deg_to_rad(DESK_TURN)
+	var reach := (DESK_BOARD.x * cos(tip) + DESK_BOARD.y * sin(tip)) / 2.0
+	var board := _solid(Vector3(DESK_WIDTH, DESK_BOARD.x, DESK_BOARD.y),
+		Vector3(0.0, DESK_TOP + reach - 2.0 * DESK_BOARD.x, DESK_Z), UiTokens.color(&"room-wood"))
+	board.rotation_degrees.x = DESK_TURN
+	root.add_child(board)
+	var front := board.position.y - reach
 	root.add_child(_box(Vector2(DESK_WIDTH, DESK_DEPTH),
-		Vector3(0.0, DESK_TOP - DESK_EDGE - DESK_DEPTH / 2.0, DESK_Z), &"room-wood-dark"))
+		Vector3(0.0, front - DESK_DEPTH / 2.0, DESK_Z - 1.0), &"room-wood-dark"))
 
 
 static func _window(root: Node3D) -> void:
 	var at := Vector3(WINDOW_AT.x, WINDOW_AT.y, WINDOW_Z)
-	root.add_child(_box(WINDOW_SIZE, at, &"room-wood"))
+	var wood := UiTokens.color(&"room-wood")
 	var glass := WINDOW_SIZE - Vector2.ONE * 2.0 * WINDOW_BAR
 	root.add_child(_box(glass, at + Vector3(0.0, 0.0, 0.02), &"room-window"))
 	var moon := at + Vector3(MOON_AT.x, MOON_AT.y, 0.03)
@@ -89,12 +104,20 @@ static func _window(root: Node3D) -> void:
 		root.add_child(_ball(crater.z * MOON_RADIUS, moon + Vector3(face.x, face.y,
 			depth - crater.z * MOON_RADIUS * 0.6), moon_color.darkened(0.14)))
 	for star: Vector2 in STARS:
-		root.add_child(_box(Vector2.ONE * STAR, at + Vector3(star.x, star.y, 0.04),
-			&"room-moon"))
-	root.add_child(_box(Vector2(WINDOW_BAR, glass.y), at + Vector3(0.0, 0.0, BARS_Z),
-		&"room-wood"))
-	root.add_child(_box(Vector2(glass.x, WINDOW_BAR), at + Vector3(0.0, 0.0, BARS_Z),
-		&"room-wood"))
+		root.add_child(_disc(STAR / 2.0, at + Vector3(star.x, star.y, 0.04), &"room-moon"))
+	var half := WINDOW_SIZE / 2.0 - Vector2.ONE * FRAME_WOOD.x / 2.0
+	var bars := at + Vector3(0.0, 0.0, BARS_Z)
+	for side: float in [-1.0, 1.0]:
+		root.add_child(_solid(Vector3(FRAME_WOOD.x, WINDOW_SIZE.y, FRAME_WOOD.y),
+			bars + Vector3(side * half.x, 0.0, 0.0), wood))
+		root.add_child(_solid(Vector3(WINDOW_SIZE.x, FRAME_WOOD.x, FRAME_WOOD.y),
+			bars + Vector3(0.0, side * half.y, 0.0), wood))
+	root.add_child(_solid(Vector3(WINDOW_BAR, glass.y, FRAME_WOOD.y * 0.8), bars, wood))
+	root.add_child(_solid(Vector3(glass.x, WINDOW_BAR, FRAME_WOOD.y * 0.8), bars, wood))
+	var sill := _solid(Vector3(WINDOW_SIZE.x + 2.0 * SILL.x, SILL.z, SILL.y),
+		bars + Vector3(0.0, -WINDOW_SIZE.y / 2.0 - SILL.z / 2.0, 0.1), wood)
+	sill.rotation_degrees.x = SILL_TURN
+	root.add_child(sill)
 
 
 static func _shelf(root: Node3D) -> void:
@@ -111,7 +134,7 @@ static func _shelf(root: Node3D) -> void:
 			Vector3(x + book.x / 2.0, top + book.y / 2.0, SHELF_Z + 0.02), color)
 		node.rotation_degrees = Vector3(BOOK_TURN.x, BOOK_TURN.y, book.z)
 		for band: float in BOOK_BANDS:
-			var stripe := _solid(Vector3(book.x + 0.01, BOOK_BAND, BOOK_DEPTH + 0.01),
+			var stripe := _solid(Vector3(book.x + 0.012, BOOK_BAND, BOOK_DEPTH + 0.012),
 				Vector3(0.0, band * book.y, 0.0), color.lightened(0.3))
 			stripe.material_overlay = null
 			node.add_child(stripe)
@@ -142,10 +165,10 @@ static func _shelf(root: Node3D) -> void:
 	root.add_child(lid)
 
 
-## A box with depth, toon-shaded in color with an outline.
+## A block with depth and rounded edges, toon-shaded in color with an outline.
 static func _solid(size: Vector3, at: Vector3, color: Color) -> MeshInstance3D:
-	var mesh := BoxMesh.new()
-	mesh.size = size
+	var thin := minf(size.x, minf(size.y, size.z))
+	var mesh := LowPoly.rounded_box(size, minf(thin * ROUND_SHARE, ROUND_MAX))
 	var node := ToonLook.outlined(_mesh(mesh, color), ROOM_OUTLINE)
 	node.position = at
 	return node

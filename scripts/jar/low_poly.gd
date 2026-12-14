@@ -68,3 +68,62 @@ static func _triangle(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3) -> vo
 	st.add_vertex(a)
 	st.add_vertex(b)
 	st.add_vertex(c)
+
+
+## A box of size with its edges and corners rounded to radius (each curve cut in steps), smooth
+## normals: a rounded block for the room's wood, books and the jar's frame.
+static func rounded_box(size: Vector3, radius: float, steps := 4) -> ArrayMesh:
+	var half := size / 2.0
+	var r := minf(radius, minf(half.x, minf(half.y, half.z)) * 0.99)
+	var inner := half - Vector3.ONE * r
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# Each face: its normal axis, then the two axes it spans.
+	for face: Vector3i in [Vector3i(0, 1, 2), Vector3i(1, 2, 0), Vector3i(2, 0, 1)]:
+		for sign: float in [-1.0, 1.0]:
+			var us := _band(half[face.y], r, steps)
+			var vs := _band(half[face.z], r, steps)
+			for i in us.size() - 1:
+				for j in vs.size() - 1:
+					var quad: Array[Vector3] = []
+					for corner: Vector2i in [Vector2i(i, j), Vector2i(i + 1, j),
+							Vector2i(i + 1, j + 1), Vector2i(i, j + 1)]:
+						var p := Vector3.ZERO
+						p[face.x] = sign * half[face.x]
+						p[face.y] = us[corner.x]
+						p[face.z] = vs[corner.y]
+						quad.append(p)
+					var out := Vector3.ZERO
+					out[face.x] = sign
+					_rounded_triangle(st, inner, r, out, quad[0], quad[1], quad[2])
+					_rounded_triangle(st, inner, r, out, quad[0], quad[2], quad[3])
+	return st.commit()
+
+
+## The positions along one axis of a face: a band of steps at each end (where the edge curves)
+## and nothing between them.
+static func _band(half: float, r: float, steps: int) -> PackedFloat32Array:
+	var result := PackedFloat32Array()
+	for k in steps + 1:
+		result.append(-half + r * k / steps)
+	for k in steps + 1:
+		result.append(half - r + r * k / steps)
+	return result
+
+
+static func _rounded_triangle(st: SurfaceTool, inner: Vector3, r: float, out: Vector3,
+		a: Vector3, b: Vector3, c: Vector3) -> void:
+	var points: Array[Vector3] = []
+	var normals: Array[Vector3] = []
+	for p: Vector3 in [a, b, c]:
+		var core := p.clamp(-inner, inner)
+		var normal := (p - core).normalized()
+		points.append(core + normal * r)
+		normals.append(normal)
+	# Godot draws clockwise faces as front faces.
+	if (points[1] - points[0]).cross(points[2] - points[0]).dot(out) > 0.0:
+		points.reverse()
+		normals.reverse()
+	for k in 3:
+		st.set_normal(normals[k])
+		st.add_vertex(points[k])

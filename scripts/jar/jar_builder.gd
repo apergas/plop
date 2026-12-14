@@ -103,13 +103,13 @@ static func jar(root: Node3D) -> void:
 	frame.albedo_color = UiTokens.color(&"jar-frame")
 	frame.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	frame.roughness = 0.3
-	root.add_child(_box(Vector3(JarSpec.WIDTH + 2.0 * FRAME, FRAME, FRAME_DEPTH),
+	root.add_child(_rounded(Vector3(JarSpec.WIDTH + 2.0 * FRAME, FRAME, FRAME_DEPTH),
 		Vector3(0.0, -FRAME / 2.0, 0.0), frame))
 	for side: float in [-1.0, 1.0]:
-		root.add_child(_box(Vector3(FRAME, JarSpec.HEIGHT + FRAME, FRAME_DEPTH),
+		root.add_child(_rounded(Vector3(FRAME, JarSpec.HEIGHT + FRAME, FRAME_DEPTH),
 			Vector3(side * (half + FRAME / 2.0), (JarSpec.HEIGHT - FRAME) / 2.0, 0.0), frame))
 	for side: float in [-1.0, 1.0]:
-		root.add_child(_box(Vector3(RIM_WIDTH, RIM, FRAME_DEPTH),
+		root.add_child(_rounded(Vector3(RIM_WIDTH, RIM, FRAME_DEPTH),
 			Vector3(side * (half + FRAME / 2.0), JarSpec.HEIGHT + RIM / 2.0, 0.0), frame))
 	var shine := unshaded(UiTokens.color(&"jar-shine"))
 	var low := JarSpec.HEIGHT * SHINE_FROM
@@ -165,6 +165,16 @@ static func physics_material() -> PhysicsMaterial:
 static func _box(size: Vector3, at: Vector3, material: Material) -> MeshInstance3D:
 	var mesh := BoxMesh.new()
 	mesh.size = size
+	return _instance(mesh, at, material)
+
+
+## A block of size with rounded edges (the frame and its rims): it catches the light like glass.
+static func _rounded(size: Vector3, at: Vector3, material: Material) -> MeshInstance3D:
+	var thin := minf(size.x, minf(size.y, size.z))
+	return _instance(LowPoly.rounded_box(size, thin * 0.45), at, material)
+
+
+static func _instance(mesh: Mesh, at: Vector3, material: Material) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
 	node.mesh = mesh
 	node.material_override = material
