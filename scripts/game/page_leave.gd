@@ -1,16 +1,11 @@
 class_name PageLeave extends Node
 ## Node, a piece of Game: on the web it reports leaving when the page is hidden (visibilitychange
 ## to hidden: another tab, the phone's home screen, a reload, a closed tab) or left (pagehide),
-## which no Godot notification tells; Game keeps the round then. Right after, it starts the
-## engine's write of user:// to IndexedDB (flush()), which Godot would only start on the next
-## frame, and a page that is going away gets none. Off the web it does nothing.
+## which no Godot notification tells; Game keeps the round then. What it keeps outlives a page that
+## is going away because SaveStore also writes the save to the browser's localStorage at once.
+## Off the web it does nothing.
 
 signal leaving
-
-## The engine's IndexedDB write (GodotFS, internal to Godot 4.7.2's web build, reached by eval in
-## the engine's context), unless one is already running. It checks first, so an engine without it
-## only loses the early write.
-const FLUSH_JS := "if (typeof GodotFS !== 'undefined' && !GodotFS._syncing) { GodotFS.sync(); }"
 
 var _document: JavaScriptObject
 var _window: JavaScriptObject
@@ -39,12 +34,5 @@ func _exit_tree() -> void:
 
 func _page_event(args: Array) -> void:
 	var event: JavaScriptObject = args[0]
-	if str(event.type) != "pagehide" and str(_document.visibilityState) != "hidden":
-		return
-	leaving.emit()
-	flush()
-
-
-## Starts writing user:// to IndexedDB now.
-func flush() -> void:
-	JavaScriptBridge.eval(FLUSH_JS)
+	if str(event.type) == "pagehide" or str(_document.visibilityState) == "hidden":
+		leaving.emit()
