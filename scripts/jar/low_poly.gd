@@ -128,3 +128,47 @@ static func _rounded_triangle(st: SurfaceTool, inner: Vector3, r: float, out: Ve
 	for k in 3:
 		st.set_normal(normals[k])
 		st.add_vertex(points[k])
+
+
+## A slab thick metres deep from outline (a polygon in the XY plane, either winding, may be
+## concave), centred on z 0: flat front and back, sides that share their normals, so an outline
+## grown along them runs round it unbroken. The creatures' wings.
+static func slab(outline: PackedVector2Array, thick: float) -> ArrayMesh:
+	var half := thick / 2.0
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# Front and back: one flat normal each.
+	st.set_smooth_group(0xFFFFFFFF)
+	var triangles := Geometry2D.triangulate_polygon(outline)
+	for face: float in [1.0, -1.0]:
+		for i in range(0, triangles.size(), 3):
+			var a := outline[triangles[i]]
+			var b := outline[triangles[i + 1]]
+			var c := outline[triangles[i + 2]]
+			_facing(st, Vector3(a.x, a.y, face * half), Vector3(b.x, b.y, face * half),
+				Vector3(c.x, c.y, face * half), Vector3(0.0, 0.0, face))
+	# The sides: shared normals, each quad facing out of the polygon.
+	st.set_smooth_group(1)
+	for i in outline.size():
+		var p := outline[i]
+		var q := outline[(i + 1) % outline.size()]
+		var side := Vector2((q - p).y, -(q - p).x).normalized()
+		if Geometry2D.is_point_in_polygon((p + q) / 2.0 + side * 0.001, outline):
+			side = -side
+		var out := Vector3(side.x, side.y, 0.0)
+		_facing(st, Vector3(p.x, p.y, half), Vector3(q.x, q.y, half), Vector3(q.x, q.y, -half), out)
+		_facing(st, Vector3(p.x, p.y, half), Vector3(q.x, q.y, -half), Vector3(p.x, p.y, -half), out)
+	st.generate_normals()
+	return st.commit()
+
+
+## Adds the triangle a, b, c wound so its front faces out.
+static func _facing(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, out: Vector3) -> void:
+	# Godot draws clockwise faces as front faces.
+	if (b - a).cross(c - a).dot(out) > 0.0:
+		var swap := b
+		b = c
+		c = swap
+	st.add_vertex(a)
+	st.add_vertex(b)
+	st.add_vertex(c)

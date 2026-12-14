@@ -1,22 +1,24 @@
 class_name CreatureLooks extends RefCounted
 ## Constructor: static; builds the figure of a creature from its CreatureData for its caller
 ## (CreatureBody, DropAim, CreatureView, the PWA icon tool) and keeps no state but a cache of
-## materials. Every creature is a faceted ball (LowPoly.blob) facing the camera (+Z) with two
-## eyes, plus the one or two features of its look (data.look), in data.accent:
+## materials. Every creature is a smooth round body (LowPoly.blob, its hand-made profile cut
+## along a curve) facing the camera (+Z), drawn with ToonLook (two tones, a highlight, a rim of
+## light) and a dark outline, with two eyes, plus the one or two features of its look
+## (data.look), in data.accent:
 ## - gota: a drop, its tip up;
 ## - slime: a squashed ball with a mouth; slime_mejillas: the same with pink cheeks;
 ## - seta: a cream ball (accent) under a red cap (color) with cream dots;
-## - murcielago: two big dark wings rising in a V from the shoulders;
+## - murcielago: two big dark wings, thin slabs, rising in a V from the shoulders;
 ## - lobo: two ears and a light snout with a dark nose;
-## - golem: a rougher stone ball with moss on top;
+## - golem: a lumpy stone (fixed lumps) with moss on top;
 ## - dragon: two small horns between two big darker wings rising in a V from the shoulders.
 ## Sizes are fractions of the radius, so a figure reads the same at any size. Seen head on, from
-## far and on a small screen. silhouette paints every part in creature-silhouette, unlit (the
-## album's empty slot).
+## far and on a small screen. silhouette paints every part in creature-silhouette, flat, unlit
+## and without outline (the album's empty slot).
 
 const SEGMENTS := 28
-## The golem's stone has fewer sides: it looks rougher.
-const ROCK_SEGMENTS := 12
+## How far the golem's lumps push its stone in and out, as a share of its radius.
+const LUMP := 0.07
 const RINGS := 14
 ## Each step of a hand-made profile (drop, slime, dome) is cut in this many, along a smooth curve.
 const PROFILE_SUBDIVISIONS := 4
@@ -30,6 +32,8 @@ const SHINE_COLOR := Color.WHITE
 ## A wing's outline, from the shoulder round to its tip and down its scalloped edge.
 const WING_EDGE: Array[Vector2] = [Vector2(0.0, 0.95), Vector2(0.9, 1.85), Vector2(0.9, 1.4),
 		Vector2(0.75, 1.5), Vector2(0.72, 1.2), Vector2(0.52, 1.3), Vector2(0.4, 1.0)]
+## How thick a wing is, in radii: enough for its light and its outline to read.
+const WING_THICK := 0.08
 
 static var _materials := {}
 
@@ -76,7 +80,7 @@ static func build(data: CreatureData, silhouette := false) -> Node3D:
 				Vector3(0.0, -0.08 * r, 1.13 * r))
 		"golem":
 			eye_y = 0.1
-			_outlined(r, silhouette, _add(root, _blob(_ball(r), ROCK_SEGMENTS), main))
+			_outlined(r, silhouette, _add(root, _lumpy(_blob(_ball(r), SEGMENTS)), main))
 			_outlined(r, silhouette, _add(root, _blob(_dome(0.85 * r, 0.4 * r), SEGMENTS), second,
 				Vector3(0.0, 0.62 * r, 0.0)))
 		"dragon":
@@ -92,6 +96,24 @@ static func build(data: CreatureData, silhouette := false) -> Node3D:
 ## A smooth lathe of profile, its hand-made steps first cut along a curve.
 static func _blob(profile: Array[Vector2], segments: int) -> ArrayMesh:
 	return LowPoly.blob(_soft(profile), segments, true)
+
+
+## mesh with every point pushed in or out by a fixed pattern of its direction (three sines), the
+## normals made again: the same lumps every time, a smooth-lit stone and not a ball.
+static func _lumpy(mesh: ArrayMesh) -> ArrayMesh:
+	var tool := MeshDataTool.new()
+	tool.create_from_surface(mesh, 0)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(1)
+	for face in tool.get_face_count():
+		for k in 3:
+			var p := tool.get_vertex(tool.get_face_vertex(face, k))
+			var d := p.normalized()
+			var lump := sin(5.0 * d.x + 1.3) * sin(4.0 * d.y + 0.7) * sin(5.0 * d.z + 2.1)
+			st.add_vertex(p * (1.0 + LUMP * lump))
+	st.generate_normals()
+	return st.commit()
 
 
 ## Each step of profile cut in PROFILE_SUBDIVISIONS along a Catmull-Rom curve through its points
@@ -164,21 +186,19 @@ static func _ears(root: Node3D, r: float, radius: float, height: float, x: float
 			_outlined(r, false, ear)
 
 
-## Two flat scalloped membranes for wings, behind the head: each rises from the upper shoulder to a
-## tip up and out, with three scallops along its lower edge. WING_EDGE is the right wing's outline
-## in radii (x out, y up), no point past 0.9 sideways (CreatureBody keeps the figure upright), so
-## nothing pokes through the jar's wall.
+## Two scalloped wings behind the head, each a thin slab (LowPoly.slab) with its outline: each
+## rises from the upper shoulder to a tip up and out, with three scallops along its lower edge.
+## WING_EDGE is the right wing's outline in radii (x out, y up), no point past 0.9 sideways
+## (CreatureBody keeps the figure upright), so nothing pokes through the jar's wall.
 static func _wings(root: Node3D, r: float, material: Material) -> void:
 	for side: float in [-1.0, 1.0]:
-		var st := SurfaceTool.new()
-		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		for i in range(1, WING_EDGE.size() - 1):
-			for corner: Vector2 in [WING_EDGE[0], WING_EDGE[i], WING_EDGE[i + 1]]:
-				st.add_vertex(Vector3(side * corner.x * r, corner.y * r, -0.15 * r))
-			for corner: Vector2 in [WING_EDGE[0], WING_EDGE[i + 1], WING_EDGE[i]]:
-				st.add_vertex(Vector3(side * corner.x * r, corner.y * r, -0.15 * r))
-		st.generate_normals()
-		_add(root, st.commit(), material)
+		var outline := PackedVector2Array()
+		for corner: Vector2 in WING_EDGE:
+			outline.append(Vector2(side * corner.x * r, corner.y * r))
+		var wing := _add(root, LowPoly.slab(outline, WING_THICK * r), material,
+			Vector3(0.0, 0.0, -0.15 * r))
+		if material is ShaderMaterial:
+			_outlined(r, false, wing)
 
 
 ## Two eyes on the front of a ball of radius r, at height y (times r), each with its shine.
