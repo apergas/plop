@@ -52,6 +52,11 @@
 	--danger-line: #ffffff59;
 	--danger-line-alert: #ff4a4a;
 	--creature-silhouette: #0b0716;
+	--album-page: #d8c8a2;
+	--album-slot: #c3b088;
+	--album-card: #f3e8cf;
+	--album-ink: #3e2a1c;
+	--album-ink-soft: #6a4c32;
 	--space-1: 4px;
 	--space-2: 8px;
 	--space-3: 12px;
@@ -85,7 +90,7 @@
 	--button-big-h: 80px;
 	--hud-button: 64px;
 	--next-view: 80px;
-	--bestiary-view: 160px;
+	--album-view: 160px;
 	--slider-w: 240px;
 	--hud-combo-top: 196px;
 	--power-button-w: 176px;
@@ -110,4 +115,9 @@
 	--border-subtle: #a197bd;
 	--text-secondary: #ddd6ee;
 	--text-disabled: #a197bd;
+	--album-page: #fff6e0;
+	--album-slot: #eadcbc;
+	--album-card: #ffffff;
+	--album-ink: #000000;
+	--album-ink-soft: #2a1a0c;
 }

@@ -54,6 +54,11 @@ const JUEGO := {
 	&"danger-line": Color("#ffffff59"),
 	&"danger-line-alert": Color("#ff4a4a"),
 	&"creature-silhouette": Color("#0b0716"),
+	&"album-page": Color("#d8c8a2"),
+	&"album-slot": Color("#c3b088"),
+	&"album-card": Color("#f3e8cf"),
+	&"album-ink": Color("#3e2a1c"),
+	&"album-ink-soft": Color("#6a4c32"),
 }
 
 const ALTO_CONTRASTE := {
@@ -65,6 +70,11 @@ const ALTO_CONTRASTE := {
 	&"border-subtle": Color("#a197bd"),
 	&"text-secondary": Color("#ddd6ee"),
 	&"text-disabled": Color("#a197bd"),
+	&"album-page": Color("#fff6e0"),
+	&"album-slot": Color("#eadcbc"),
+	&"album-card": Color("#ffffff"),
+	&"album-ink": Color("#000000"),
+	&"album-ink-soft": Color("#2a1a0c"),
 }
 
 # spacing
@@ -109,7 +119,7 @@ const BUTTON_BIG_W := 400
 const BUTTON_BIG_H := 80
 const HUD_BUTTON := 64
 const NEXT_VIEW := 80
-const BESTIARY_VIEW := 160
+const ALBUM_VIEW := 160
 const SLIDER_W := 240
 const HUD_COMBO_TOP := 196
 const POWER_BUTTON_W := 176

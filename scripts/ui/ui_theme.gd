@@ -1,6 +1,6 @@
 class_name UiTheme extends DsTheme
 ## Constructor: static; the game's theme: the design system core's DsTheme plus the game's own
-## part (the points, the combo and the logo labels, the helps' charge bar) and its big buttons.
+## part (the points, the combo and the logo labels, the helps' charge bar, the album's paper and ink) and its big buttons.
 ## Its only state is DsTheme's: the fonts and the theme applied, and DsTheme.touch, which it
 ## writes. The screens call everything through UiTheme (UiTheme.big_button(), UiTheme.CAPTION...):
 ## the generic part comes from DsTheme. apply(), ensure() and build() keep DsTheme's signatures
@@ -16,6 +16,15 @@ const LOGO := &"LogoLabel"
 const LOGO_SUB := &"LogoSubLabel"
 ## A help's charge bar (PowerButton): surface-track empty, text-accent full, rounded RADIUS_S.
 const POWER_BAR := &"PowerBar"
+## The album: its cream page, the printed slot of each card, a card found (PanelContainers), and
+## the ink on them (Labels): a number (label), a name (body) and the boy's note (caption, softer,
+## only on a card).
+const ALBUM_PAGE := &"AlbumPage"
+const ALBUM_SLOT := &"AlbumSlot"
+const ALBUM_CARD := &"AlbumCard"
+const ALBUM_NUMBER := &"AlbumNumberLabel"
+const ALBUM_NAME := &"AlbumNameLabel"
+const ALBUM_NOTE := &"AlbumNoteLabel"
 
 
 ## Puts the theme on (again only if high_contrast changed). DisplaySettings.apply() calls it.
@@ -65,6 +74,7 @@ static func _extend(theme: Theme) -> void:
 	_label(theme, LOGO, &"display-xl", &"text-accent", UiTokens.OUTLINE_XL)
 	_label(theme, LOGO_SUB, &"title-l", &"text-primary", UiTokens.OUTLINE_L)
 	_power_bar(theme)
+	_album(theme)
 
 
 static func _power_bar(theme: Theme) -> void:
@@ -76,3 +86,23 @@ static func _power_bar(theme: Theme) -> void:
 	fill.bg_color = UiTokens.color(&"text-accent")
 	theme.set_stylebox(&"background", POWER_BAR, track)
 	theme.set_stylebox(&"fill", POWER_BAR, fill)
+
+
+static func _album(theme: Theme) -> void:
+	_paper(theme, ALBUM_PAGE, &"album-page", UiTokens.RADIUS_M, UiTokens.SPACE_4)
+	_paper(theme, ALBUM_SLOT, &"album-slot", UiTokens.RADIUS_S, UiTokens.SPACE_2)
+	_paper(theme, ALBUM_CARD, &"album-card", UiTokens.RADIUS_S, UiTokens.SPACE_2)
+	_label(theme, ALBUM_NUMBER, &"label", &"album-ink")
+	_label(theme, ALBUM_NAME, &"body", &"album-ink")
+	_label(theme, ALBUM_NOTE, &"caption", &"album-ink-soft")
+
+
+## A PanelContainer variation of flat paper in color, with radius corners and margin inside.
+static func _paper(theme: Theme, type: StringName, color: StringName, radius: int,
+		margin: int) -> void:
+	theme.set_type_variation(type, &"PanelContainer")
+	var style := StyleBoxFlat.new()
+	style.bg_color = UiTokens.color(color)
+	style.set_corner_radius_all(radius)
+	style.set_content_margin_all(margin)
+	theme.set_stylebox(&"panel", type, style)

@@ -31,6 +31,16 @@ La barra de carga de las ayudas, lleno sobre vacío (`surface-track` sobre el bo
 
 La barra nunca es el único aviso: el número del botón («Romper ×1») dice las cargas.
 
+### El álbum
+
+| Par | `juego` | `alto-contraste` |
+| --- | --- | --- |
+| `album-ink` sobre `album-card` | 11,1:1 | 21,0:1 |
+| `album-ink` sobre `album-slot` | 6,4:1 | 15,5:1 |
+| `album-ink-soft` sobre `album-card` | 6,4:1 | 16,8:1 |
+
+La tinta suave solo va sobre un cromo. El título y la cuenta van sobre la ventana, como siempre.
+
 ## Tema «Alto contraste»
 
 La opción de Opciones: ventanas opacas (`purple-950`), texto secundario y desactivado más claros, separadores visibles (7:1) y lo elegido más claro.
