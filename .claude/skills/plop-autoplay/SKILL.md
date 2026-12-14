@@ -5,6 +5,8 @@ description: Use when running ¡Plop! on autoplay or headless, recording frames 
 
 # ¡Plop! on autoplay
 
+For the web build in a real browser (the QA bot of the recreo folder), use the `plop-qa` skill.
+
 Run every command from the project root in Git Bash with `./tools/godot.cmd` (see CLAUDE.md, Commands). **Every run sets `APPDATA` inline to a scratch folder, never the real one**: autoplay saves to `save_autoplay.json`, but a run without `--autoplay` uses the player's `save.json`. Make the folder first and delete it afterwards:
 
 ```bash
