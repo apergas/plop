@@ -29,7 +29,8 @@ const WINDOW_Z := -5.4
 const FRAME_WOOD := Vector2(0.16, 0.24)
 const SILL := Vector3(0.18, 0.5, 0.15)
 const SILL_TURN := 18.0
-const MOON_AT := Vector2(0.55, 0.45)
+## The moon sits in the window's left pane, clear of the title's tagline.
+const MOON_AT := Vector2(-0.55, 0.45)
 const MOON_RADIUS := 0.32
 const MOON_HALO := 0.4
 ## The moon is a ball half sunk in the window's glass, with two dark craters on its face (offset
@@ -37,8 +38,8 @@ const MOON_HALO := 0.4
 const BARS_Z := 0.4
 const CRATERS: Array[Vector3] = [Vector3(0.3, -0.25, 0.22), Vector3(-0.2, 0.35, 0.14)]
 ## Stars inside the window's glass, as offsets from its centre.
-const STARS: Array[Vector2] = [Vector2(-0.85, 0.6), Vector2(-0.35, 0.25), Vector2(-0.95, -0.5),
-	Vector2(0.75, -0.55), Vector2(0.15, -0.75)]
+const STARS: Array[Vector2] = [Vector2(0.85, 0.6), Vector2(0.35, 0.25), Vector2(0.95, -0.5),
+	Vector2(-0.75, -0.55), Vector2(-0.15, -0.75)]
 const STAR := 0.06
 ## The shelf, up on the right, and its books (width, height, tilt in degrees).
 const SHELF_AT := Vector2(2.4, 9.2)
