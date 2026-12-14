@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 0.6.2 (2026)
+
+- Con el design system v1.0.0.
+- En la web, recargar la página o cerrar la pestaña a mitad de partida ya no pierde lo jugado desde la última pausa: «Seguir» trae el tarro tal como estaba.
+
 ## 0.6.1 (2026)
 
 - Con el design system v1.0.0.
