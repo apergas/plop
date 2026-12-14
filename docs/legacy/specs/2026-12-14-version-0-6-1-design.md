@@ -4,7 +4,7 @@ La 0.6.1 de *¡Plop!* no cambia nada de lo que ve el jugador. Añade una forma d
 
 El bot vive en la carpeta de QA del usuario, `C:\Users\peixe\Claude Code\recreo`, junto al de Penombra, y usa el mismo motor (`recreo/motor/`). Los resultados de cada revisión se guardan allí, no en este repositorio. Para que el bot sepa qué pasa dentro del lienzo de Godot, el juego publica su estado en `window.plop`, **solo en la web y solo cuando la URL lo pide** (`?qa`).
 
-Cubre M-28 y M-29 del [documento maestro](../documento-maestro.md). Empieza cuando la 0.6.0 está en `develop`. Lo pidió el usuario el 2026-12-14: «a partir de ahora, cuando tengas que probar una implementación, quiero que uses Playwright».
+Cubre M-28 y M-29 del [documento maestro](../../documento-maestro.md). Empieza cuando la 0.6.0 está en `develop`. Lo pidió el usuario el 2026-12-14: «a partir de ahora, cuando tengas que probar una implementación, quiero que uses Playwright».
 
 ## Decisiones tomadas
 
