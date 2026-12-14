@@ -22,53 +22,16 @@ const RINGS := 14
 const PROFILE_SUBDIVISIONS := 4
 ## The primitives' sides (eyes, cheeks, dots, snout, ears, horns).
 const PART_SIDES := 20
-## The dark line around each body and ear, in metres plus a share of the radius.
-const OUTLINE_COLOR := Color("#1a1020")
+## The dark line around each body and ear (ToonLook), in metres plus a share of the radius.
 const OUTLINE_WIDTH := 0.025
 const OUTLINE_SHARE := 0.03
-## Cartoon shading: lit or in shade (two tones), a soft highlight and a rim of light at the edge.
-const TOON_SHADER := """
-shader_type spatial;
-render_mode unshaded;
-uniform vec4 albedo : source_color;
-uniform vec3 light_dir = vec3(-0.45, 0.65, 0.6);
-uniform vec3 shade = vec3(0.66, 0.62, 0.8);
-uniform float highlight = 0.1;
-uniform float rim = 0.22;
-void fragment() {
-	vec3 n = normalize(NORMAL);
-	vec3 l = normalize((VIEW_MATRIX * vec4(normalize(light_dir), 0.0)).xyz);
-	float d = dot(n, l);
-	float lit = smoothstep(-0.04, 0.1, d);
-	vec3 color = mix(albedo.rgb * shade, albedo.rgb, lit);
-	color += albedo.rgb * smoothstep(0.62, 0.72, d) * highlight;
-	float edge = pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 3.0);
-	color += vec3(rim) * edge * lit;
-	ALBEDO = color;
-}
-"""
-const OUTLINE_SHADER := """
-shader_type spatial;
-render_mode unshaded, cull_front;
-uniform vec4 color : source_color;
-uniform float width = 0.03;
-void vertex() {
-	VERTEX += NORMAL * width;
-}
-void fragment() {
-	ALBEDO = color.rgb;
-}
-"""
 const EYE_COLOR := Color("#1a1020")
 const SHINE_COLOR := Color.WHITE
-const ROUGHNESS := 0.85
 ## A wing's outline, from the shoulder round to its tip and down its scalloped edge.
 const WING_EDGE: Array[Vector2] = [Vector2(0.0, 0.95), Vector2(0.9, 1.85), Vector2(0.9, 1.4),
 		Vector2(0.75, 1.5), Vector2(0.72, 1.2), Vector2(0.52, 1.3), Vector2(0.4, 1.0)]
 
 static var _materials := {}
-static var _toon: Shader
-static var _outline_shader: Shader
 
 
 static func build(data: CreatureData, silhouette := false) -> Node3D:
@@ -159,19 +122,7 @@ static func _soft(profile: Array[Vector2]) -> Array[Vector2]:
 static func _outlined(r: float, silhouette: bool, node: MeshInstance3D) -> MeshInstance3D:
 	if silhouette:
 		return node
-	var width := OUTLINE_WIDTH + OUTLINE_SHARE * r
-	var key := "outline:%.3f" % width
-	if not _materials.has(key):
-		if _outline_shader == null:
-			_outline_shader = Shader.new()
-			_outline_shader.code = OUTLINE_SHADER
-		var material := ShaderMaterial.new()
-		material.shader = _outline_shader
-		material.set_shader_parameter("color", OUTLINE_COLOR)
-		material.set_shader_parameter("width", width)
-		_materials[key] = material
-	node.material_overlay = _materials[key]
-	return node
+	return ToonLook.outlined(node, OUTLINE_WIDTH + OUTLINE_SHARE * r)
 
 
 ## A ball's side profile, bottom to top, RINGS + 1 rings.
@@ -209,7 +160,7 @@ static func _ears(root: Node3D, r: float, radius: float, height: float, x: float
 	for side: float in [-1.0, 1.0]:
 		var ear := _add(root, LowPoly.cone(radius * r, height * r, PART_SIDES), material,
 			Vector3(side * x * r, 0.92 * r, 0.0), Vector3(0.0, 0.0, side * lean))
-		if material.get_meta(&"toon", false):
+		if material is ShaderMaterial:
 			_outlined(r, false, ear)
 
 
@@ -267,12 +218,5 @@ static func _material(color: Color, flat: bool) -> Material:
 			plain.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 			_materials[key] = plain
 		else:
-			if _toon == null:
-				_toon = Shader.new()
-				_toon.code = TOON_SHADER
-			var material := ShaderMaterial.new()
-			material.shader = _toon
-			material.set_shader_parameter("albedo", color)
-			material.set_meta(&"toon", true)
-			_materials[key] = material
+			_materials[key] = ToonLook.material(color)
 	return _materials[key]
