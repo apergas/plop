@@ -9,9 +9,9 @@ class_name Game extends Node
 ## rules (Chain, Spawner, Scoring, Danger, Bestiary, RoundSnapshot, PowerUps) decide; Game plays it
 ## back through the Jar, the Hud and the windows. Its pieces: the Hud, the PointsFlight (the sparks
 ## of a big merge), the PauseWindow, the OptionsWindow over it and the EndWindow (created when
-## needed), the BreakPicker and GameAutoplay (only with --autoplay). Esc, the HUD's button and
-## losing the focus (FOCUS_LOST, never on autoplay) open the pause; a kept round comes back in the
-## pause (resume_round()). The HUD's Cambiar swaps the waiting creature with «Siguiente»
+## needed), the BreakPicker, the PageLeave and GameAutoplay (only with --autoplay). Esc, the HUD's
+## button and losing the focus (FOCUS_LOST, never on autoplay) open the pause; a kept round comes
+## back in the pause (resume_round()). On the web, a page hidden or left keeps the round (PageLeave). The HUD's Cambiar swaps the waiting creature with «Siguiente»
 ## (swap_waiting()). Its Romper pauses the tree while its piece BreakPicker takes the tap
 ## (toggle_break(), break_creature()). Salir and Salir al título go back to the title
 ## (quit_to_title).
@@ -77,6 +77,9 @@ func _ready() -> void:
 	_flight = PointsFlight.new()
 	_flight.landed.connect(_on_spark_landed)
 	add_child(_flight)
+	var page_leave := PageLeave.new()
+	page_leave.leaving.connect(keep_round)
+	add_child(page_leave)
 	if RunFlags.autoplay():
 		_autopilot = GameAutoplay.new()
 		_autopilot.setup(func() -> GameState: return state, func() -> Jar: return _jar,
@@ -172,8 +175,8 @@ func close_pause() -> void:
 
 
 ## The round still going into the profile (RoundSnapshot) and the save, so the title can offer
-## Seguir: when the pause opens and when the window closes. Returns what was kept ({} if
-## nothing: no round, or a lost one).
+## Seguir: when the pause opens, when the window closes and when the web page is hidden or left.
+## Returns what was kept ({} if nothing: no round, or a lost one).
 func keep_round() -> Dictionary:
 	if state == null or state.over or _jar == null:
 		return {}
