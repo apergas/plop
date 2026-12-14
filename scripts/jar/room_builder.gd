@@ -21,7 +21,7 @@ const WINDOW_BAR := 0.1
 const WINDOW_Z := -5.4
 const MOON_AT := Vector2(0.55, 0.45)
 const MOON_RADIUS := 0.32
-const MOON_HALO := 0.55
+const MOON_HALO := 0.4
 ## The moon is a ball half sunk in the window's glass, with two dark craters on its face (offset
 ## and radius as shares of MOON_RADIUS); the window's bars stand in front of it (BARS_Z).
 const BARS_Z := 0.4

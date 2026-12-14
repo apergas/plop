@@ -45,7 +45,7 @@ const JUEGO := {
 	&"room-wood-dark": Color("#2a1d17"),
 	&"room-window": Color("#1a2450"),
 	&"room-moon": Color("#fff1b8"),
-	&"room-moon-halo": Color("#fff1b82e"),
+	&"room-moon-halo": Color("#fff1b81a"),
 	&"room-book-1": Color("#4b3566"),
 	&"room-book-2": Color("#6a3636"),
 	&"room-book-3": Color("#2c4f4a"),
