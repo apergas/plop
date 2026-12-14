@@ -138,6 +138,12 @@ func snapshot() -> Array[Dictionary]:
 	return list
 
 
+## The creatures in the jar (those a merge took may still be in it, marked merged), for the QA
+## bridge to read; never changed by the caller.
+func bodies() -> Array[CreatureBody]:
+	return _bodies
+
+
 ## The creatures of a kept round (RoundSnapshot.creatures_of()) back where they were, turned and
 ## moving as they were.
 func rebuild(creatures: Array[Dictionary]) -> void:
