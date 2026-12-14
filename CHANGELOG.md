@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 0.5.0 (2026)
+
+- Con el design system v1.0.0.
+- El tarro es la colección de un niño: está en su escritorio, en su habitación, de noche, con una ventana con la luna y una estantería con libros.
+- El tarro parece de cristal: tiene brillos suaves, la boca abierta con su borde y la tapa al lado, en la estantería, con su aro y su brillo.
+- Los textos de las criaturas son ahora las notas del niño: dónde las cazó y qué hacen.
+- El Bestiario pasa a ser el Álbum: una página con un hueco numerado para cada cromo, los conseguidos pegados encima y la cuenta de cuántos llevas.
+
 ## 0.4.0 (2026)
 
 - Con el design system v1.0.0.

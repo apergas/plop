@@ -6,9 +6,9 @@ La quinta versión de *¡Plop!* cuenta de quién es el tarro: es la colección d
 - las criaturas son bichos que ha cazado, y los textos son sus notas;
 - el Bestiario pasa a ser su **Álbum** de cromos.
 
-**No cambia ninguna regla del juego:** ni los puntos, ni la física, ni el guardado. Cubre M-20 a M-23 del [documento maestro](../documento-maestro.md). Empieza cuando la 0.4.0 está en `develop`.
+**No cambia ninguna regla del juego:** ni los puntos, ni la física, ni el guardado. Cubre M-20 a M-23 del [documento maestro](../../documento-maestro.md). Empieza cuando la 0.4.0 está en `develop`.
 
-Viene de los evolutivos que el usuario diseñó el 2026-12-13 (la 0.4.0 fue el primero). La 0.6.0, poderes, y la 0.7.0, legendarias, siguen en [ideas.md](../ideas.md) con sus dudas.
+Viene de los evolutivos que el usuario diseñó el 2026-12-13 (la 0.4.0 fue el primero). La 0.6.0, poderes, y la 0.7.0, legendarias, siguen en [ideas.md](../../ideas.md) con sus dudas.
 
 ## Decisiones tomadas
 
@@ -38,7 +38,7 @@ Viene de los evolutivos que el usuario diseñó el 2026-12-13 (la 0.4.0 fue el p
 
 - **Brillos:** dos tiras verticales claras y casi transparentes en el cristal de delante, cerca del borde izquierdo (una ancha y otra fina), como reflejos de la ventana. Van delante de las criaturas pero son tan suaves que no las tapan; no reciben toques.
 - **La boca:** un reborde algo más grueso arriba del tarro, del color del marco, para que se lea que está abierto.
-- **La tapa:** un disco metálico de pie en la estantería, apoyado en los libros.
+- **La tapa:** un disco metálico de pie en la estantería, apoyado en los libros, con un aro oscuro y un punto de brillo, para que se lea como tapa de rosca.
 - **El fondo del tarro** (`jar-back`) no cambia: oscuro y algo translúcido.
 - **La física no cambia:** las paredes invisibles, el suelo y `JarSpec` siguen igual; todo lo nuevo es dibujo.
 
@@ -122,7 +122,7 @@ Los nombres de las criaturas no cambian.
 - Ver al niño o darle nombre.
 - Un cristal con reflejos de verdad (shaders, refracción): la web no lo aguanta bien.
 - Cambiar los sonidos o la música para la habitación.
-- **0.6.0, poderes; 0.7.0, legendarias:** en [ideas.md](../ideas.md).
+- **0.6.0, poderes; 0.7.0, legendarias:** en [ideas.md](../../ideas.md).
 
 ## Verificación
 
