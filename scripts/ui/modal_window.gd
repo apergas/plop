@@ -3,7 +3,7 @@ class_name ModalWindow extends CanvasLayer
 ## its title (TITLE: title-s, text-accent), then what its subclass adds to body (lines, rows, a
 ## grid) and its big buttons (add_button(): UiTheme.big_button(), never smaller than a finger).
 ## Centred and as small as its content or, with full, filling the screen but a space-6 margin
-## (the bestiary). Tapping the scrim, or Esc, emits back_requested; the subclass decides what that
+## (the album). Tapping the scrim, or Esc, emits back_requested; the subclass decides what that
 ## means (nothing, for the end of a round). Keeps processing while the tree is paused (the pause).
 ## With set_audio() its buttons sound.
 

@@ -40,10 +40,27 @@ const JUEGO := {
 	&"scene-mote": Color("#fff1b880"),
 	&"jar-back": Color("#0a0618a6"),
 	&"jar-frame": Color("#e9e0ffb3"),
+	&"jar-shine": Color("#ffffff12"),
+	&"room-wood": Color("#4a3428"),
+	&"room-wood-dark": Color("#2a1d17"),
+	&"room-window": Color("#1a2450"),
+	&"room-moon": Color("#fff1b8"),
+	&"room-moon-halo": Color("#fff1b82e"),
+	&"room-book-1": Color("#4b3566"),
+	&"room-book-2": Color("#6a3636"),
+	&"room-book-3": Color("#2c4f4a"),
+	&"room-lid": Color("#5c5a72"),
+	&"room-lid-dark": Color("#3e3c50"),
+	&"room-lid-shine": Color("#8a88a6"),
 	&"aim-line": Color("#ffffff73"),
 	&"danger-line": Color("#ffffff59"),
 	&"danger-line-alert": Color("#ff4a4a"),
 	&"creature-silhouette": Color("#0b0716"),
+	&"album-page": Color("#d8c8a2"),
+	&"album-slot": Color("#c3b088"),
+	&"album-card": Color("#f3e8cf"),
+	&"album-ink": Color("#3e2a1c"),
+	&"album-ink-soft": Color("#6a4c32"),
 }
 
 const ALTO_CONTRASTE := {
@@ -55,6 +72,11 @@ const ALTO_CONTRASTE := {
 	&"border-subtle": Color("#a197bd"),
 	&"text-secondary": Color("#ddd6ee"),
 	&"text-disabled": Color("#a197bd"),
+	&"album-page": Color("#fff6e0"),
+	&"album-slot": Color("#eadcbc"),
+	&"album-card": Color("#ffffff"),
+	&"album-ink": Color("#000000"),
+	&"album-ink-soft": Color("#2a1a0c"),
 }
 
 # spacing
@@ -99,7 +121,7 @@ const BUTTON_BIG_W := 400
 const BUTTON_BIG_H := 80
 const HUD_BUTTON := 64
 const NEXT_VIEW := 80
-const BESTIARY_VIEW := 160
+const ALBUM_VIEW := 160
 const SLIDER_W := 240
 const HUD_COMBO_TOP := 196
 const POWER_BUTTON_W := 176

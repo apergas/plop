@@ -24,7 +24,10 @@ Lo que se ha hecho y lo que queda por hacer en *¡Plop!*. Una fila por versión 
 | 0.4.0 · M-17 | Los puntos viajeros hasta el marcador | hecho |
 | 0.4.0 · M-18 | Criaturas de juguete: achatarse y sonar al chocar | hecho |
 | 0.4.0 · M-19 | Romper y Cambiar enseñan su carga y avisan al ganarla | hecho |
-| 0.5.0 | La habitación: la historia del niño, el tarro de cristal y el álbum de cromos ([ideas](ideas.md)) | idea |
+| 0.5.0 · M-20 | La habitación del niño, de noche, alrededor del tarro ([spec](legacy/specs/2026-12-13-version-0-5-0-design.md) · [plan](legacy/plans/2026-12-13-version-0-5-0.md)) | hecho |
+| 0.5.0 · M-21 | El tarro de cristal: brillos, la boca abierta y la tapa al lado | hecho |
+| 0.5.0 · M-22 | Las notas del niño en los cromos | hecho |
+| 0.5.0 · M-23 | El Bestiario pasa a ser el Álbum de cromos | hecho |
 | 0.6.0 | Poderes: el Imán y las habilidades de las criaturas ([ideas](ideas.md)) | idea |
 | 0.7.0 | Legendarias: las criaturas 9 y 10, Coloso y Albor ([ideas](ideas.md)) | idea |
 | Más adelante | Tarros distintos, el reto del día y las misiones | idea |

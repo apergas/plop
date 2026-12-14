@@ -1,6 +1,6 @@
 extends GutTest
 ## data/creatures: the eight files agree with the chain (ids, levels, radii) and each has its
-## name and its line of the bestiary. Nothing loaded is changed.
+## name and its note in the album, the boy's, in the first person. Nothing loaded is changed.
 
 
 func _files() -> Array:
@@ -40,3 +40,13 @@ func test_every_creature_has_a_name_a_look_and_its_lore() -> void:
 		assert_ne(data.lore.strip_edges(), "", data.id)
 		assert_ne(data.look, "", data.id)
 		assert_ne(data.lore, data.display_name, data.id)
+
+
+## The notes are the boy's: each says «I» somewhere (a verb in the first person, «mío» or «yo»).
+func test_every_note_is_written_by_the_boy() -> void:
+	var first_person := ["cacé", "encontré", "miro", "probé", "mío", "yo "]
+	for level in range(1, Chain.MAX_LEVEL + 1):
+		var data := Chain.data(level)
+		var note := data.lore.to_lower()
+		assert_true(first_person.any(func(word: String) -> bool: return note.contains(word)),
+			data.id)

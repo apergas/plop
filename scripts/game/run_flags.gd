@@ -35,7 +35,7 @@ static func autoplay_save() -> bool:
 	return autoplay() and _has(AUTOPLAY_SAVE)
 
 
-## --autoplay-menu (with --autoplay): tours the title, the bestiary, the options and the pause.
+## --autoplay-menu (with --autoplay): tours the title, the album, the options and the pause.
 static func autoplay_menu() -> bool:
 	return autoplay() and _has(AUTOPLAY_MENU)
 

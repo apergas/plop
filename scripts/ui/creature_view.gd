@@ -1,6 +1,6 @@
 class_name CreatureView extends SubViewportContainer
 ## Node: one creature drawn in its own little 3D world, for the interface: the HUD's «Siguiente»
-## and the bestiary's cards. Orthographic and head on, lit like the jar (JarBuilder.light()) over a
+## and the album's cards. Orthographic and head on, lit like the jar (JarBuilder.light()) over a
 ## transparent background; with spin it turns slowly around its vertical axis. A silhouette is
 ## unlit, in creature-silhouette (CreatureLooks).
 

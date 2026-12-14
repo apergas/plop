@@ -12,7 +12,7 @@ class_name CreatureLooks extends RefCounted
 ## - dragon: two small horns between two big darker wings rising in a V from the shoulders.
 ## Sizes are fractions of the radius, so a figure reads the same at any size. Seen head on, from
 ## far and on a small screen. silhouette paints every part in creature-silhouette, unlit (the
-## bestiary's undiscovered card).
+## album's empty slot).
 
 const SEGMENTS := 10
 ## The golem's stone has fewer sides: it looks rougher.
