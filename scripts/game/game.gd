@@ -6,19 +6,23 @@ class_name Game extends Node
 ## the danger's count, all on the physics frame) and the profile's record, bestiary and kept round,
 ## which it saves at the end of each round, at each discovery and whenever the player leaves a round
 ## still going (keep_round()). The Jar only reports (released, merge_found, bumped, vanished); the
-## rules (Chain, Spawner, Scoring, Danger, Bestiary, RoundSnapshot, PowerUps) decide; Game plays it
-## back through the Jar, the Hud and the windows. Its pieces: the Hud, the PointsFlight (the sparks
-## of a big merge), the PauseWindow, the OptionsWindow over it and the EndWindow (created when
-## needed), GameHelps (Romper, Cambiar and the Imán), the PageLeave
-## and GameAutoplay (only with --autoplay). Esc, the HUD's button and losing the focus (FOCUS_LOST, never on autoplay) open the pause; a kept
-## round comes back in the pause (resume_round()). On the web, a page hidden or left keeps the round
-## (PageLeave). Salir and Salir al título go back to the title (quit_to_title).
+## rules (Chain, Spawner, Scoring, Danger, Bestiary, RoundSnapshot, PowerUps, Abilities) decide;
+## Game plays it back through the Jar, the Hud and the windows. Its pieces: the Hud, the
+## PointsFlight (the sparks of a big merge), the PauseWindow, the OptionsWindow over it and the
+## EndWindow (created when needed), GameHelps (Romper, Cambiar and the Imán), the PageLeave and
+## GameAutoplay (only with --autoplay). Esc, the HUD's button and losing the focus (FOCUS_LOST,
+## never on autoplay) open the pause; a kept round comes back in the pause (resume_round()). On the
+## web, a page hidden or left keeps the round (PageLeave). Salir and Salir al título go back to the
+## title (quit_to_title).
 
 signal quit_to_title
 
 ## Losing the focus: another app, another tab, another window, the phone's home screen.
 const FOCUS_LOST := [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT,
 	NOTIFICATION_APPLICATION_PAUSED]
+## What each ability sounds like.
+const ABILITY_SOUNDS := {Abilities.Kind.SPORES: SfxLibrary.SPORES,
+	Abilities.Kind.FLAP: SfxLibrary.FLAP, Abilities.Kind.HOWL: SfxLibrary.HOWL}
 
 var state: GameState
 var _audio: AudioDirector
@@ -309,22 +313,36 @@ func _on_merge_found(a: CreatureBody, b: CreatureBody) -> void:
 	var points := Scoring.points(Chain.merge_points(level), state.combo)
 	state.score += points
 	var made := Chain.next_level(level)
+	var body: CreatureBody = null
 	if made == 0:
 		_jar.vanish(a, b, points, _feels())
 		_audio.play_sfx(SfxLibrary.WHOOSH)
 	else:
 		var at := (a.position + b.position) / 2.0
 		var data := Chain.data(made)
-		_jar.merge(a, b, data)
+		body = _jar.merge(a, b, data)
 		_audio.play_sfx(SfxLibrary.plop_id(made))
 		_note_creature(data)
 		_jar.show_points(at, points)
 		_send_points(level, at)
 	_vibrate(made if made > 0 else Chain.MAX_LEVEL)
 	_hud.show_combo(state.combo)
-	_helps.earn(old_score, old_max)
 	if _autopilot:
 		_autopilot.on_merged(Chain.IDS[made - 1] if made > 0 else "", state.combo)
+	if body:
+		_use_ability(body)
+	_helps.earn(old_score, old_max)
+
+
+## The ability of a creature just made by a merge, if it has one, with its sound.
+func _use_ability(body: CreatureBody) -> void:
+	var kind := Abilities.kind_of(body.data.level)
+	if kind == Abilities.Kind.NONE:
+		return
+	var touched := _jar.use_ability(body)
+	_audio.play_sfx(ABILITY_SOUNDS[kind])
+	if _autopilot:
+		_autopilot.on_ability(body.data.id, kind, touched)
 
 
 ## The score after a merge of level at at: a small merge shows it at once; a big one sends its

@@ -23,6 +23,9 @@ const BREAK := "break"
 const EARN := "earn"
 const WHOOSH := "whoosh"
 const MAGNET := "magnet"
+const SPORES := "spores"
+const FLAP := "flap"
+const HOWL := "howl"
 const RATE := 22050
 const NOISE_SEED := 4321
 ## Samples of fade-in at the start of every sound (no click).
@@ -63,6 +66,14 @@ const SOUNDS := {
 		"decay": 1.5},
 	# A help earns a charge: a bright ding, brighter and longer than a coin.
 	EARN: {"wave": "triangle", "notes": [1318.51, 2637.02], "time": 0.08, "volume": 0.4,
+		"decay": 0.6},
+	# The Seta's spores: a soft puff.
+	SPORES: {"wave": "noise", "from": 1800.0, "to": 300.0, "time": 0.22, "volume": 0.25,
+		"decay": 2.0},
+	# The Murciélago's flap: two low beats of air.
+	FLAP: {"wave": "noise", "notes": [700.0, 500.0], "time": 0.1, "volume": 0.3, "decay": 1.2},
+	# The Lobo's howl: up and held.
+	HOWL: {"wave": "triangle", "from": 280.0, "to": 520.0, "time": 0.5, "volume": 0.35,
 		"decay": 0.6},
 	# The Imán: a hum that climbs.
 	MAGNET: {"wave": "triangle", "from": 180.0, "to": 720.0, "time": 0.45, "volume": 0.4,

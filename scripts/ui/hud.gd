@@ -1,13 +1,13 @@
 class_name Hud extends CanvasLayer
-## Node, a piece of Game: the round's HUD on layer-hud. Top left the points (SCORE) and the
-## record; top right «Siguiente» with the creature after the waiting one (a CreatureView) and the
-## pause button; «¡Combo ×n!» centred over the mouth of the jar from a combo of 2, for as long as
-## the combo can go on (Scoring.COMBO_WINDOW); at the bottom the helps' PowerButtons, Romper on the
+## Node, a piece of Game: the round's HUD on layer-hud. Top left the points (SCORE) and the record;
+## top right «Siguiente» with the creature after the waiting one (a CreatureView) and the pause
+## button; «¡Combo ×n!» centred over the mouth of the jar from a combo of 2, for as long as the
+## combo can go on (Scoring.COMBO_WINDOW); at the bottom the helps' PowerButtons, Romper on the
 ## left, the Imán in the middle and Cambiar on the right, off when they can't be used, with their
 ## charge bars, glowing when one is earned (pulse_power()); while Romper chooses, its button stays
 ## pressed and the hint (PICK_TEXT) takes the combo's place. Game calls it; score_point() is where
-## the sparks land and bump_score() makes the points jump when one does; it reports
-## pause_requested, break_requested, magnet_requested and swap_requested. Everything but the buttons lets the finger
+## the sparks land and bump_score() makes the points jump when one does; it reports pause_requested,
+## break_requested, magnet_requested and swap_requested. Everything but the buttons lets the finger
 ## through to the jar.
 
 signal pause_requested

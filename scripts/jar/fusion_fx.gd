@@ -1,10 +1,10 @@
 class_name FusionFx extends Node3D
-## Node, a piece of Jar: what a merge looks like. pop() gives the new creature its little jump
-## (its figure from POP_FROM to POP_OVER to full size in POP_TIME; its collider grows on its own,
+## Node, a piece of Jar: what a merge looks like. pop() gives the new creature its little jump (its
+## figure from POP_FROM to POP_OVER to full size in POP_TIME; its collider grows on its own,
 ## CreatureBody.grow()), burst() throws particles of its colour, flash() is the bigger burst and
-## glow of the two biggest vanishing, epic() their flight up in fire before it, shake() the
-## screen's tremble, wave() the ring of a power, and points() shows the points won, rising and fading. All in front of the
-## creatures; each effect frees itself (and stops while the tree is paused).
+## glow of the two biggest vanishing, epic() their flight up in fire before it, shake() the screen's
+## tremble, wave() the ring of a power, and points() shows the points won, rising and fading. All in
+## front of the creatures; each effect frees itself (and stops while the tree is paused).
 
 const POP_FROM := 0.6
 const POP_OVER := 1.1
