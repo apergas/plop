@@ -3,7 +3,9 @@ class_name MergeWatcher extends Node
 ## (step(), called by Jar) it asks each creature for the bodies it touches (its contact monitor)
 ## and pairs it with the first equal one still free; both are marked merged at once, so a
 ## creature merges only once per contact: of three equal ones touching, two merge and the third
-## waits for its next contact. It only reports (touched); Game decides what the pair gives.
+## waits for its next contact. A body the Jar took out (merged, vanished or broken) is marked
+## merged too, so a contact that still lists it in its last frame is skipped. It only reports
+## (touched); Game decides what the pair gives.
 
 signal touched(a: CreatureBody, b: CreatureBody)
 

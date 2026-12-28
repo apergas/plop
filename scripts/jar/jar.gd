@@ -287,8 +287,12 @@ func _on_bumped(body: CreatureBody, strength: float) -> void:
 		bumped.emit(body.data.level, Impact.volume_db(strength))
 
 
-## Out of the physics space at once (the frame may still have physics steps to run).
+## Out of the physics space at once (the frame may still have physics steps to run). Marked
+## merged (out of play) first: the bodies it touched still list it until the next physics step, and
+## the MergeWatcher must not pair it in this frame (a Romper tap is followed by this frame's
+## step()).
 func _remove(body: CreatureBody) -> void:
+	body.merged = true
 	_bodies.erase(body)
 	remove_child(body)
 	body.queue_free()
