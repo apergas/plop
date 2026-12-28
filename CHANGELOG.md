@@ -1,5 +1,16 @@
 # Registro de cambios
 
+## 0.7.0 (2026)
+
+- Con el design system v1.0.0.
+- Tres criaturas tienen una habilidad que se dispara sola al nacer de una fusión: las esporas de la Seta rompen las gotas y los slimes verdes que la rodean, el Murciélago levanta con su aleteo a los que tiene cerca y el aullido del Lobo los atrae.
+- Una ayuda nueva, el «Imán»: durante dos segundos, cada criatura tira de su igual más cercana. Empiezas con uno y ganas otro cada 4000 puntos, tres como mucho.
+- Las notas del Álbum de la Seta, el Murciélago y el Lobo cuentan lo que hacen.
+- «Seguir» en el título entra jugando, sin pasar por la pausa.
+- El sonido se calla cuando no estás mirando el juego (otra app, otra pestaña) y vuelve al volver.
+- Al perder, se ve el tarro un segundo antes de la ventana del final.
+- Arreglado: a veces, romper una criatura que tocaba a otra igual las fusionaba igualmente.
+
 ## 0.6.2 (2026)
 
 - Con el design system v1.0.0.

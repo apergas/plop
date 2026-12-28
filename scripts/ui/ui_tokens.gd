@@ -53,6 +53,7 @@ const JUEGO := {
 	&"room-lid-dark": Color("#3e3c50"),
 	&"room-lid-shine": Color("#8a88a6"),
 	&"aim-line": Color("#ffffff73"),
+	&"magnet-wave": Color("#ff7ab8"),
 	&"danger-line": Color("#ffffff59"),
 	&"danger-line-alert": Color("#ff4a4a"),
 	&"creature-silhouette": Color("#0b0716"),

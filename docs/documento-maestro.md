@@ -35,6 +35,12 @@ Lo que se ha hecho y lo que queda por hacer en *¡Plop!*. Una fila por versión 
 | 0.6.1 · M-28 | El puente de QA: `window.plop` con el estado, solo en la web y con `?qa` ([spec](legacy/specs/2026-12-14-version-0-6-1-design.md) · [plan](legacy/plans/2026-12-14-version-0-6-1.md)) | hecho |
 | 0.6.1 · M-29 | El bot de Playwright en la carpeta de QA (`recreo/plop/`) y la revisión con él ([spec](legacy/specs/2026-12-14-version-0-6-1-design.md) · [plan](legacy/plans/2026-12-14-version-0-6-1.md)) | hecho |
 | 0.6.2 · M-30 | En la web, recargar o cerrar la pestaña a mitad de partida guarda el tarro ([spec](legacy/specs/2026-12-14-version-0-6-2-design.md) · [plan](legacy/plans/2026-12-14-version-0-6-2.md)) | hecho |
-| 0.7.0 | Poderes: el Imán y las habilidades de las criaturas ([ideas](ideas.md)) | idea |
+| 0.7.0 · M-31 | Las habilidades de la Seta, el Murciélago y el Lobo, que se disparan al nacer de una fusión ([spec](legacy/specs/2026-12-28-version-0-7-0-design.md) · [plan](legacy/plans/2026-12-28-version-0-7-0.md)) | hecho |
+| 0.7.0 · M-32 | El Imán, la tercera ayuda: junta a las parejas del tarro | hecho |
+| 0.7.0 · M-33 | Las ayudas en su propia pieza, `GameHelps`, fuera de `game.gd` | hecho |
+| 0.7.0 · M-34 | «Seguir» desde el título entra jugando, sin la pausa (iba a ser la 0.6.3: [spec](legacy/specs/2026-12-14-version-0-6-3-design.md) · [plan](legacy/plans/2026-12-14-version-0-6-3.md)) | hecho |
+| 0.7.0 · M-35 | El sonido se calla cuando no se está mirando el juego | hecho |
+| 0.7.0 · M-36 | La ventana del final sale 1 s después: se ve cómo se perdió | hecho |
+| 0.7.0 · M-37 | El error de Godot que salía a veces al usar Romper | hecho |
 | 0.8.0 | Legendarias: las criaturas 9 y 10, Coloso y Albor ([ideas](ideas.md)) | idea |
 | Más adelante | Tarros distintos, el reto del día y las misiones | idea |
