@@ -16,16 +16,18 @@ const PAUSE_NAME := "Pausa"
 
 var _profile: Profile
 var _options: GameOptions
+var _audio: AudioDirector
 var _game: Game
 var _window_js: JavaScriptObject
 var _left := 0.0
 var _tick := 0
 
 
-## profile and options are the title's (the record, high contrast).
-func setup(profile: Profile, options: GameOptions) -> void:
+## profile and options are the title's (the record, high contrast); audio says if it is away.
+func setup(profile: Profile, options: GameOptions, audio: AudioDirector) -> void:
 	_profile = profile
 	_options = options
+	_audio = audio
 
 
 ## The Game to read from now on; null back at the title.
@@ -59,6 +61,7 @@ func state() -> Dictionary:
 		"size": _pair(get_viewport().get_visible_rect().size),
 		"fps": Engine.get_frames_per_second(),
 		"contrast": _options.high_contrast,
+		"away": _audio.away,
 		"best": _profile.best_score,
 		"buttons": _buttons(top if top else get_tree().root),
 		"game": _round(),
