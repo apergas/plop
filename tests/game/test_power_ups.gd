@@ -1,6 +1,6 @@
 extends GutTest
-## PowerUps: the helps a round starts with, how they are earned (never past MAX), what Cambiar and
-## Romper need and spend, and which creature is under the finger.
+## PowerUps: the helps a round starts with, how they are earned (never past MAX), what each
+## needs and spends, and which creature is under the finger.
 
 
 ## A round on, with a creature waiting and the helps of a start.
@@ -16,6 +16,8 @@ func test_a_round_starts_with_one_of_each() -> void:
 	var state := _round()
 	assert_eq(state.breaks, PowerUps.START)
 	assert_eq(state.swaps, PowerUps.START)
+	assert_eq(state.magnets, PowerUps.START)
+	assert_eq(state.magnet_left, 0.0)
 
 
 func test_cambiar_is_earned_each_time_the_score_crosses_a_step() -> void:
@@ -45,13 +47,15 @@ func test_romper_is_earned_by_each_new_biggest_from_its_level() -> void:
 
 func test_no_help_ever_goes_past_max() -> void:
 	var state := _round()
-	state.score = PowerUps.SWAP_EVERY * 10
+	state.score = maxi(PowerUps.SWAP_EVERY, PowerUps.MAGNET_EVERY) * 10
 	state.max_level = Chain.MAX_LEVEL
 	var earned := PowerUps.earn(state, 0, 0)
 	assert_eq(state.swaps, PowerUps.MAX)
 	assert_eq(state.breaks, PowerUps.MAX)
 	assert_eq(earned.swaps, PowerUps.MAX - PowerUps.START)
 	assert_eq(earned.breaks, PowerUps.MAX - PowerUps.START)
+	assert_eq(state.magnets, PowerUps.MAX)
+	assert_eq(earned.magnets, PowerUps.MAX - PowerUps.START)
 
 
 func test_cambiar_swaps_the_waiting_creature_with_the_next_and_spends_one() -> void:
@@ -189,3 +193,46 @@ func test_a_full_help_has_no_bar() -> void:
 	state.swaps = PowerUps.MAX - 1
 	assert_ne(PowerUps.break_progress(state), PowerUps.NO_BAR)
 	assert_ne(PowerUps.swap_progress(state), PowerUps.NO_BAR)
+
+
+func test_the_iman_is_earned_each_time_the_score_crosses_its_step() -> void:
+	var state := _round()
+	state.score = PowerUps.MAGNET_EVERY - 1
+	assert_eq(PowerUps.earn(state, 0, 0).magnets, 0)
+	state.score = PowerUps.MAGNET_EVERY
+	assert_eq(PowerUps.earn(state, PowerUps.MAGNET_EVERY - 1, 0).magnets, 1)
+	assert_eq(state.magnets, PowerUps.START + 1)
+
+
+func test_the_iman_spends_one_and_starts_working() -> void:
+	var state := _round()
+	assert_true(PowerUps.use_magnet(state, 1))
+	assert_eq(state.magnets, PowerUps.START - 1)
+	assert_eq(state.magnet_left, Magnet.TIME)
+
+
+func test_the_iman_needs_a_charge_a_pair_none_working_and_a_round_on() -> void:
+	for why: String in ["no charge", "no pair", "one working", "the round is over"]:
+		var state := _round()
+		var pairs := 2
+		match why:
+			"no charge":
+				state.magnets = 0
+			"no pair":
+				pairs = 0
+			"one working":
+				state.magnet_left = 0.5
+			"the round is over":
+				state.over = true
+		var before := [state.magnets, state.magnet_left]
+		assert_false(PowerUps.can_magnet(state, pairs), why)
+		assert_false(PowerUps.use_magnet(state, pairs), why)
+		assert_eq([state.magnets, state.magnet_left], before, why)
+
+
+func test_the_iman_fills_with_the_points_towards_its_next_charge() -> void:
+	var state := _round()
+	state.score = PowerUps.MAGNET_EVERY + floori(PowerUps.MAGNET_EVERY / 2.0)
+	assert_almost_eq(PowerUps.magnet_progress(state), 0.5, 0.001)
+	state.magnets = PowerUps.MAX
+	assert_eq(PowerUps.magnet_progress(state), PowerUps.NO_BAR)
