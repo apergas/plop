@@ -9,9 +9,9 @@ class_name Game extends Node
 ## rules (Chain, Spawner, Scoring, Danger, Bestiary, RoundSnapshot, PowerUps, Abilities) decide;
 ## Game plays it back through the Jar, the Hud and the windows. Its pieces: the Hud, the
 ## PointsFlight (the sparks of a big merge), the PauseWindow, the OptionsWindow over it and the
-## EndWindow (created when needed), GameHelps (Romper, Cambiar and the Imán), the PageLeave and
+## EndWindow (created END_DELAY after the loss), GameHelps (Romper, Cambiar and the Imán), the PageLeave and
 ## GameAutoplay (only with --autoplay). Esc, the HUD's button and losing the focus (FOCUS_LOST,
-## never on autoplay) open the pause; a kept round comes back in the pause (resume_round()). On the
+## never on autoplay) open the pause; a kept round goes on at once (resume_round()). On the
 ## web, a page hidden or left keeps the round (PageLeave). Salir and Salir al título go back to the
 ## title (quit_to_title).
 
@@ -20,6 +20,8 @@ signal quit_to_title
 ## Losing the focus: another app, another tab, another window, the phone's home screen.
 const FOCUS_LOST := [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT,
 	NOTIFICATION_APPLICATION_PAUSED]
+## Seconds the lost jar shows, frozen, before the end window comes up (to see how it was lost).
+const END_DELAY := 1.0
 ## What each ability sounds like.
 const ABILITY_SOUNDS := {Abilities.Kind.SPORES: SfxLibrary.SPORES,
 	Abilities.Kind.FLAP: SfxLibrary.FLAP, Abilities.Kind.HOWL: SfxLibrary.HOWL}
@@ -187,8 +189,8 @@ func keep_round() -> Dictionary:
 
 
 ## A kept round (a valid RoundSnapshot) in place of the current one: its state, its creatures,
-## the waiting one and its x. It opens in the pause (not on autoplay), so the player comes back
-## ready.
+## the waiting one and its x. It goes on at once (Seguir on the title goes straight into play):
+## nothing falls by itself, the waiting creature waits for the finger.
 func resume_round(data: Dictionary) -> void:
 	state = RoundSnapshot.state_of(data)
 	_new_jar()
@@ -198,8 +200,6 @@ func resume_round(data: Dictionary) -> void:
 		_present()
 	_jar.set_aim_x(RoundSnapshot.aim_x_of(data))
 	_helps.refresh()
-	if _autopilot == null:
-		open_pause()
 
 
 ## Opciones over the pause: each change is put into effect and saved, as on the title. The pause
@@ -401,12 +401,12 @@ func _feels() -> bool:
 
 
 ## The jar overflowed: everything stops, the score shows the real points, the record is checked and
-## saved (and the kept round forgotten in the same save), the end window opens.
+## saved (and the kept round forgotten in the same save); the end window opens END_DELAY later.
 func _lose() -> void:
 	state.over = true
 	state.can_drop = false
 	_jar.freeze_all()
-	_jar.show_danger(0.0)
+	_jar.show_lost()
 	_helps.refresh()
 	_hud.set_score(state.score)
 	_audio.play_sfx(SfxLibrary.LOSE)
@@ -414,14 +414,22 @@ func _lose() -> void:
 	_profile.saved_round = {}
 	_hud.set_record(_profile.best_score)
 	var saved := SaveStore.save(_profile, _options)
+	get_tree().create_timer(END_DELAY).timeout.connect(_open_end.bind(state, new_record))
+	if _autopilot:
+		_autopilot.on_round_over({"score": state.score, "max_level": state.max_level,
+			"seconds": state.elapsed, "new_record": new_record}, saved)
+
+
+## END_DELAY after the loss: the end window, unless that round is gone (a new one on autoplay, or
+## back at the title: a freed Game's connection goes with it).
+func _open_end(lost: GameState, new_record: bool) -> void:
+	if lost != state or _end:
+		return
 	_end = EndWindow.new(state.score, Chain.data(state.max_level).display_name, new_record)
 	_end.set_audio(_audio)
 	_end.again_requested.connect(_restart)
 	_end.quit_requested.connect(_quit)
 	add_child(_end)
-	if _autopilot:
-		_autopilot.on_round_over({"score": state.score, "max_level": state.max_level,
-			"seconds": state.elapsed, "new_record": new_record}, saved)
 
 
 ## Otra vez: the end window goes and a new round starts.

@@ -116,6 +116,11 @@ func show_danger(fraction: float) -> void:
 	_danger.set_alert(fraction)
 
 
+## The round is lost: the danger line stays red.
+func show_lost() -> void:
+	_danger.set_lost()
+
+
 ## The round is lost: every creature stops where it is and nothing more can be dropped.
 func freeze_all() -> void:
 	_aim.enabled = false

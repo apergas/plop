@@ -2,7 +2,8 @@ class_name DangerLine extends Node3D
 ## Node, a piece of Jar: the danger line across the jar at JarSpec.LINE_Y, in front of the
 ## creatures. Calm, it is a faint line (danger-line); while Danger counts (set_alert() with the
 ## fraction of Danger.LOSE_TIME gone) it blinks in danger-line-alert, faster the less is left
-## (Danger.blink_hz()). Jar calls step() every physics frame.
+## (Danger.blink_hz()). When the round is lost (set_lost()) it stays solid in danger-line-alert.
+## Jar calls step() every physics frame.
 
 const THICKNESS := 0.05
 ## The alpha of the blink's dark half.
@@ -25,6 +26,13 @@ func set_alert(fraction: float) -> void:
 		_phase = 0.0
 		_material.albedo_color = UiTokens.color(&"danger-line")
 	_fraction = fraction
+
+
+## The round is lost: the line stays solid in danger-line-alert (no blink: Jar.step() no longer
+## runs) until the end window covers the jar.
+func set_lost() -> void:
+	_fraction = 0.0
+	_material.albedo_color = UiTokens.color(&"danger-line-alert")
 
 
 func step(delta: float) -> void:
