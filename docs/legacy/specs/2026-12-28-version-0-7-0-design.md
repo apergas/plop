@@ -1,6 +1,6 @@
 # Versión 0.7.0: poderes
 
-La séptima versión de *¡Plop!* da vida propia al tarro: tres criaturas tienen una **habilidad** que se dispara sola al nacer, y una tercera ayuda, el **Imán**, junta a las parejas. Cubre M-31, M-32 y M-33 del [documento maestro](../documento-maestro.md). Sale del segundo de los evolutivos que diseñó el usuario.
+La séptima versión de *¡Plop!* da vida propia al tarro: tres criaturas tienen una **habilidad** que se dispara sola al nacer, y una tercera ayuda, el **Imán**, junta a las parejas. Cubre M-31, M-32 y M-33 del [documento maestro](../../documento-maestro.md). Sale del segundo de los evolutivos que diseñó el usuario.
 
 ## Decisiones tomadas
 
@@ -94,7 +94,7 @@ Romper y Cambiar no cambian. Como en ellas, una carga ganada sobre el máximo se
 
 - Las legendarias (0.8.0), las misiones, el reto del día y los tarros distintos.
 - Habilidades de otras criaturas y habilidades que se disparan a mano.
-- El área segura de la pantalla en móviles con barra de gestos: sigue en las [ideas](../ideas.md).
+- El área segura de la pantalla en móviles con barra de gestos: sigue en las [ideas](../../ideas.md).
 
 ## Verificación
 

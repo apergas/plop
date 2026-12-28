@@ -12,7 +12,7 @@ La idea del juego, su arquitectura y la preparación ya están en el [spec de la
 
 ## 2026-12-13 · Los evolutivos del usuario: 0.8.0
 
-El usuario diseñó cuatro evolutivos; se repartieron en cuatro versiones. La primera, «más jugoso», es la [0.4.0](legacy/specs/2026-12-13-version-0-4-0-design.md); la segunda, «la habitación», la [0.5.0](legacy/specs/2026-12-13-version-0-5-0-design.md), y la tercera, «poderes», la [0.7.0](specs/2026-12-28-version-0-7-0-design.md). Esta es la que queda, con lo que se propuso y lo que hay por decidir.
+El usuario diseñó cuatro evolutivos; se repartieron en cuatro versiones. La primera, «más jugoso», es la [0.4.0](legacy/specs/2026-12-13-version-0-4-0-design.md); la segunda, «la habitación», la [0.5.0](legacy/specs/2026-12-13-version-0-5-0-design.md), y la tercera, «poderes», la [0.7.0](legacy/specs/2026-12-28-version-0-7-0-design.md). Esta es la que queda, con lo que se propuso y lo que hay por decidir.
 
 ### 0.8.0 · Legendarias (Coloso y Albor, niveles 9 y 10)
 
