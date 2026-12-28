@@ -17,15 +17,14 @@ signal swap_requested
 const NEXT_TEXT := "Siguiente"
 const RECORD_TEXT := "Récord: %d"
 const COMBO_TEXT := "¡Combo ×%d!"
-const BREAK_TEXT := "Romper ×%d"
-const SWAP_TEXT := "Cambiar ×%d"
 const PICK_TEXT := "Toca la criatura que quieres romper"
 const FADE := 0.2
 const COMBO_POP := 1.2
 const COMBO_POP_TIME := 0.15
-## Which help pulse_power() lights.
+## The helps, for set_help() and pulse_power(), and what their buttons say.
 const BREAK := &"break"
 const SWAP := &"swap"
+const HELP_TEXTS := {BREAK: "Romper ×%d", SWAP: "Cambiar ×%d"}
 ## A spark landing: the points grow to SCORE_BUMP and back, SCORE_BUMP_TIME each way.
 const SCORE_BUMP := 1.15
 const SCORE_BUMP_TIME := 0.08
@@ -36,10 +35,10 @@ var _next: CreatureView
 var _row: HBoxContainer
 var _combo: Label
 var _combo_tween: Tween
-var _break: PowerButton
-var _swap: PowerButton
+## The helps' PowerButtons and whether each can be used now, by help (BREAK, SWAP).
+var _helps := {}
+var _usable := {}
 var _hint: Label
-var _can_swap := false
 var _picking := false
 var _bump: Tween
 
@@ -96,17 +95,10 @@ func _init() -> void:
 	bottom.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(bottom)
-	_break = PowerButton.new(true)
-	_break.pressed.connect(break_requested.emit)
-	bottom.add_child(_break)
-	var gap := Control.new()
-	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bottom.add_child(gap)
-	_swap = PowerButton.new()
-	_swap.pressed.connect(swap_requested.emit)
-	bottom.add_child(_swap)
-	set_power_ups(0, 0, false, false, PowerUps.NO_BAR, PowerUps.NO_BAR)
+	bottom.add_theme_constant_override(&"separation", 0)
+	_add_help(bottom, BREAK, break_requested, true)
+	_add_gap(bottom)
+	_add_help(bottom, SWAP, swap_requested)
 
 
 func set_score(score: int) -> void:
@@ -154,31 +146,51 @@ func show_combo(combo: int) -> void:
 	_combo_tween.tween_callback(_combo.hide)
 
 
-## The helps' charges, whether each can be used now (a button that can't is off) and how far
-## each is from its next charge (PowerUps.NO_BAR: no bar).
-func set_power_ups(breaks: int, swaps: int, can_break: bool, can_swap: bool,
-		break_progress: float, swap_progress: float) -> void:
-	_break.text = BREAK_TEXT % breaks
-	_break.disabled = not can_break
-	_break.set_progress(break_progress)
-	_swap.text = SWAP_TEXT % swaps
-	_can_swap = can_swap
-	_swap.disabled = _picking or not can_swap
-	_swap.set_progress(swap_progress)
+## A help's charges, whether it can be used now (a button that can't is off) and how far it is
+## from its next charge (PowerUps.NO_BAR: no bar).
+func set_help(which: StringName, charges: int, usable: bool, progress: float) -> void:
+	var button: PowerButton = _helps[which]
+	button.text = HELP_TEXTS[which] % charges
+	button.set_progress(progress)
+	_usable[which] = usable
+	_show_usable()
 
 
-## A charge earned: its button (BREAK or SWAP) glows.
+## A charge earned: its button glows.
 func pulse_power(which: StringName) -> void:
-	(_break if which == BREAK else _swap).pulse()
+	(_helps[which] as PowerButton).pulse()
 
 
-## Romper is choosing (on) or not: its button pressed, the hint shown and Cambiar off (it does
-## nothing meanwhile).
+## Romper is choosing (on) or not: its button pressed, the hint shown and the other helps off
+## (they do nothing meanwhile).
 func set_picking(on: bool) -> void:
 	_picking = on
-	_swap.disabled = on or not _can_swap
-	_break.set_pressed_no_signal(on)
+	_show_usable()
+	(_helps[BREAK] as PowerButton).set_pressed_no_signal(on)
 	_hint.visible = on
+
+
+func _show_usable() -> void:
+	for which: StringName in _helps:
+		(_helps[which] as PowerButton).disabled = not _usable[which] \
+			or (_picking and which != BREAK)
+
+
+## The button of a help in row, off and with no charges until set_help(); pressing it emits
+## request.
+func _add_help(row: Control, which: StringName, request: Signal, toggle := false) -> void:
+	var button := PowerButton.new(toggle)
+	button.pressed.connect(request.emit)
+	row.add_child(button)
+	_helps[which] = button
+	set_help(which, 0, false, PowerUps.NO_BAR)
+
+
+func _add_gap(row: Control) -> void:
+	var gap := Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(gap)
 
 
 func _label(parent: Control, variation: StringName, text: String) -> Label:

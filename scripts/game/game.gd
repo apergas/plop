@@ -9,12 +9,10 @@ class_name Game extends Node
 ## rules (Chain, Spawner, Scoring, Danger, Bestiary, RoundSnapshot, PowerUps) decide; Game plays it
 ## back through the Jar, the Hud and the windows. Its pieces: the Hud, the PointsFlight (the sparks
 ## of a big merge), the PauseWindow, the OptionsWindow over it and the EndWindow (created when
-## needed), the BreakPicker, the PageLeave and GameAutoplay (only with --autoplay). Esc, the HUD's
-## button and losing the focus (FOCUS_LOST, never on autoplay) open the pause; a kept round comes
-## back in the pause (resume_round()). On the web, a page hidden or left keeps the round (PageLeave). The HUD's Cambiar swaps the waiting creature with «Siguiente»
-## (swap_waiting()). Its Romper pauses the tree while its piece BreakPicker takes the tap
-## (toggle_break(), break_creature()). Salir and Salir al título go back to the title
-## (quit_to_title).
+## needed), GameHelps (Romper and Cambiar), the PageLeave
+## and GameAutoplay (only with --autoplay). Esc, the HUD's button and losing the focus (FOCUS_LOST, never on autoplay) open the pause; a kept
+## round comes back in the pause (resume_round()). On the web, a page hidden or left keeps the round
+## (PageLeave). Salir and Salir al título go back to the title (quit_to_title).
 
 signal quit_to_title
 
@@ -32,7 +30,7 @@ var _end: EndWindow
 var _pause: PauseWindow
 var _options_window: OptionsWindow
 var _autopilot: GameAutoplay
-var _picker: BreakPicker
+var _helps: GameHelps
 var _flight: PointsFlight
 ## How many rounds this session has started: the seed of each is --seed=<n> plus it.
 var _round := 0
@@ -67,12 +65,10 @@ func _ready() -> void:
 	_audio.play_music(MusicScore.JAR)
 	_hud = Hud.new()
 	_hud.pause_requested.connect(open_pause)
-	_hud.swap_requested.connect(swap_waiting)
-	_hud.break_requested.connect(toggle_break)
-	_picker = BreakPicker.new()
-	_picker.picked.connect(_on_picked)
-	_picker.cancelled.connect(_stop_picking)
-	add_child(_picker)
+	_helps = GameHelps.new()
+	_helps.setup(func() -> GameState: return state, func() -> Jar: return _jar, _hud, _audio)
+	_helps.blocked = func() -> bool: return _pause != null
+	add_child(_helps)
 	add_child(_hud)
 	_flight = PointsFlight.new()
 	_flight.landed.connect(_on_spark_landed)
@@ -92,8 +88,8 @@ func _ready() -> void:
 		_autopilot.close_options = _close_options
 		_autopilot.keep_round = keep_round
 		_autopilot.resume_round = resume_round
-		_autopilot.swap = swap_waiting
-		_autopilot.break_creature = break_creature
+		_autopilot.swap = _helps.swap_waiting
+		_autopilot.break_creature = _helps.break_creature
 		_autopilot.quit_requested.connect(_quit)
 		add_child(_autopilot)
 	if _resume and not _profile.saved_round.is_empty():
@@ -141,7 +137,7 @@ func drop_at(x: float) -> void:
 	_note_creature(data)
 	Spawner.advance(state)
 	_hud.set_next(Chain.data(state.next))
-	_show_power_ups()
+	_helps.refresh()
 
 
 ## The pause window over a stopped jar (the whole tree pauses; the window keeps running). Not
@@ -149,7 +145,7 @@ func drop_at(x: float) -> void:
 func open_pause() -> void:
 	if state == null or state.over or _pause:
 		return
-	_stop_picking()
+	_helps.stop_picking()
 	keep_round()
 	get_tree().paused = true
 	_pause = PauseWindow.new()
@@ -196,73 +192,9 @@ func resume_round(data: Dictionary) -> void:
 	if state.can_drop:
 		_present()
 	_jar.set_aim_x(RoundSnapshot.aim_x_of(data))
-	_show_power_ups()
+	_helps.refresh()
 	if _autopilot == null:
 		open_pause()
-
-
-## Cambiar: the waiting creature and «Siguiente» change places (PowerUps), with its sound (the
-## figure on top is replaced only if one is shown; in the drop wait the next one to appear is the
-## swapped one); false (nothing changed) if it can't be used now. The HUD's button and the
-## autoplay call it.
-func swap_waiting() -> bool:
-	if _picker.active or not PowerUps.swap(state):
-		return false
-	if state.can_drop:
-		_jar.show_waiting(Chain.data(state.current))
-	_hud.set_next(Chain.data(state.next))
-	_audio.play_sfx(SfxLibrary.SWAP)
-	_show_power_ups()
-	return true
-
-
-## Romper's button: starts choosing (the tree pauses, the hint shows) or, while choosing, stops
-## without spending anything.
-func toggle_break() -> void:
-	if _picker.active:
-		_stop_picking()
-		return
-	if _pause or not PowerUps.can_break(state, _jar.creatures().size()):
-		_hud.set_picking(false)
-		return
-	_picker.start()
-	get_tree().paused = true
-	_hud.set_picking(true)
-
-
-## Romper on body: it goes in a burst of its colour, with its sound, and gives nothing (a charge
-## goes); false if it can't be used. The picker and the autoplay call it.
-func break_creature(body: CreatureBody) -> bool:
-	if body == null or body.merged or not PowerUps.use_break(state):
-		return false
-	_jar.break_creature(body)
-	_audio.play_sfx(SfxLibrary.BREAK)
-	_show_power_ups()
-	return true
-
-
-## A tap while choosing: the creature under it breaks; none there, it keeps choosing.
-func _on_picked(screen: Vector2) -> void:
-	var body := _jar.creature_at(_jar.world_point(screen))
-	if body == null:
-		return
-	_stop_picking()
-	break_creature(body)
-
-
-func _stop_picking() -> void:
-	if not _picker.active:
-		return
-	_picker.stop()
-	_hud.set_picking(false)
-	get_tree().paused = false
-
-
-## The helps' buttons: their charges, whether they can be used now and their bars.
-func _show_power_ups() -> void:
-	_hud.set_power_ups(state.breaks, state.swaps,
-		PowerUps.can_break(state, _jar.creatures().size()), PowerUps.can_swap(state),
-		PowerUps.break_progress(state), PowerUps.swap_progress(state))
 
 
 ## Opciones over the pause: each change is put into effect and saved, as on the title. The pause
@@ -358,7 +290,7 @@ func _present() -> void:
 	state.can_drop = true
 	state.wait_left = 0.0
 	_jar.show_waiting(Chain.data(state.current))
-	_show_power_ups()
+	_helps.refresh()
 
 
 ## Two equal creatures touch (the Jar's merge_found): the combo and the points (Scoring), then the
@@ -388,8 +320,7 @@ func _on_merge_found(a: CreatureBody, b: CreatureBody) -> void:
 		_send_points(level, at)
 	_vibrate(made if made > 0 else Chain.MAX_LEVEL)
 	_hud.show_combo(state.combo)
-	_announce_earned(PowerUps.earn(state, old_score, old_max))
-	_show_power_ups()
+	_helps.earn(old_score, old_max)
 	if _autopilot:
 		_autopilot.on_merged(Chain.IDS[made - 1] if made > 0 else "", state.combo)
 
@@ -418,17 +349,6 @@ func _on_spark_landed(index: int) -> void:
 func _on_vanished(top: Vector3) -> void:
 	_audio.play_sfx(SfxLibrary.PRIZE)
 	_flight.fly(_jar.screen_point(top), _hud.score_point(), Chain.travels(Chain.MAX_LEVEL))
-
-
-## Charges just earned (what PowerUps.earn() really added, so none past the cap): their buttons
-## glow, with a ding.
-func _announce_earned(earned: Dictionary) -> void:
-	if earned.breaks > 0:
-		_hud.pulse_power(Hud.BREAK)
-	if earned.swaps > 0:
-		_hud.pulse_power(Hud.SWAP)
-	if earned.breaks > 0 or earned.swaps > 0:
-		_audio.play_sfx(SfxLibrary.EARN)
 
 
 ## A creature knocked (the Jar's bumped, already thinned): its clack, louder for a harder knock.
@@ -467,7 +387,7 @@ func _lose() -> void:
 	state.can_drop = false
 	_jar.freeze_all()
 	_jar.show_danger(0.0)
-	_show_power_ups()
+	_helps.refresh()
 	_hud.set_score(state.score)
 	_audio.play_sfx(SfxLibrary.LOSE)
 	var new_record := Scoring.record(_profile, state.score)

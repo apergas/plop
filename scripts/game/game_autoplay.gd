@@ -47,8 +47,8 @@ var close_options: Callable
 ## resume_round() (--autoplay-resume).
 var keep_round: Callable
 var resume_round: Callable
-## swap.call() -> bool and break_creature.call(body) -> bool: Game's swap_waiting() and
-## break_creature().
+## swap.call() -> bool and break_creature.call(body) -> bool: GameHelps'
+## swap_waiting() and break_creature().
 var swap: Callable
 var break_creature: Callable
 var _state_of: Callable
