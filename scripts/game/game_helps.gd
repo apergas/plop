@@ -2,7 +2,8 @@ class_name GameHelps extends Node
 ## Node, a piece of Game: the helps of the round (PowerUps decides, this plays it). Cambiar
 ## (swap_waiting()) swaps the waiting creature with «Siguiente»: its figure on top is replaced only
 ## if one is shown; in the wait after a drop, the next one to appear is the swapped one. Romper
-## (toggle_break()) pauses the tree while its BreakPicker takes the tap, then break_creature().
+## (toggle_break()) pauses the tree while its BreakPicker takes the tap, then break_creature(). The
+## Imán (use_magnet()) pulls the pairs together for Magnet.TIME seconds, counted by step().
 ## earn() gives the charges a merge won, with the glow and the ding, and refresh() shows the
 ## buttons as they are now. It takes the Hud's requests itself; Game and the autoplay call the
 ## rest. state_of and jar_of return the current GameState and Jar (both change every round).
@@ -26,6 +27,7 @@ func setup(state_of: Callable, jar_of: Callable, hud: Hud, audio: AudioDirector)
 func _ready() -> void:
 	_hud.swap_requested.connect(swap_waiting)
 	_hud.break_requested.connect(toggle_break)
+	_hud.magnet_requested.connect(use_magnet)
 	_picker = BreakPicker.new()
 	_picker.picked.connect(_on_picked)
 	_picker.cancelled.connect(stop_picking)
@@ -43,6 +45,29 @@ func swap_waiting() -> bool:
 	_audio.play_sfx(SfxLibrary.SWAP)
 	refresh()
 	return true
+
+
+## The Imán: a charge goes and it starts pulling; false (nothing changed) if it can't be used now.
+func use_magnet() -> bool:
+	var jar: Jar = _jar_of.call()
+	if _picker.active or not PowerUps.use_magnet(_state_of.call(), Magnet.pairs(jar.levels())):
+		return false
+	jar.show_magnet()
+	_audio.play_sfx(SfxLibrary.MAGNET)
+	refresh()
+	return true
+
+
+## Every physics frame of a round on, before the Jar's step: the working Imán pulls and its time
+## runs.
+func step(delta: float) -> void:
+	var state: GameState = _state_of.call()
+	if state.magnet_left <= 0.0:
+		return
+	(_jar_of.call() as Jar).pull_pairs()
+	state.magnet_left = Magnet.step(state.magnet_left, delta)
+	if state.magnet_left <= 0.0:
+		refresh()
 
 
 ## Romper's button: starts choosing (the tree pauses, the hint shows) or, while choosing, stops
@@ -88,7 +113,9 @@ func earn(old_score: int, old_max: int) -> void:
 		_hud.pulse_power(Hud.BREAK)
 	if earned.swaps > 0:
 		_hud.pulse_power(Hud.SWAP)
-	if earned.breaks > 0 or earned.swaps > 0:
+	if earned.magnets > 0:
+		_hud.pulse_power(Hud.MAGNET)
+	if earned.breaks > 0 or earned.swaps > 0 or earned.magnets > 0:
 		_audio.play_sfx(SfxLibrary.EARN)
 	refresh()
 
@@ -100,6 +127,8 @@ func refresh() -> void:
 	_hud.set_help(Hud.BREAK, state.breaks, PowerUps.can_break(state, jar.creatures().size()),
 		PowerUps.break_progress(state))
 	_hud.set_help(Hud.SWAP, state.swaps, PowerUps.can_swap(state), PowerUps.swap_progress(state))
+	_hud.set_help(Hud.MAGNET, state.magnets,
+		PowerUps.can_magnet(state, Magnet.pairs(jar.levels())), PowerUps.magnet_progress(state))
 
 
 ## A tap while choosing: the creature under it breaks; none there, it keeps choosing.

@@ -22,6 +22,7 @@ const SWAP := "swap"
 const BREAK := "break"
 const EARN := "earn"
 const WHOOSH := "whoosh"
+const MAGNET := "magnet"
 const RATE := 22050
 const NOISE_SEED := 4321
 ## Samples of fade-in at the start of every sound (no click).
@@ -63,6 +64,9 @@ const SOUNDS := {
 	# A help earns a charge: a bright ding, brighter and longer than a coin.
 	EARN: {"wave": "triangle", "notes": [1318.51, 2637.02], "time": 0.08, "volume": 0.4,
 		"decay": 0.6},
+	# The Imán: a hum that climbs.
+	MAGNET: {"wave": "triangle", "from": 180.0, "to": 720.0, "time": 0.45, "volume": 0.4,
+		"decay": 0.7},
 	# Two dragons take off: noise rising.
 	WHOOSH: {"wave": "noise", "from": 500.0, "to": 5000.0, "time": 0.55, "volume": 0.3,
 		"decay": 0.7},

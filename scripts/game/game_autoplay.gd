@@ -2,10 +2,10 @@ class_name GameAutoplay extends Node
 ## Node, a piece of Game, only with --autoplay: plays rounds by itself. Each time a creature
 ## waits it thinks THINK seconds and drops it over the highest settled creature of its own level,
 ## or, with none, where the pile is lowest (_choose_x()). Before a drop it uses Cambiar when the
-## waiting creature has no settled mate and «Siguiente» has one, and while the danger has counted
-## BREAK_AT seconds it uses Romper on the settled creature that reaches highest, not again for
-## BREAK_GAP seconds (`Cambia: gota por seta`, `Rompe: lobo`; after each round
-## `Ayudas: 2 Romper, 5 Cambiar`, with the averages `Ayudas de media: ...`). It prints what a
+## waiting creature has no settled mate and «Siguiente» has one; once the danger has counted
+## MAGNET_AT seconds it uses the Imán, and from BREAK_AT Romper on the settled creature that
+## reaches highest, not again for BREAK_GAP seconds (`Cambia: gota por seta`, `Imán: 3 parejas`,
+## `Rompe: lobo`; after each round `Ayudas: 2 Romper, 5 Cambiar, 3 Imán`, with the averages `Ayudas de media: ...`). It prints what a
 ## reader of the log follows: each drop (`Suelta: gota en x=1.2`), merge (`Fusión: slime_azul
 ## (combo 2)`) and new creature (`Nueva: lobo`), the result of each round (`Partida: 1240 puntos,
 ## máxima golem, 3 min 10 s`) and, with --autoplay-games=N, the averages of the N rounds (`Media
@@ -17,7 +17,7 @@ class_name GameAutoplay extends Node
 ## seconds each (start_menu_tour()). END_WAIT seconds after a round it starts the next (restart)
 ## or, after the last, asks to quit (quit_requested). Each round it checks that no creature left
 ## the plane. Uses only Game's Callables (drop, restart, open_pause, close_pause, open_options,
-## close_options, keep_round, resume_round, swap, break_creature) and the Jar's public functions;
+## close_options, keep_round, resume_round, swap, break_creature, use_magnet) and the Jar's public functions;
 ## never stores Game or a Jar (it asks jar_of each time: the Jar changes every round).
 
 signal quit_requested
@@ -47,10 +47,11 @@ var close_options: Callable
 ## resume_round() (--autoplay-resume).
 var keep_round: Callable
 var resume_round: Callable
-## swap.call() -> bool and break_creature.call(body) -> bool: GameHelps'
-## swap_waiting() and break_creature().
+## swap.call() -> bool, break_creature.call(body) -> bool and use_magnet.call() -> bool: GameHelps'
+## swap_waiting(), break_creature() and use_magnet().
 var swap: Callable
 var break_creature: Callable
+var use_magnet: Callable
 var _state_of: Callable
 var _jar_of: Callable
 var _games := 1
@@ -61,10 +62,11 @@ var _think := THINK
 ## Counts down after a round; below 0, no round is over.
 var _end_wait := -1.0
 var _results: Array[Dictionary] = []
-## Per finished round: x the Romper used, y the Cambiar used.
-var _helps: Array[Vector2i] = []
+## Per finished round: x the Romper used, y the Cambiar used, z the Imán used.
+var _helps: Array[Vector3i] = []
 var _breaks_used := 0
 var _swaps_used := 0
+var _magnets_used := 0
 var _break_wait := 0.0
 
 #region Autoplay
@@ -76,6 +78,8 @@ const RESUME_AT := 20.0
 ## Romper once the danger has counted this long, and not again for BREAK_GAP seconds.
 const BREAK_AT := 1.5
 const BREAK_GAP := 1.0
+## The Imán once the danger has counted this long: before Romper.
+const MAGNET_AT := 0.5
 #endregion
 
 
@@ -105,6 +109,7 @@ func step(delta: float) -> void:
 	if state.over:
 		_think = THINK
 		return
+	_maybe_magnet(state)
 	_maybe_break(state, delta)
 	if not state.can_drop:
 		_think = THINK
@@ -140,10 +145,11 @@ func on_round_over(result: Dictionary, saved: Dictionary) -> void:
 	_check_plane()
 	print("Partida: %d puntos, máxima %s, %s" % [result.score, Chain.IDS[result.max_level - 1],
 		GameState.time_text(result.seconds)])
-	print("Ayudas: %d Romper, %d Cambiar" % [_breaks_used, _swaps_used])
-	_helps.append(Vector2i(_breaks_used, _swaps_used))
+	print("Ayudas: %d Romper, %d Cambiar, %d Imán" % [_breaks_used, _swaps_used, _magnets_used])
+	_helps.append(Vector3i(_breaks_used, _swaps_used, _magnets_used))
 	_breaks_used = 0
 	_swaps_used = 0
+	_magnets_used = 0
 	_break_wait = 0.0
 	if _print_save:
 		_print_round_trip(saved)
@@ -230,10 +236,13 @@ func _print_averages() -> void:
 		GameState.time_text(seconds / n), GOAL_LEVEL, goal, n])
 	var breaks := 0
 	var swaps := 0
+	var magnets := 0
 	for used in _helps:
 		breaks += used.x
 		swaps += used.y
-	print("Ayudas de media: %.1f Romper, %.1f Cambiar" % [breaks / float(n), swaps / float(n)])
+		magnets += used.z
+	print("Ayudas de media: %.1f Romper, %.1f Cambiar, %.1f Imán" % [breaks / float(n),
+		swaps / float(n), magnets / float(n)])
 
 
 ## Cambiar before a drop, when the waiting creature has no settled mate in the jar and «Siguiente»
@@ -246,6 +255,16 @@ func _maybe_swap(state: GameState, bodies: Array[CreatureBody]) -> void:
 	if swap.call():
 		_swaps_used += 1
 		print("Cambia: %s por %s" % [waiting, Chain.IDS[state.current - 1]])
+
+
+## The Imán once the danger has counted MAGNET_AT seconds.
+func _maybe_magnet(state: GameState) -> void:
+	if state.danger_time < MAGNET_AT:
+		return
+	var pairs := Magnet.pairs((_jar_of.call() as Jar).levels())
+	if PowerUps.can_magnet(state, pairs) and use_magnet.call():
+		_magnets_used += 1
+		print("Imán: %d parejas" % pairs)
 
 
 ## Romper once the danger has counted BREAK_AT seconds: the settled creature that reaches

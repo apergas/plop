@@ -60,6 +60,7 @@ No son de la interfaz, pero son la paleta del juego: `JarBuilder`, `DropAim`, `D
 | `room-lid-dark` | el aro oscuro de la tapa, un poco dentro de su borde |
 | `room-lid-shine` | el brillo de la tapa, un punto de brillo junto a su borde |
 | `aim-line` | la línea blanca al 45 % que marca dónde caerá la criatura |
+| `magnet-wave` | la onda del Imán, un aro que se abre desde el centro del tarro y se apaga |
 | `danger-line` | la línea de peligro en calma |
 | `danger-line-alert` | la línea de peligro mientras cuenta: parpadea, más deprisa cuanto menos falta |
 | `creature-silhouette` | la silueta de una criatura sin descubrir en el álbum |
@@ -86,8 +87,8 @@ Toda la interfaz se dibuja 1,25 veces más grande que sus tokens (`DisplaySettin
 | `album-view` | 160 | la criatura de un cromo del álbum |
 | `slider-w` | 240 | los deslizadores de volumen (música y efectos) |
 | `hud-combo-top` | 196 | dónde empieza «¡Combo ×n!», sobre la boca del tarro, y la pista de Romper |
-| `power-button-w` × `hud-button` | 176 × 64 | los botones de las ayudas, Romper y Cambiar, en las esquinas de abajo |
-| `power-bar-h` | 6 | la barra de carga de Romper y Cambiar, dentro del botón y bajo su texto: `text-accent` lleno sobre `surface-track` vacío; no sale con 3 cargas ni, en Romper, con el Dragón |
+| `power-button-w` × `hud-button` | 176 × 64 | los botones de las ayudas en la fila de abajo: Romper, Imán y Cambiar |
+| `power-bar-h` | 6 | la barra de carga de Romper, Imán y Cambiar, dentro del botón y bajo su texto: `text-accent` lleno sobre `surface-track` vacío; no sale con 3 cargas ni, en Romper, con el Dragón |
 | `spark-size` | 14 | cada chispa de puntos que vuela de una fusión de nivel 5 o más al marcador, redonda, en `text-accent` |
 
 ## Capas

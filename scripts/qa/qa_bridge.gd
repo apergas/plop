@@ -142,6 +142,7 @@ func _round() -> Variant:
 	return {
 		"score": s.score, "time": snappedf(s.elapsed, 0.1), "waiting": s.current,
 		"next": s.next, "can_drop": s.can_drop, "breaks": s.breaks, "swaps": s.swaps,
+		"magnets": s.magnets, "magnet_left": snappedf(s.magnet_left, 0.1),
 		"danger": snappedf(s.danger_time, 0.1), "biggest": s.max_level, "lost": s.over,
 		"jar": {"left": roundi(floor_left.x), "right": roundi(top_right.x),
 			"floor": roundi(floor_left.y), "top": roundi(top_right.y)},

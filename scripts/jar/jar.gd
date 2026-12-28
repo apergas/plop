@@ -4,7 +4,7 @@ class_name Jar extends Node3D
 ## creatures touch; bumped: a creature knocked, already thinned by Impact.ClackGate on the Jar's
 ## own clock; vanished: two of the last level burst at the top of their flight) and plays back
 ## what Game tells it (drop, show_waiting, merge, vanish (the Dragones' flight, FusionFx.epic()),
-## break_creature (Romper), and rebuild() for a kept round; snapshot() gives its creatures to
+## break_creature (Romper), show_magnet and pull_pairs (the Imán), and rebuild() for a kept round; snapshot() gives its creatures to
 ## RoundSnapshot; creature_at() finds the one under a point). Built by JarBuilder, with its
 ## backdrop and camera; its pieces are DropAim, MergeWatcher, DangerLine and FusionFx. Game creates
 ## a new one for every round and calls step() every physics frame: no piece runs its own
@@ -182,16 +182,11 @@ func screen_point(world: Vector3) -> Vector2:
 ## The creature under point (PowerUps.hit()), or null; the ones taken by a merge don't count. A
 ## creature is where its body is (its figure only stays upright while the body rolls).
 func creature_at(point: Vector2) -> CreatureBody:
-	var free: Array[CreatureBody] = []
-	var centres: Array[Vector2] = []
+	var free := _unmerged()
 	var radii: Array[float] = []
-	for body in _bodies:
-		if body.merged:
-			continue
-		free.append(body)
-		centres.append(Vector2(body.position.x, body.position.y))
+	for body in free:
 		radii.append(body.data.radius)
-	var index := PowerUps.hit(point, centres, radii)
+	var index := PowerUps.hit(point, _centres(free), radii)
 	return free[index] if index >= 0 else null
 
 
@@ -201,6 +196,47 @@ func break_creature(body: CreatureBody) -> void:
 	var color := body.data.color
 	_remove(body)
 	_fx.burst(at, color, FusionFx.FLASH, FusionFx.FLASH_SPEED)
+
+
+## The Imán starts: its ring opens from the middle of the jar.
+func show_magnet() -> void:
+	_fx.wave(Vector3(0.0, JarSpec.HEIGHT / 2.0, 0.0), JarSpec.WIDTH / 2.0,
+		UiTokens.color(&"magnet-wave"))
+
+
+## The Imán working, one physics frame: each creature is pulled to the nearest of its level
+## (Magnet). GameHelps calls it before the physics step.
+func pull_pairs() -> void:
+	var free := _unmerged()
+	var pulls := Magnet.accelerations(_centres(free), _levels(free))
+	for i in free.size():
+		if pulls[i] == Vector2.ZERO:
+			continue
+		free[i].sleeping = false
+		free[i].apply_central_force(Vector3(pulls[i].x, pulls[i].y, 0.0) * free[i].mass)
+
+
+## The level of each creature in the jar; the ones taken by a merge don't count.
+func levels() -> Array[int]:
+	return _levels(_unmerged())
+
+
+func _unmerged() -> Array[CreatureBody]:
+	return _bodies.filter(func(body: CreatureBody) -> bool: return not body.merged)
+
+
+static func _centres(list: Array[CreatureBody]) -> Array[Vector2]:
+	var centres: Array[Vector2] = []
+	for body in list:
+		centres.append(Vector2(body.position.x, body.position.y))
+	return centres
+
+
+static func _levels(list: Array[CreatureBody]) -> Array[int]:
+	var found: Array[int] = []
+	for body in list:
+		found.append(body.data.level)
+	return found
 
 
 func _fit() -> void:

@@ -9,7 +9,7 @@ class_name Game extends Node
 ## rules (Chain, Spawner, Scoring, Danger, Bestiary, RoundSnapshot, PowerUps) decide; Game plays it
 ## back through the Jar, the Hud and the windows. Its pieces: the Hud, the PointsFlight (the sparks
 ## of a big merge), the PauseWindow, the OptionsWindow over it and the EndWindow (created when
-## needed), GameHelps (Romper and Cambiar), the PageLeave
+## needed), GameHelps (Romper, Cambiar and the Imán), the PageLeave
 ## and GameAutoplay (only with --autoplay). Esc, the HUD's button and losing the focus (FOCUS_LOST, never on autoplay) open the pause; a kept
 ## round comes back in the pause (resume_round()). On the web, a page hidden or left keeps the round
 ## (PageLeave). Salir and Salir al título go back to the title (quit_to_title).
@@ -90,6 +90,7 @@ func _ready() -> void:
 		_autopilot.resume_round = resume_round
 		_autopilot.swap = _helps.swap_waiting
 		_autopilot.break_creature = _helps.break_creature
+		_autopilot.use_magnet = _helps.use_magnet
 		_autopilot.quit_requested.connect(_quit)
 		add_child(_autopilot)
 	if _resume and not _profile.saved_round.is_empty():
@@ -234,6 +235,7 @@ func _tick(delta: float) -> void:
 		state.wait_left -= delta
 		if state.wait_left <= 0.0:
 			_present()
+	_helps.step(delta)
 	_jar.step(delta)
 	var over := Danger.is_over(_jar.highest_top(JarSpec.SETTLE_TIME))
 	state.danger_time = Danger.step(state.danger_time, over, delta)
