@@ -35,8 +35,8 @@ Lo que se ha hecho y lo que queda por hacer en *¡Plop!*. Una fila por versión 
 | 0.6.1 · M-28 | El puente de QA: `window.plop` con el estado, solo en la web y con `?qa` ([spec](legacy/specs/2026-12-14-version-0-6-1-design.md) · [plan](legacy/plans/2026-12-14-version-0-6-1.md)) | hecho |
 | 0.6.1 · M-29 | El bot de Playwright en la carpeta de QA (`recreo/plop/`) y la revisión con él ([spec](legacy/specs/2026-12-14-version-0-6-1-design.md) · [plan](legacy/plans/2026-12-14-version-0-6-1.md)) | hecho |
 | 0.6.2 · M-30 | En la web, recargar o cerrar la pestaña a mitad de partida guarda el tarro ([spec](legacy/specs/2026-12-14-version-0-6-2-design.md) · [plan](legacy/plans/2026-12-14-version-0-6-2.md)) | hecho |
-| 0.7.0 · M-31 | Las habilidades de la Seta, el Murciélago y el Lobo, que se disparan al nacer de una fusión ([spec](specs/2026-12-28-version-0-7-0-design.md)) | spec |
-| 0.7.0 · M-32 | El Imán, la tercera ayuda: junta a las parejas del tarro | spec |
-| 0.7.0 · M-33 | Las ayudas en su propia pieza, `GameHelps`, fuera de `game.gd` | spec |
+| 0.7.0 · M-31 | Las habilidades de la Seta, el Murciélago y el Lobo, que se disparan al nacer de una fusión ([spec](specs/2026-12-28-version-0-7-0-design.md) · [plan](plans/2026-12-28-version-0-7-0.md)) | plan |
+| 0.7.0 · M-32 | El Imán, la tercera ayuda: junta a las parejas del tarro | plan |
+| 0.7.0 · M-33 | Las ayudas en su propia pieza, `GameHelps`, fuera de `game.gd` | plan |
 | 0.8.0 | Legendarias: las criaturas 9 y 10, Coloso y Albor ([ideas](ideas.md)) | idea |
 | Más adelante | Tarros distintos, el reto del día y las misiones | idea |

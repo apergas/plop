@@ -16,7 +16,7 @@ Las tres primeras las eligió el usuario el 2026-12-28; las demás las aprobó c
 | ¿Cuánto duran las habilidades? | Nada: son un golpe único, así que no hay nada nuevo que guardar |
 | ¿El tiempo corre con el Imán? | Sí, también la cuenta del peligro. La pausa lo para |
 
-Los números de este spec son los de partida; se ajustan midiendo (ver «Verificación»).
+Los números de este spec son los de partida; se ajustan midiendo (ver «Verificación»). Los del Imán ya se ajustaron al hacer el plan: con los primeros (25 m/s² y una carga cada 2500 puntos), 100 partidas de prueba duraron 8,6 minutos de media, contra 3,4 en la 0.6.2.
 
 ## 1. Las habilidades (M-31)
 
@@ -35,7 +35,7 @@ Los números de este spec son los de partida; se ajustan midiendo (ver «Verific
 
 ## 2. El Imán (M-32)
 
-- **Tocar «Imán»** gasta una carga y, durante **2 segundos**, cada criatura acelera hacia la más cercana de su mismo nivel, a 25 m/s². Es una fuerza física: las que estén en medio estorban.
+- **Tocar «Imán»** gasta una carga y, durante **2 segundos**, cada criatura acelera hacia la más cercana de su mismo nivel, a 15 m/s². Es una fuerza física: las que estén en medio estorban.
 - La más cercana se busca de nuevo en cada paso de la física, así que las criaturas que nacen o caen mientras dura también cuentan. Una sin igual en el tarro no se mueve.
 - **No se puede** sin cargas, sin ninguna pareja del mismo nivel en el tarro, mientras otro Imán actúa, mientras se elige qué romper o con la partida acabada: el botón se apaga.
 - Las fusiones que provoca son normales: puntos, combo, cargas y habilidades.
@@ -44,7 +44,7 @@ Los números de este spec son los de partida; se ajustan midiendo (ver «Verific
 
 | | Al empezar | Se gana | Máximo |
 |---|---|---|---|
-| Imán | 1 | una cada 2500 puntos | 3 |
+| Imán | 1 | una cada 4000 puntos | 3 |
 
 Romper y Cambiar no cambian. Como en ellas, una carga ganada sobre el máximo se pierde.
 
@@ -87,7 +87,7 @@ Romper y Cambiar no cambian. Como en ellas, una carga ganada sobre el máximo se
 
 - `tests/game/test_abilities.gd`, nuevo: solo los niveles 4, 5 y 6 tienen habilidad; las esporas solo afectan a los niveles 1 y 2 dentro del alcance; el aleteo empuja hacia arriba y el aullido hacia el Lobo; el empujón baja con la distancia y es 0 en el borde y fuera; dos centros en el mismo punto no dan un número roto.
 - `tests/game/test_magnet.gd`, nuevo: hay pareja solo con dos del mismo nivel; cada una tira de la más cercana de su nivel; una sola no se mueve; dos centros en el mismo punto no dan un número roto; la cuenta baja hasta 0 y no sigue.
-- `tests/game/test_power_ups.gd`, cambiado: se empieza con 1 Imán; se gana al cruzar cada 2500 puntos y nunca hay más de 3; gastar uno; cuándo no se puede; su barra.
+- `tests/game/test_power_ups.gd`, cambiado: se empieza con 1 Imán; se gana al cruzar cada 4000 puntos y nunca hay más de 3; gastar uno; cuándo no se puede; su barra.
 - `tests/game/test_round_snapshot.gd`, cambiado: las dos claves van y vuelven; sin ellas, 1 carga y ningún Imán en marcha; fuera de rango se rechazan.
 
 ## Fuera de la 0.7.0
@@ -101,8 +101,8 @@ Romper y Cambiar no cambian. Como en ellas, una carga ganada sobre el máximo se
 - `--check-only` en cada script cambiado o nuevo; `--import` sin errores.
 - `gen_ui_tokens.gd -- --check` y `check_ui_values.gd`.
 - Las pruebas unitarias (GUT) salen con 0.
-- **El equilibrio:** las medias de 20 partidas han ido de 14119 a 21725 puntos sin cambiar las reglas, así que 20 no bastan para comparar. Se juegan **100 partidas antes** de tocar nada, con el código de la 0.6.2, y **100 después**, sin un ERROR ni un WARNING (salvo el de Jolt). Tras el cambio, la media tiene que durar de 2 a 8 minutos y al menos 55 de 100 partidas llegar a la criatura 6 o más.
-- Si la media pasa de 8 minutos, se ajusta en este orden: el alcance de las esporas a 1,0 m, el Imán cada 4000 puntos y, por último, un máximo de 2 Imanes.
+- **El equilibrio:** las medias de 20 partidas han ido de 14119 a 21725 puntos sin cambiar las reglas, así que 20 no bastan para comparar. Se juegan **100 partidas antes** de tocar nada, con el código de la 0.6.2 (hechas: 17196 puntos y 3 min 23 s de media), y **100 después**, sin un ERROR ni un WARNING (salvo el de Jolt). Tras el cambio, la media tiene que durar de 2 a 8 minutos y al menos 55 de 100 partidas llegar a la criatura 6 o más.
+- Si la media pasa de 8 minutos, se ajusta el Imán, que es lo que las alarga, en este orden: su fuerza a 12 m/s², una carga cada 5000 puntos y, por último, 1,5 segundos.
 - `--autoplay-resume` en una partida: `Tarro guardado:` y `Tarro leído:` idénticas.
 - Fotogramas, a 720 × 1280 y con la forma de un móvil: los tres botones sin tapar el marco ni pisarse, cada onda, el Imán juntando parejas y las tres notas nuevas en el Álbum.
 - A mano: el Imán con el ratón y con `-- --touch`; pausar con el Imán en marcha y seguir.
