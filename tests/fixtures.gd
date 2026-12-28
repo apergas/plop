@@ -20,6 +20,8 @@ static func round_state() -> GameState:
 	state.wait_left = 0.3
 	state.breaks = 2
 	state.swaps = 0
+	state.magnets = 3
+	state.magnet_left = 0.8
 	return state
 
 

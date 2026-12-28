@@ -12,7 +12,9 @@ var broken := [
 	["since_merge", Scoring.COMBO_WINDOW + 0.5], ["danger_time", Danger.LOSE_TIME],
 	["danger_time", -0.5], ["elapsed", -1.0], ["aim_x", "centro"], ["rng_state", 12.0],
 	["rng_state", "mucho"], ["creatures", {}], ["creatures", "lobo"],
-	["breaks", PowerUps.MAX + 1.0], ["breaks", -1.0], ["swaps", 1.5]]
+	["breaks", PowerUps.MAX + 1.0], ["breaks", -1.0], ["swaps", 1.5],
+	["magnets", PowerUps.MAX + 1.0], ["magnets", -1.0], ["magnet_left", -0.1],
+	["magnet_left", Magnet.TIME + 0.1], ["magnet_left", "x"]]
 ## What a creature in the jar can't have: [key, value]. Each is refused.
 const BROKEN_CREATURE := [
 	["level", 0.0], ["level", 9.0], ["level", 2.5], ["x", "fuera"], ["vy", null], ["age", -1.0]]
@@ -24,7 +26,7 @@ func test_a_round_goes_through_json_and_back() -> void:
 	var original := Fixtures.round_state()
 	var state := RoundSnapshot.state_of(data)
 	for key: String in ["score", "combo", "max_level", "current", "next", "can_drop", "breaks",
-			"swaps"]:
+			"swaps", "magnets", "magnet_left"]:
 		assert_eq(state.get(key), original.get(key), key)
 	for key: String in ["wait_left", "since_merge", "danger_time", "elapsed"]:
 		assert_almost_eq(float(state.get(key)), float(original.get(key)), 0.0001, key)
@@ -95,7 +97,7 @@ func test_a_broken_creature_is_refused() -> void:
 
 func test_a_round_missing_a_field_is_refused() -> void:
 	for key: String in Fixtures.kept_round().keys():
-		if key in ["breaks", "swaps"]:
+		if key in ["breaks", "swaps", "magnets", "magnet_left"]:
 			continue
 		var data := Fixtures.kept_round()
 		data.erase(key)
@@ -113,6 +115,16 @@ func test_a_round_kept_before_the_helps_gets_one_of_each() -> void:
 	var state := RoundSnapshot.state_of(data)
 	assert_eq(state.breaks, PowerUps.START)
 	assert_eq(state.swaps, PowerUps.START)
+
+
+func test_a_round_kept_before_the_iman_gets_one_and_none_working() -> void:
+	var data := Fixtures.kept_round()
+	data.erase("magnets")
+	data.erase("magnet_left")
+	assert_true(RoundSnapshot.is_valid(data))
+	var state := RoundSnapshot.state_of(data)
+	assert_eq(state.magnets, PowerUps.START)
+	assert_eq(state.magnet_left, 0.0)
 
 
 func test_a_round_with_every_charge_of_one_help_and_none_of_the_other_is_accepted() -> void:

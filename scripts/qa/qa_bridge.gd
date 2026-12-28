@@ -16,16 +16,18 @@ const PAUSE_NAME := "Pausa"
 
 var _profile: Profile
 var _options: GameOptions
+var _audio: AudioDirector
 var _game: Game
 var _window_js: JavaScriptObject
 var _left := 0.0
 var _tick := 0
 
 
-## profile and options are the title's (the record, high contrast).
-func setup(profile: Profile, options: GameOptions) -> void:
+## profile and options are the title's (the record, high contrast); audio says if it is away.
+func setup(profile: Profile, options: GameOptions, audio: AudioDirector) -> void:
 	_profile = profile
 	_options = options
+	_audio = audio
 
 
 ## The Game to read from now on; null back at the title.
@@ -59,6 +61,7 @@ func state() -> Dictionary:
 		"size": _pair(get_viewport().get_visible_rect().size),
 		"fps": Engine.get_frames_per_second(),
 		"contrast": _options.high_contrast,
+		"away": _audio.away,
 		"best": _profile.best_score,
 		"buttons": _buttons(top if top else get_tree().root),
 		"game": _round(),
@@ -142,6 +145,7 @@ func _round() -> Variant:
 	return {
 		"score": s.score, "time": snappedf(s.elapsed, 0.1), "waiting": s.current,
 		"next": s.next, "can_drop": s.can_drop, "breaks": s.breaks, "swaps": s.swaps,
+		"magnets": s.magnets, "magnet_left": snappedf(s.magnet_left, 0.1),
 		"danger": snappedf(s.danger_time, 0.1), "biggest": s.max_level, "lost": s.over,
 		"jar": {"left": roundi(floor_left.x), "right": roundi(top_right.x),
 			"floor": roundi(floor_left.y), "top": roundi(top_right.y)},

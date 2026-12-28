@@ -11,4 +11,4 @@ radius = 1.0
 color = Color(0.663, 0.706, 0.761, 1)
 accent = Color(0.89, 0.906, 0.925, 1)
 look = "lobo"
-lore = "Por las noches aúlla a la tapa del tarro. Yo creo que se cree que es la luna."
+lore = "Al nacer aúlla y todos se le acercan. Yo creo que se cree que la tapa es la luna."

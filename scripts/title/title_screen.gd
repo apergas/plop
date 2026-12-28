@@ -8,7 +8,8 @@ class_name TitleScreen extends Node
 ## asks first (a ConfirmWindow: Empezar forgets it). Álbum and Opciones open an AlbumWindow
 ## or an OptionsWindow over the title; an options change is put into effect at once
 ## (DisplaySettings, the volumes) and saved. It plays the title's tune (MusicScore.TITLE) whenever
-## it shows itself. With --autoplay the Game starts at once (a new round)
+## it shows itself. Its piece AwayWatch silences the AudioDirector while the player is not looking at
+## the game. With --autoplay the Game starts at once (a new round)
 ## and the run quits when it goes back to the title; with --autoplay-menu too, the title first
 ## shows itself, the album, the options and, with a round kept, the question of Jugar
 ## (_tour()), then starts the Game (resuming the kept round, if there is one). With --qa (on the
@@ -55,9 +56,12 @@ func _ready() -> void:
 	_audio = AudioDirector.new()
 	add_child(_audio)
 	_audio.set_volumes(_options.music_volume, _options.sfx_volume)
+	var away := AwayWatch.new()
+	away.away_changed.connect(_audio.set_away)
+	add_child(away)
 	if RunFlags.qa():
 		_qa = QaBridge.new()
-		_qa.setup(_profile, _options)
+		_qa.setup(_profile, _options, _audio)
 		add_child(_qa)
 	get_viewport().size_changed.connect(_fit)
 	if _autoplay and not RunFlags.autoplay_menu():

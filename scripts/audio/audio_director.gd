@@ -8,11 +8,15 @@ class_name AudioDirector extends Node
 ## with how long it took to render (`Música: jar (120 ms)`); on a headless run or while recording
 ## frames (--write-movie) the streams are built and set but never started: those audio drivers
 ## keep the playbacks alive at exit and Godot reports them as leaked. Keeps running while the tree
-## is paused: the music goes on under the pause, and its buttons sound.
+## is paused: the music goes on under the pause, and its buttons sound. While the player is away
+## (set_away(), from TitleScreen's AwayWatch) the Master bus is silent.
 
 const CROSSFADE := 0.5
 const MUSIC_PLAYERS := 3
 const SFX_PLAYERS := 10
+## Seconds the sound takes to come back when the player looks at the game again.
+const RETURN_FADE := 0.2
+const MASTER_BUS := 0
 
 var music_volume := GameOptions.DEFAULT_MUSIC
 var sfx_volume := GameOptions.DEFAULT_SFX
@@ -27,6 +31,9 @@ var _muted := false
 ## Headless or --write-movie: never start a player.
 var _no_playback := false
 var _autoplay := false
+## The player is not looking at the game (AwayWatch): everything is silent.
+var away := false
+var _return_fade: Tween
 
 
 func _ready() -> void:
@@ -100,6 +107,27 @@ func set_volumes(music: float, sfx: float) -> void:
 		else:
 			player.volume_linear = 0.0
 			player.stop()
+
+
+## Away: the Master bus goes silent at once (on the web a hidden page stops the main loop, so no
+## fade out could run); back: it fades in over RETURN_FADE. The players, the cross-fades and
+## set_volumes() go on as before underneath, unheard; the options don't change.
+func set_away(value: bool) -> void:
+	if value == away:
+		return
+	away = value
+	if _return_fade:
+		_return_fade.kill()
+	if value:
+		_set_master(0.0)
+		return
+	_return_fade = create_tween()
+	_return_fade.tween_method(_set_master, AudioServer.get_bus_volume_linear(MASTER_BUS), 1.0,
+		RETURN_FADE)
+
+
+func _set_master(level: float) -> void:
+	AudioServer.set_bus_volume_linear(MASTER_BUS, level)
 
 
 ## The player (not the current one) that is the least audible: free to take the next tune.
