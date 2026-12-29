@@ -7,7 +7,7 @@ class_name GameAutoplay extends Node
 ## not again for BREAK_GAP seconds (`Cambia: gota por seta`, `Imán: 3 parejas`, `Rompe: lobo`; after
 ## each round `Ayudas: 2 Romper, 5 Cambiar, 3 Imán`, with the averages `Ayudas de media: ...`). It
 ## prints what a reader of the log follows: each drop (`Suelta: gota en x=1.2`), merge (`Fusión:
-## slime_azul (combo 2)`), ability (`Habilidad: seta, 2 rotas`) and new creature (`Nueva: lobo`),
+## slime_azul (combo 2)`) and new creature (`Nueva: lobo`),
 ## the result of each round (`Partida: 1240 puntos, máxima golem, 3 min 10 s`) and, with
 ## --autoplay-games=N, the averages of the N rounds (`Media de ...`); with --autoplay-save, the save
 ## written and read back after each round (`Guardado:` and `Cargado:`, the same); with
@@ -135,12 +135,6 @@ func on_merged(id: String, combo: int) -> void:
 		print("Fusión: %s + %s (combo %d)" % [top, top, combo])
 		return
 	print("Fusión: %s (combo %d)" % [id, combo])
-
-
-## touched: how many creatures the ability broke or pushed.
-func on_ability(id: String, kind: int, touched: int) -> void:
-	print("Habilidad: %s, %d %s" % [id, touched,
-		"rotas" if kind == Abilities.Kind.SPORES else "empujadas"])
 
 
 func on_discovered(id: String) -> void:

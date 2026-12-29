@@ -4,7 +4,7 @@ class_name Jar extends Node3D
 ## touch; bumped: a creature knocked, already thinned by Impact.ClackGate on the Jar's own clock;
 ## vanished: two of the last level burst at the top of their flight) and plays back what Game tells
 ## it (drop, show_waiting, merge, vanish (the Dragones' flight, FusionFx.epic()), break_creature
-## (Romper), show_magnet and pull_pairs (the Imán), use_ability (a creature just made), and
+## (Romper), show_magnet and pull_pairs (the Imán) and
 ## rebuild() for a kept round; snapshot() gives its creatures to RoundSnapshot; creature_at() finds
 ## the one under a point). Built by JarBuilder, with its backdrop and camera; its pieces are
 ## DropAim, MergeWatcher, DangerLine and FusionFx. Game creates a new one for every round and calls
@@ -201,35 +201,6 @@ func break_creature(body: CreatureBody) -> void:
 	var color := body.data.color
 	_remove(body)
 	_fx.burst(at, color, FusionFx.FLASH, FusionFx.FLASH_SPEED)
-
-
-## The ability (Abilities) of body, just made by a merge, with its ring: the spores break the small
-## ones around it, the flap and the howl push the ones near it. Returns how many it touched. The
-## ones another merge has taken are left alone.
-func use_ability(body: CreatureBody) -> int:
-	var level := body.data.level
-	var kind := Abilities.kind_of(level)
-	if kind == Abilities.Kind.NONE:
-		return 0
-	_fx.wave(body.position, Abilities.reach(level), body.data.color, kind == Abilities.Kind.HOWL)
-	var others := _unmerged()
-	others.erase(body)
-	var at := Vector2(body.position.x, body.position.y)
-	if kind == Abilities.Kind.SPORES:
-		var broken := Abilities.broken(level, at, _centres(others), _levels(others))
-		for index in broken:
-			_fx.burst(others[index].position, others[index].data.color)
-			_remove(others[index])
-		return broken.size()
-	var pushes := Abilities.pushes(level, at, _centres(others))
-	var touched := 0
-	for i in others.size():
-		if pushes[i] == Vector2.ZERO:
-			continue
-		others[i].sleeping = false
-		others[i].linear_velocity += Vector3(pushes[i].x, pushes[i].y, 0.0)
-		touched += 1
-	return touched
 
 
 ## The Imán starts: its ring opens from the middle of the jar.
