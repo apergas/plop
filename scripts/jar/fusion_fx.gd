@@ -34,8 +34,8 @@ const TRAIL_SPREAD := 25.0
 const SHAKE := 0.15
 const SHAKE_STEPS := 8
 const SHAKE_TIME := 0.4
-## A power's ring: WAVE_RIM of its radius thick, from WAVE_FROM of its reach to the whole of it (or
-## back) in WAVE_TIME, fading from WAVE_ALPHA.
+## A power's ring: WAVE_RIM of its radius thick, from WAVE_FROM of its reach to the whole of it
+## in WAVE_TIME, fading from WAVE_ALPHA.
 const WAVE_RIM := 0.06
 const WAVE_FROM := 0.15
 const WAVE_TIME := 0.4
@@ -128,8 +128,8 @@ func shake(camera: Camera3D) -> void:
 	tween.parallel().tween_property(camera, "v_offset", 0.0, step)
 
 
-## A power's ring around at, up to reach metres, in color: it opens or, inwards, closes.
-func wave(at: Vector3, reach: float, color: Color, inwards := false) -> void:
+## A power's ring around at, up to reach metres, in color, opening.
+func wave(at: Vector3, reach: float, color: Color) -> void:
 	var torus := TorusMesh.new()
 	torus.outer_radius = 1.0
 	torus.inner_radius = 1.0 - WAVE_RIM
@@ -142,10 +142,10 @@ func wave(at: Vector3, reach: float, color: Color, inwards := false) -> void:
 	ring.position = Vector3(at.x, at.y, JarBuilder.FRONT_Z)
 	var small := Vector3.ONE * reach * WAVE_FROM
 	var whole := Vector3.ONE * reach
-	ring.scale = whole if inwards else small
+	ring.scale = small
 	add_child(ring)
 	var tween := ring.create_tween().set_parallel()
-	tween.tween_property(ring, "scale", small if inwards else whole, WAVE_TIME) \
+	tween.tween_property(ring, "scale", whole, WAVE_TIME) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(material, "albedo_color:a", 0.0, WAVE_TIME).set_ease(Tween.EASE_IN)
 	tween.chain().tween_callback(ring.queue_free)

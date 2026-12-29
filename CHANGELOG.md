@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 0.7.2 (2026)
+
+- Con el design system v1.0.0.
+- La Seta, el Murciélago y el Lobo ya no tienen poderes al nacer: juntar dos solo hace la siguiente criatura.
+- Sus notas del Álbum vuelven a ser las de antes.
+
 ## 0.7.1 (2026)
 
 - Con el design system v1.0.0.
