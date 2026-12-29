@@ -3,9 +3,11 @@ class_name SaveData extends RefCounted
 ## Pure: no nodes, no files. VERSION 2: {"version", "best_score", "discovered", "options",
 ## "round"}; "round" is the round in progress the player left (RoundSnapshot), {} for none. A
 ## version 1 save (0.1.0's, without "round") is read as a 2 without a round (migrated()). A save
-## of another version, or one a played game can't reach (a negative or broken record, an unknown
-## or repeated id, no options), is not valid, and nothing of it is applied: the
-## game starts from scratch. A broken round never refuses the file: apply() drops it (with a
+## of another version, or one a played game can't reach (a negative or broken record, a
+## repeated id, no options), is not valid, and nothing of it is applied: the
+## game starts from scratch. A creature this version does not know (a save of the new art's, with
+## the Coloso or the Albor) stays in "discovered", uncounted and unseen (Bestiary), for the version
+## that has it. A broken round never refuses the file: apply() drops it (with a
 ## warning) and the record, the bestiary and the options still load; a version 1 save's "round" is
 ## ignored. JSON reads every number as a float, so apply() converts them.
 
@@ -34,7 +36,7 @@ static func is_valid(data: Dictionary) -> bool:
 		return false
 	var seen := {}
 	for id: Variant in ids:
-		if not id is String or not Chain.IDS.has(id) or seen.has(id):
+		if not id is String or seen.has(id):
 			return false
 		seen[id] = true
 	return data.get("options") is Dictionary

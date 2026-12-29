@@ -8,7 +8,7 @@ const Fixtures := preload("res://tests/fixtures.gd")
 const BROKEN := [
 	["version", 3.0], ["version", 0.0], ["version", "1"], ["best_score", -1.0],
 	["best_score", 12.5], ["best_score", "mucho"], ["discovered", "gota"],
-	["discovered", ["quimera"]], ["discovered", ["gota", "gota"]], ["discovered", [3.0]],
+	["discovered", ["gota", "gota"]], ["discovered", [3.0]],
 	["options", []], ["options", "alto"]]
 
 
@@ -64,13 +64,24 @@ func test_a_save_missing_a_field_is_refused() -> void:
 
 func test_a_refused_save_changes_nothing() -> void:
 	var data := _saved()
-	data.discovered = ["quimera"]
+	data.discovered = ["gota", "gota"]
 	var profile := _profile()
 	var options := _options()
 	assert_false(SaveData.apply(data, profile, options))
 	assert_eq(profile.best_score, 1234)
 	assert_eq(profile.discovered.size(), 3)
 	assert_eq_deep(options.to_dict(), _options().to_dict())
+
+
+## The published game had two creatures more for a while (1.1.0 to 1.2.0): their saves still load.
+func test_a_save_with_a_creature_of_another_version_loads_and_keeps_it() -> void:
+	var data := _saved()
+	data.discovered = ["gota", "coloso", "albor"]
+	var profile := Profile.new()
+	assert_true(SaveData.apply(data, profile, GameOptions.new()))
+	assert_eq(profile.best_score, 1234)
+	assert_eq(Bestiary.count(profile), 1)
+	assert_eq(SaveData.from(profile, GameOptions.new()).discovered, ["gota", "coloso", "albor"])
 
 
 ## A save exactly as 0.1.0 wrote it, written out by hand: version 1, no round.
