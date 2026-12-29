@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 0.7.1 (2026)
+
+- Con el design system v1.0.0.
+- El juego vuelve a su aspecto de la 0.7.0. El arte nuevo (de la 1.0.0 a la 1.2.0) sigue aparte, en la rama `arte-nuevo`.
+- Las partidas guardadas con el arte nuevo conservan el récord, el Álbum y las opciones.
+
 ## 0.7.0 (2026)
 
 - Con el design system v1.0.0.

@@ -42,5 +42,6 @@ Lo que se ha hecho y lo que queda por hacer en *¡Plop!*. Una fila por versión 
 | 0.7.0 · M-35 | El sonido se calla cuando no se está mirando el juego | hecho |
 | 0.7.0 · M-36 | La ventana del final sale 1 s después: se ve cómo se perdió | hecho |
 | 0.7.0 · M-37 | El error de Godot que salía a veces al usar Romper | hecho |
+| 0.7.1 · M-38 | El arte nuevo (1.0.0 a 1.2.0) sale de `develop` a la rama `arte-nuevo`; sus guardados siguen valiendo | hecho |
 | 0.8.0 | Legendarias: las criaturas 9 y 10, Coloso y Albor ([ideas](ideas.md)) | idea |
 | Más adelante | Tarros distintos, el reto del día y las misiones | idea |
