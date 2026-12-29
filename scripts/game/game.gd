@@ -6,7 +6,7 @@ class_name Game extends Node
 ## the danger's count, all on the physics frame) and the profile's record, bestiary and kept round,
 ## which it saves at the end of each round, at each discovery and whenever the player leaves a round
 ## still going (keep_round()). The Jar only reports (released, merge_found, bumped, vanished); the
-## rules (Chain, Spawner, Scoring, Danger, Bestiary, RoundSnapshot, PowerUps, Abilities) decide;
+## rules (Chain, Spawner, Scoring, Danger, Bestiary, RoundSnapshot, PowerUps) decide;
 ## Game plays it back through the Jar, the Hud and the windows. Its pieces: the Hud, the
 ## PointsFlight (the sparks of a big merge), the PauseWindow, the OptionsWindow over it and the
 ## EndWindow (created END_DELAY after the loss), GameHelps (Romper, Cambiar and the Imán), the PageLeave and
@@ -22,9 +22,6 @@ const FOCUS_LOST := [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_
 	NOTIFICATION_APPLICATION_PAUSED]
 ## Seconds the lost jar shows, frozen, before the end window comes up (to see how it was lost).
 const END_DELAY := 1.0
-## What each ability sounds like.
-const ABILITY_SOUNDS := {Abilities.Kind.SPORES: SfxLibrary.SPORES,
-	Abilities.Kind.FLAP: SfxLibrary.FLAP, Abilities.Kind.HOWL: SfxLibrary.HOWL}
 
 var state: GameState
 var _audio: AudioDirector
@@ -313,14 +310,13 @@ func _on_merge_found(a: CreatureBody, b: CreatureBody) -> void:
 	var points := Scoring.points(Chain.merge_points(level), state.combo)
 	state.score += points
 	var made := Chain.next_level(level)
-	var body: CreatureBody = null
 	if made == 0:
 		_jar.vanish(a, b, points, _feels())
 		_audio.play_sfx(SfxLibrary.WHOOSH)
 	else:
 		var at := (a.position + b.position) / 2.0
 		var data := Chain.data(made)
-		body = _jar.merge(a, b, data)
+		_jar.merge(a, b, data)
 		_audio.play_sfx(SfxLibrary.plop_id(made))
 		_note_creature(data)
 		_jar.show_points(at, points)
@@ -329,20 +325,7 @@ func _on_merge_found(a: CreatureBody, b: CreatureBody) -> void:
 	_hud.show_combo(state.combo)
 	if _autopilot:
 		_autopilot.on_merged(Chain.IDS[made - 1] if made > 0 else "", state.combo)
-	if body:
-		_use_ability(body)
 	_helps.earn(old_score, old_max)
-
-
-## The ability of a creature just made by a merge, if it has one, with its sound.
-func _use_ability(body: CreatureBody) -> void:
-	var kind := Abilities.kind_of(body.data.level)
-	if kind == Abilities.Kind.NONE:
-		return
-	var touched := _jar.use_ability(body)
-	_audio.play_sfx(ABILITY_SOUNDS[kind])
-	if _autopilot:
-		_autopilot.on_ability(body.data.id, kind, touched)
 
 
 ## The score after a merge of level at at: a small merge shows it at once; a big one sends its
