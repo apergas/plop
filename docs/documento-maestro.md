@@ -47,5 +47,6 @@ Lo que se ha hecho y lo que queda por hacer en *¡Plop!*. Una fila por versión 
 | 1.0.0 · M-40 | El arte pintado de `arte-nuevo` (habitación, tarro, interfaz, icono y carga) sobre el juego de la 0.7.2, sin tocar cómo se juega ([spec](legacy/specs/2026-12-30-version-1-0-0-design.md)) | hecho |
 | 1.0.0 · M-41 | Las ocho criaturas pintadas, con la forma exacta de antes | hecho |
 | 1.0.0 · M-42 | Las criaturas son sólidas: no se meten unas en otras | hecho |
+| 1.0.1 · M-43 | El design system pasa a la v1.0.1: finales de línea LF también en Windows, sin cambios en el juego | hecho |
 | Más adelante | Legendarias: las criaturas 9 y 10, Coloso y Albor ([ideas](ideas.md)) | idea |
 | Más adelante | Tarros distintos, el reto del día y las misiones | idea |
