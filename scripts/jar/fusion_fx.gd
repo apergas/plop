@@ -1,14 +1,10 @@
 class_name FusionFx extends Node3D
-## Node, a piece of Jar: what a merge looks like. pop() gives the new creature its little jump (its
-## figure from POP_FROM to POP_OVER to full size in POP_TIME; its collider grows on its own,
-## CreatureBody.grow()), burst() throws particles of its colour, flash() is the bigger burst and
+## Node, a piece of Jar: what a merge looks like (the new creature growing into its place is
+## CreatureBody.grow()). burst() throws particles of its colour, flash() is the bigger burst and
 ## glow of the two biggest vanishing, epic() their flight up in fire before it, shake() the screen's
 ## tremble, wave() the ring of a power, and points() shows the points won, rising and fading. All in
 ## front of the creatures; each effect frees itself (and stops while the tree is paused).
 
-const POP_FROM := 0.6
-const POP_OVER := 1.1
-const POP_TIME := 0.2
 const BURST := 14
 const BURST_SPEED := 3.0
 const FLASH := 40
@@ -43,13 +39,6 @@ const WAVE_DARK := 0.75
 const WAVE_FROM := 0.15
 const WAVE_TIME := 0.4
 const WAVE_FADE := 0.35
-
-
-func pop(figure: Node3D) -> void:
-	figure.scale = Vector3.ONE * POP_FROM
-	var tween := figure.create_tween()
-	tween.tween_property(figure, "scale", Vector3.ONE * POP_OVER, POP_TIME * 0.6)
-	tween.tween_property(figure, "scale", Vector3.ONE, POP_TIME * 0.4)
 
 
 func burst(at: Vector3, color: Color, amount := BURST, speed := BURST_SPEED) -> void:

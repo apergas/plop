@@ -9,7 +9,8 @@ class_name Impact extends RefCounted
 const THRESHOLD := 1.5
 ## At this speed or more a knock squashes the most and clacks the loudest.
 const FULL := 7.0
-## The most a figure squashes: this much shorter on the knocked axis, as much wider across it.
+## The most a figure squashes: this much shorter on the knocked axis (never wider across
+## it: it would cover its neighbours).
 const MAX_SQUASH := 0.25
 ## How long a squashed figure takes to spring back.
 const SQUASH_TIME := 0.18
@@ -26,15 +27,15 @@ static func strength(knock: Vector2) -> float:
 	return clampf((speed - THRESHOLD) / (FULL - THRESHOLD), 0.0, 1.0)
 
 
-## The figure's scale right after the knock: shorter along the faster axis, wider across it (and
-## in depth too when it fell); Vector3.ONE for a knock under THRESHOLD.
+## The figure's scale right after the knock: shorter along the faster axis; Vector3.ONE for
+## a knock under THRESHOLD.
 static func squash(knock: Vector2) -> Vector3:
 	var amount := MAX_SQUASH * strength(knock)
 	if amount <= 0.0:
 		return Vector3.ONE
 	if absf(knock.y) >= absf(knock.x):
-		return Vector3(1.0 + amount, 1.0 - amount, 1.0 + amount)
-	return Vector3(1.0 - amount, 1.0 + amount, 1.0)
+		return Vector3(1.0, 1.0 - amount, 1.0)
+	return Vector3(1.0 - amount, 1.0, 1.0)
 
 
 ## The clack's volume in decibels for a knock of strength (0..1).
