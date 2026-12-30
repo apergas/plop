@@ -1,6 +1,6 @@
 class_name ToonLook extends RefCounted
 ## Constructor: static; makes the cartoon materials the creatures (CreatureLooks) and the room's
-## things (RoomBuilder) are drawn with, and keeps no state but their cache: a toon material (two
+## things are drawn with, and keeps no state but their cache: a toon material (two
 ## tones, lit or in shade, a soft highlight and a rim of light at the edge, lit by one fixed light
 ## up on the left, so it reads the same in every world) and a dark outline put on a mesh as its
 ## overlay (the mesh grown along its normals and seen from behind).

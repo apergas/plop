@@ -1,6 +1,6 @@
 # Fundamentos de ¡Plop!
 
-Las escalas, las medidas genéricas, los diez estilos de texto y el papel de cada semántico están en los [fundamentos del núcleo](../addons/design_system/docs/2-fundamentos.md). Aquí está lo del juego: un fondo morado oscuro para que las criaturas destaquen, ventanas moradas translúcidas con marco claro, un acento amarillo para los puntos y lo importante, y texto blanco. Los contrastes están en [accesibilidad](4-accesibilidad.md).
+Las escalas, las medidas genéricas, los diez estilos de texto y el papel de cada semántico están en los [fundamentos del núcleo](../addons/design_system/docs/2-fundamentos.md). Aquí está lo del juego: ventanas y botones de madera, como la caja del tarro, con sus esquinas de latón; un acento amarillo para los puntos y lo importante, y texto blanco o crema. En alto contraste no hay madera: todo es liso, casi negro y con borde blanco. Los contrastes están en [accesibilidad](4-accesibilidad.md).
 
 ## Los valores que el juego da al núcleo
 
@@ -8,17 +8,17 @@ En el `"overrides"` de `tokens.json`:
 
 | Token | `juego` | `alto-contraste` |
 | --- | --- | --- |
-| `surface-window` | #1d1238e6 (`purple-900` al 90 %: el tarro se ve detrás) | `purple-950` |
-| `surface-window-solid` | `purple-900` | `purple-950` |
-| `surface-selected` | `purple-800` | `purple-700` |
-| `surface-track` | #0000008c | `black` |
+| `surface-window` | `wood-900` (opaca, dentro del marco) | `wood-950` |
+| `surface-window-solid` | `wood-900` | `wood-950` |
+| `surface-selected` | `wood-700` | `wood-800` |
+| `surface-track` | #120803cc | `black` |
 | `surface-scrim` | #00000080 | #000000b3 |
-| `border-window` | `white` | `white` |
-| `border-subtle` | `purple-600` | `grey-400` |
+| `border-window` | `brass-400` (lo tapa el marco dibujado) | `white` |
+| `border-subtle` | `wood-500` | `sand-300` |
 | `border-focus` | `yellow-300` | `yellow-300` |
 | `text-primary` | `white` | `white` |
-| `text-secondary` | `grey-300` | `grey-200` |
-| `text-disabled` | `grey-500` | `grey-400` |
+| `text-secondary` | `sand-200` | `sand-100` |
+| `text-disabled` | `sand-200` | `sand-300` |
 | `text-accent` | `yellow-300` | `yellow-300` |
 | `text-positive` | `green-300` | `green-300` |
 
@@ -30,16 +30,33 @@ Colores en bruto: la interfaz usa los semánticos, que apuntan a estos. Ninguno 
 
 | Token | Papel |
 | --- | --- |
-| `purple-950` | ventanas opacas en alto contraste |
-| `purple-900` | el morado del juego: base de las ventanas |
-| `purple-800`, `purple-700` | lo elegido (normal, alto contraste) |
-| `purple-600` | separadores |
+| `wood-950` | ventanas, botones y huecos en alto contraste: casi negro |
+| `wood-900` | la madera oscura del interior de las ventanas |
+| `wood-925` | el hueco de un botón que no se puede pulsar |
+| `wood-700`, `wood-800` | lo elegido (normal, alto contraste) |
+| `wood-500` | separadores y el borde de los huecos |
+| `wood-outline` | el borde oscuro de las tablas y el contorno del texto sobre ellas |
+| `brass-400`, `brass-200` | el latón de la bola de los deslizadores y su brillo |
+| `cream-50` | el texto sobre una tabla |
 | `white`, `black` | texto principal y marco; contornos |
-| `grey-200`, `grey-300` | texto secundario (alto contraste, normal) |
-| `grey-400`, `grey-500` | texto desactivado (alto contraste, normal) |
+| `sand-100`, `sand-200` | texto secundario (alto contraste, normal); `sand-200`, también el desactivado |
+| `sand-300` | texto desactivado y separadores en alto contraste |
 | `yellow-300` | el acento: puntos, combo, títulos |
 | `green-300` | el récord nuevo |
 | `red-500` | la línea de peligro cuando cuenta |
+
+## La madera
+
+Los estilos los hace `WoodStyle` y los pone `UiTheme`. El marco y las tablas son dibujos (`assets/ui/`, recortados del tarro por `scripts/tools/wood_ui.gd`); lo demás son colores:
+
+| Token | Para |
+| --- | --- |
+| `text-on-wood` | el texto de un botón, con contorno `wood-outline` de `outline-s` |
+| `surface-hole`, `border-hole` | el hueco: un botón que no se puede pulsar y la opción sin elegir de un selector |
+
+- **Una tabla** es un botón que se puede pulsar; al pulsarla se oscurece y se hunde 4 unidades.
+- **Un hueco** es uno que no se puede.
+- **El marco** con sus esquinas de latón es toda ventana.
 
 ## La escena
 
@@ -47,7 +64,7 @@ No son de la interfaz, pero son la paleta del juego: `JarBuilder`, `DropAim`, `D
 
 | Token | Para |
 | --- | --- |
-| `scene-top`, `scene-bottom` | el degradado morado del fondo, de arriba abajo (`scene-bottom` es también el fondo de la web y de su arranque) |
+| `scene-top`, `scene-bottom` | el degradado morado del fondo, de arriba abajo |
 | `scene-mote` | las motas de luz que flotan despacio |
 | `jar-back` | el fondo del tarro, algo más oscuro que la escena |
 | `jar-frame` | el marco claro del tarro, como de cristal |

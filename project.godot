@@ -11,12 +11,12 @@ config_version=5
 [application]
 
 config/name="¡Plop!"
-config/version="0.7.2"
+config/version="1.0.0"
 run/main_scene="res://scenes/title/title.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Godot/app_userdata/plop"
-boot_splash/show_image=false
-boot_splash/bg_color=Color(0.0549, 0.0314, 0.1255, 1)
+boot_splash/bg_color=Color(0.1059, 0.1294, 0.251, 1)
+boot_splash/image="res://assets/pwa/splash.png"
 config/icon="res://assets/pwa/icon_512.png"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 

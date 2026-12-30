@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="CreatureData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="CreatureData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/game/creature_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/creatures/lobo.webp" id="2_art"]
 
 [resource]
 script = ExtResource("1_data")
@@ -11,4 +12,5 @@ radius = 1.0
 color = Color(0.663, 0.706, 0.761, 1)
 accent = Color(0.89, 0.906, 0.925, 1)
 look = "lobo"
+art = ExtResource("2_art")
 lore = "Por las noches aúlla a la tapa del tarro. Yo creo que se cree que es la luna."

@@ -1,5 +1,15 @@
 # Registro de cambios
 
+## 1.0.0 (2026)
+
+- Con el design system v1.0.0.
+- El juego está pintado: la habitación, el tarro, que ahora es una caja de madera con esquinas de latón, y las ocho criaturas. Se juega exactamente igual que antes: las criaturas tienen la misma forma y el mismo tamaño y chocan igual.
+- La interfaz es de madera, como el tarro: los botones son tablas que se hunden al pulsarlas y las ventanas llevan su marco. Con «Alto contraste», todo es liso, casi negro y con borde blanco.
+- Una ayuda sin cargas se ve como un hueco oscuro, con su texto legible.
+- El anillo del Imán es más grueso y tiene borde oscuro.
+- Las criaturas del Álbum se balancean en vez de dar la vuelta entera.
+- El icono y la pantalla de carga de la web tienen la Gota pintada.
+
 ## 0.7.2 (2026)
 
 - Con el design system v1.0.0.

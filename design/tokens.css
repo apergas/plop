@@ -1,16 +1,16 @@
 /* Generado por addons/design_system/tools/gen_ui_tokens.gd desde design/tokens.json y addons/design_system/tokens/base.json. No se edita a mano: cambia tokens.json y regenera. */
 :root {
-	--surface-window: #1d1238e6;
-	--surface-window-solid: #1d1238;
-	--surface-selected: #2b1c52;
-	--surface-track: #0000008c;
+	--surface-window: #3a2012;
+	--surface-window-solid: #3a2012;
+	--surface-selected: #5a3218;
+	--surface-track: #120803cc;
 	--surface-scrim: #00000080;
-	--border-window: #ffffff;
-	--border-subtle: #5a4291;
+	--border-window: #d9a441;
+	--border-subtle: #7a5230;
 	--border-focus: #ffd84d;
 	--text-primary: #ffffff;
-	--text-secondary: #bdb3d6;
-	--text-disabled: #8a80a6;
+	--text-secondary: #e2c9a4;
+	--text-disabled: #e2c9a4;
 	--text-accent: #ffd84d;
 	--text-money: #e6c04d;
 	--text-positive: #6fe08a;
@@ -19,20 +19,27 @@
 	--text-info: #85a8ff;
 	--text-on-fill: #ffffff;
 	--text-outline: #000000;
-	--purple-950: #120a24;
-	--purple-900: #1d1238;
-	--purple-800: #2b1c52;
-	--purple-700: #3d2a6e;
-	--purple-600: #5a4291;
+	--wood-950: #160b05;
+	--wood-900: #3a2012;
+	--wood-925: #24130a;
+	--wood-800: #4a2a14;
+	--wood-700: #5a3218;
+	--wood-500: #7a5230;
+	--wood-outline: #3b1a0a;
+	--brass-400: #d9a441;
+	--brass-200: #ffe9a0;
+	--cream-50: #fff6de;
+	--sand-100: #f0e0c4;
+	--sand-200: #e2c9a4;
+	--sand-300: #d9cbb4;
 	--white: #ffffff;
 	--black: #000000;
-	--grey-200: #ddd6ee;
-	--grey-300: #bdb3d6;
-	--grey-400: #a197bd;
-	--grey-500: #8a80a6;
 	--yellow-300: #ffd84d;
 	--green-300: #6fe08a;
 	--red-500: #ff4a4a;
+	--text-on-wood: #fff6de;
+	--surface-hole: #24130a;
+	--border-hole: #7a5230;
 	--scene-top: #2a1650;
 	--scene-bottom: #0e0820;
 	--scene-mote: #fff1b880;
@@ -111,14 +118,18 @@
 }
 
 [data-theme="alto-contraste"] {
-	--surface-window: #120a24;
-	--surface-window-solid: #120a24;
-	--surface-selected: #3d2a6e;
+	--surface-window: #160b05;
+	--surface-window-solid: #160b05;
+	--surface-selected: #4a2a14;
 	--surface-track: #000000;
 	--surface-scrim: #000000b3;
-	--border-subtle: #a197bd;
-	--text-secondary: #ddd6ee;
-	--text-disabled: #a197bd;
+	--border-window: #ffffff;
+	--border-subtle: #d9cbb4;
+	--text-secondary: #f0e0c4;
+	--text-disabled: #d9cbb4;
+	--text-on-wood: #ffffff;
+	--surface-hole: #160b05;
+	--border-hole: #d9cbb4;
 	--album-page: #fff6e0;
 	--album-slot: #eadcbc;
 	--album-card: #ffffff;

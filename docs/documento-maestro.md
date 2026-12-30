@@ -44,5 +44,7 @@ Lo que se ha hecho y lo que queda por hacer en *¡Plop!*. Una fila por versión 
 | 0.7.0 · M-37 | El error de Godot que salía a veces al usar Romper | hecho |
 | 0.7.1 · M-38 | El arte nuevo (1.0.0 a 1.2.0) sale de `develop` a la rama `arte-nuevo`; sus guardados siguen valiendo | hecho |
 | 0.7.2 · M-39 | La Seta, el Murciélago y el Lobo pierden sus habilidades (M-31) | hecho |
-| 0.8.0 | Legendarias: las criaturas 9 y 10, Coloso y Albor ([ideas](ideas.md)) | idea |
+| 1.0.0 · M-40 | El arte pintado de `arte-nuevo` (habitación, tarro, interfaz, icono y carga) sobre el juego de la 0.7.2, sin tocar cómo se juega ([spec](legacy/specs/2026-12-30-version-1-0-0-design.md)) | hecho |
+| 1.0.0 · M-41 | Las ocho criaturas pintadas, con la forma exacta de antes | hecho |
+| Más adelante | Legendarias: las criaturas 9 y 10, Coloso y Albor ([ideas](ideas.md)) | idea |
 | Más adelante | Tarros distintos, el reto del día y las misiones | idea |

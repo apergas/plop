@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="CreatureData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="CreatureData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/game/creature_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/creatures/slime_azul.webp" id="2_art"]
 
 [resource]
 script = ExtResource("1_data")
@@ -11,4 +12,5 @@ radius = 0.52
 color = Color(0.247, 0.486, 1, 1)
 accent = Color(1, 0.62, 0.769, 1)
 look = "slime_mejillas"
+art = ExtResource("2_art")
 lore = "Más grande y con mofletes. Si lo miro mucho, se pone rojo."

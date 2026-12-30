@@ -34,12 +34,15 @@ const TRAIL_SPREAD := 25.0
 const SHAKE := 0.15
 const SHAKE_STEPS := 8
 const SHAKE_TIME := 0.4
-## A power's ring: WAVE_RIM of its radius thick, from WAVE_FROM of its reach to the whole of it
-## in WAVE_TIME, fading from WAVE_ALPHA.
-const WAVE_RIM := 0.06
+## A power's ring: WAVE_RIM of its radius thick, from WAVE_FROM of its reach to the whole of it in
+## WAVE_TIME. A dark edge (its colour, WAVE_DARK darker) sticks out WAVE_EDGE on each side, so it
+## stands out over the wood and over any creature. Whole until WAVE_FADE of the time is left.
+const WAVE_RIM := 0.08
+const WAVE_EDGE := 0.025
+const WAVE_DARK := 0.75
 const WAVE_FROM := 0.15
 const WAVE_TIME := 0.4
-const WAVE_ALPHA := 0.7
+const WAVE_FADE := 0.35
 
 
 func pop(figure: Node3D) -> void:
@@ -130,13 +133,10 @@ func shake(camera: Camera3D) -> void:
 
 ## A power's ring around at, up to reach metres, in color, opening.
 func wave(at: Vector3, reach: float, color: Color) -> void:
-	var torus := TorusMesh.new()
-	torus.outer_radius = 1.0
-	torus.inner_radius = 1.0 - WAVE_RIM
-	var ring := MeshInstance3D.new()
-	ring.mesh = torus
-	var material := JarBuilder.unshaded(Color(color, WAVE_ALPHA))
-	ring.material_override = material
+	var ring := _ring(1.0, 1.0 - WAVE_RIM, color)
+	var edge := _ring(1.0 + WAVE_EDGE, 1.0 - WAVE_RIM - WAVE_EDGE, color.darkened(WAVE_DARK))
+	(ring.material_override as StandardMaterial3D).render_priority = 1
+	ring.add_child(edge)
 	# The torus lies flat: it stands up to face the camera.
 	ring.rotation.x = PI / 2.0
 	ring.position = Vector3(at.x, at.y, JarBuilder.FRONT_Z)
@@ -147,8 +147,21 @@ func wave(at: Vector3, reach: float, color: Color) -> void:
 	var tween := ring.create_tween().set_parallel()
 	tween.tween_property(ring, "scale", whole, WAVE_TIME) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.tween_property(material, "albedo_color:a", 0.0, WAVE_TIME).set_ease(Tween.EASE_IN)
+	for part: MeshInstance3D in [ring, edge]:
+		tween.tween_property(part.material_override, "albedo_color:a", 0.0, WAVE_TIME * WAVE_FADE) \
+			.set_delay(WAVE_TIME * (1.0 - WAVE_FADE))
 	tween.chain().tween_callback(ring.queue_free)
+
+
+## A flat ring of radius outer with a hole of radius inner, for wave().
+func _ring(outer: float, inner: float, color: Color) -> MeshInstance3D:
+	var torus := TorusMesh.new()
+	torus.outer_radius = outer
+	torus.inner_radius = inner
+	var ring := MeshInstance3D.new()
+	ring.mesh = torus
+	ring.material_override = JarBuilder.unshaded(color)
+	return ring
 
 
 ## Each figure gets a trail of each colour, falling behind it as it rises.
