@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="CreatureData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="CreatureData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/game/creature_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/creatures/seta.webp" id="2_art"]
 
 [resource]
 script = ExtResource("1_data")
@@ -11,4 +12,5 @@ radius = 0.66
 color = Color(0.91, 0.259, 0.235, 1)
 accent = Color(0.957, 0.902, 0.784, 1)
 look = "seta"
+art = ExtResource("2_art")
 lore = "La encontré en el parque, al lado del banco. Salta cuando no la miro."

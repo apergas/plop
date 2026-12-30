@@ -18,16 +18,15 @@ func test_the_squash_grows_with_the_knock_and_stops_at_its_cap() -> void:
 		last = height
 	var hardest := Impact.squash(Vector2(0.0, -Impact.FULL * 3.0))
 	assert_almost_eq(hardest.y, 1.0 - Impact.MAX_SQUASH, 0.0001)
-	assert_almost_eq(hardest.x, 1.0 + Impact.MAX_SQUASH, 0.0001)
 
 
 func test_the_squashed_axis_is_the_faster_one() -> void:
 	var fall := Impact.squash(Vector2(1.0, -Impact.FULL))
 	assert_lt(fall.y, 1.0)
-	assert_gt(fall.x, 1.0)
+	assert_eq(fall.x, 1.0, "never wider: it would cover its neighbours")
 	var side := Impact.squash(Vector2(Impact.FULL, -1.0))
 	assert_lt(side.x, 1.0)
-	assert_gt(side.y, 1.0)
+	assert_eq(side.y, 1.0, "never taller: it would cover its neighbours")
 
 
 func test_the_clack_is_louder_for_a_harder_knock() -> void:

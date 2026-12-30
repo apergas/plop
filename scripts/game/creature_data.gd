@@ -14,4 +14,7 @@ class_name CreatureData extends Resource
 @export var accent := Color.WHITE
 ## gota, slime, slime_mejillas, seta, murcielago, lobo, golem or dragon.
 @export var look := ""
+## Its drawing (assets/creatures/<id>.webp), laid over the figure (CreatureArt); null keeps the
+## colours above. It never changes the shape.
+@export var art: Texture2D
 @export_multiline var lore := ""

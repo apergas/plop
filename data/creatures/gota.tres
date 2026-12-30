@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="CreatureData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="CreatureData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/game/creature_data.gd" id="1_data"]
+[ext_resource type="Texture2D" path="res://assets/creatures/gota.webp" id="2_art"]
 
 [resource]
 script = ExtResource("1_data")
@@ -11,4 +12,5 @@ radius = 0.3
 color = Color(0.561, 0.847, 1, 1)
 accent = Color(1, 1, 1, 1)
 look = "gota"
+art = ExtResource("2_art")
 lore = "La cacé en el charco del patio. Es la más pequeña, pero todo empieza por una gota."

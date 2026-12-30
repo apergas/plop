@@ -70,7 +70,6 @@ func merge(a: CreatureBody, b: CreatureBody, data: CreatureData) -> CreatureBody
 	var body := _spawn(data, at)
 	body.linear_velocity = velocity
 	body.grow()
-	_fx.pop(body.figure)
 	_fx.burst(at, data.color)
 	return body
 

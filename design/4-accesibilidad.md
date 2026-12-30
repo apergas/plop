@@ -6,15 +6,25 @@ Las reglas generales (4,5:1 en el tema normal, 7:1 en el de alto contraste, nunc
 
 Sobre `surface-window-solid` (contraste WCAG):
 
-| Texto | `juego` (`purple-900`) | `alto-contraste` (`purple-950`) |
+| Texto | `juego` (`wood-900`) | `alto-contraste` (`wood-950`) |
 | --- | --- | --- |
-| `text-primary` | 17,6:1 | 19,2:1 |
-| `text-secondary` | 8,9:1 | 13,6:1 |
-| `text-disabled` | 4,8:1 | 7,0:1 |
-| `text-accent` | 12,7:1 | 13,9:1 |
-| `text-positive` | 10,6:1 | 11,6:1 |
-| `border-focus` sobre `surface-selected` | 10,9:1 (`purple-800`) | 8,7:1 (`purple-700`) |
-| `border-subtle` (separadores) | 2,2:1 (decorativo) | 7,0:1 |
+| `text-primary` | 15,1:1 | 19,4:1 |
+| `text-secondary` | 9,4:1 | 14,9:1 |
+| `text-accent` | 10,9:1 | 14,0:1 |
+| `text-positive` | 9,1:1 | 11,7:1 |
+| `border-focus` sobre `surface-selected` | 8,0:1 (`wood-700`) | 9,3:1 (`wood-800`) |
+| `border-subtle` (separadores) | 2,2:1 (decorativo) | 12,1:1 |
+
+Los botones (en el tema normal, medido sobre los píxeles de la tabla dibujada):
+
+| Par | `juego` | `alto-contraste` |
+| --- | --- | --- |
+| `text-on-wood` sobre la tabla | 7,0:1 de mediana; 6,2:1 o más en el 90 % de la tabla | 19,4:1 |
+| `text-disabled` sobre `surface-hole` | 11,2:1 | 12,1:1 |
+| `text-primary` sobre `surface-hole` (la opción sin elegir) | 17,9:1 | 19,4:1 |
+| `surface-window-solid` sobre `border-focus` (la opción elegida) | 10,9:1 | 14,0:1 |
+
+El filo de arriba de la tabla es más claro (2,5:1): el texto no lo toca y lleva contorno `wood-outline`.
 
 Sobre la escena (el HUD no lleva ventana; todo su texto lleva contorno negro):
 
@@ -27,7 +37,7 @@ La barra de carga de las ayudas, lleno sobre vacío (`surface-track` sobre el bo
 
 | Par | `juego` | `alto-contraste` |
 | --- | --- | --- |
-| `text-accent` sobre `surface-track` | 14,2:1 (`#0000008c` sobre `purple-900`) | 15,2:1 (`black`) |
+| `text-accent` sobre `surface-track` | 12,6:1 (`#120803cc` sobre la tabla) | 15,2:1 (`black`) |
 
 La barra nunca es el único aviso: el número del botón («Romper ×1») dice las cargas.
 
@@ -43,7 +53,7 @@ La tinta suave solo va sobre un cromo. El título y la cuenta van sobre la venta
 
 ## Tema «Alto contraste»
 
-La opción de Opciones: ventanas opacas (`purple-950`), texto secundario y desactivado más claros, separadores visibles (7:1) y lo elegido más claro.
+La opción de Opciones: ventanas y botones lisos (`wood-950`) con borde blanco, sin la madera dibujada; texto secundario y desactivado más claros y separadores visibles (12:1).
 
 ## Nunca solo color
 
@@ -51,4 +61,4 @@ La opción de Opciones: ventanas opacas (`purple-950`), texto secundario y desac
 - El récord nuevo se dice con palabras: «¡Nuevo récord!».
 - Una criatura sin descubrir es un hueco con su número y la silueta, sin nombre.
 - En un selector, la opción activa va rellena y dice «Sí» o «No».
-- Una ayuda que no se puede usar se apaga, y su botón dice cuántas quedan («Romper ×0»); mientras se elige qué romper, el botón se queda pulsado y una pista lo dice con palabras.
+- Una ayuda que no se puede usar deja de ser una tabla y pasa a ser un hueco (en alto contraste, cambian el borde y el texto), y su botón dice cuántas quedan («Romper ×0»); mientras se elige qué romper, el botón se queda pulsado y una pista lo dice con palabras.

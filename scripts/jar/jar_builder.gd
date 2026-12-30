@@ -1,11 +1,10 @@
 class_name JarBuilder extends RefCounted
 ## Constructor: static; builds the scene of the jar for its caller and keeps no state but the
-## shared physics material: the light, the backdrop (the purple wall, the boy's room around it
-## from RoomBuilder and the slow motes of dust in the moonlight), the jar (its invisible walls and
-## floor, its glass back, its frame and rim as rounded blocks (LowPoly.rounded_box) and its
-## shines), the orthographic camera, thin lines (the danger line, the aim line) and their
-## materials. The colours are tokens of the game's layer (scene-*, jar-*, room-*...), read with
-## UiTokens.color().
+## shared physics material: the light, the backdrop (the purple wall, the painted room from
+## JarArt and the slow motes of dust in the moonlight), the jar (its invisible walls and floor,
+## and its painted back and front from JarArt), the orthographic camera, thin lines (the danger
+## line, the aim line) and their materials. The colours are tokens of the game's layer (scene-*,
+## jar-*...), read with UiTokens.color().
 
 ## The jar's glass back, behind every creature (the biggest is 1.48 m round).
 const BACK_Z := -1.8
@@ -13,19 +12,8 @@ const BACK_Z := -1.8
 const FRONT_Z := 1.7
 const BACKDROP_Z := -6.0
 const BACKDROP_SIZE := Vector2(40.0, 26.0)
-## The glass frame seen around the jar, and its depth.
-const FRAME := 0.18
-const FRAME_DEPTH := 0.5
-## The lip on top of each wall, wider than the frame: the jar's open mouth.
-const RIM := 0.16
-const RIM_WIDTH := 0.4
-## The glass's two shines: in front of every creature (the biggest reaches z 0.74), behind the
-## lines (FRONT_Z). Each is (x from the left wall, width); both from SHINE_FROM to SHINE_TO of the
-## jar's height.
-const SHINE_Z := 1.2
-const SHINES: Array[Vector2] = [Vector2(0.45, 0.12), Vector2(0.75, 0.04)]
-const SHINE_FROM := 0.22
-const SHINE_TO := 0.86
+## How far the painted frame reaches under the floor (JarArt): the title lifts its buttons over it.
+const FRAME := 0.55
 ## The invisible walls and floor: thick, and tall enough that nothing jumps out.
 const COLLIDER := 1.0
 const COLLIDER_HEIGHT := 16.0
@@ -66,7 +54,7 @@ static func backdrop(root: Node3D, motes := true) -> void:
 	back.material_override = material
 	back.position = Vector3(0.0, JarSpec.VIEW_CENTER_Y, BACKDROP_Z)
 	root.add_child(back)
-	RoomBuilder.room(root)
+	JarArt.room(root)
 	if motes:
 		root.add_child(_motes())
 
@@ -89,8 +77,8 @@ static func light(root: Node, clear := false) -> void:
 	root.add_child(sun)
 
 
-## The jar: invisible static walls and floor with the creatures' physics material, the dark
-## glass back, the light frame with a rim on top of each wall, and the glass's two shines.
+## The jar: invisible static walls and floor with the creatures' physics material, and its
+## painted back and front (JarArt).
 static func jar(root: Node3D) -> void:
 	var half := JarSpec.WIDTH / 2.0
 	root.add_child(_wall(Vector3(JarSpec.WIDTH + 2.0 * COLLIDER, COLLIDER, COLLIDER_DEPTH),
@@ -98,26 +86,7 @@ static func jar(root: Node3D) -> void:
 	for side: float in [-1.0, 1.0]:
 		root.add_child(_wall(Vector3(COLLIDER, COLLIDER_HEIGHT, COLLIDER_DEPTH),
 			Vector3(side * (half + COLLIDER / 2.0), COLLIDER_HEIGHT / 2.0, 0.0)))
-	root.add_child(_box(Vector3(JarSpec.WIDTH, JarSpec.HEIGHT, 0.02),
-		Vector3(0.0, JarSpec.HEIGHT / 2.0, BACK_Z), unshaded(UiTokens.color(&"jar-back"))))
-	var frame := StandardMaterial3D.new()
-	frame.albedo_color = UiTokens.color(&"jar-frame")
-	frame.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	frame.roughness = 0.3
-	root.add_child(_rounded(Vector3(JarSpec.WIDTH + 2.0 * FRAME, FRAME, FRAME_DEPTH),
-		Vector3(0.0, -FRAME / 2.0, 0.0), frame))
-	for side: float in [-1.0, 1.0]:
-		root.add_child(_rounded(Vector3(FRAME, JarSpec.HEIGHT + FRAME, FRAME_DEPTH),
-			Vector3(side * (half + FRAME / 2.0), (JarSpec.HEIGHT - FRAME) / 2.0, 0.0), frame))
-	for side: float in [-1.0, 1.0]:
-		root.add_child(_rounded(Vector3(RIM_WIDTH, RIM, FRAME_DEPTH),
-			Vector3(side * (half + FRAME / 2.0), JarSpec.HEIGHT + RIM / 2.0, 0.0), frame))
-	var shine := unshaded(UiTokens.color(&"jar-shine"))
-	var low := JarSpec.HEIGHT * SHINE_FROM
-	var high := JarSpec.HEIGHT * SHINE_TO
-	for strip: Vector2 in SHINES:
-		root.add_child(_box(Vector3(strip.y, high - low, 0.02),
-			Vector3(-half + strip.x, (low + high) / 2.0, SHINE_Z), shine))
+	JarArt.jar(root)
 
 
 ## The orthographic camera, head on, made current. The owner calls fit_camera() now and on
@@ -167,12 +136,6 @@ static func _box(size: Vector3, at: Vector3, material: Material) -> MeshInstance
 	var mesh := BoxMesh.new()
 	mesh.size = size
 	return _instance(mesh, at, material)
-
-
-## A block of size with rounded edges (the frame and its rims): it catches the light like glass.
-static func _rounded(size: Vector3, at: Vector3, material: Material) -> MeshInstance3D:
-	var thin := minf(size.x, minf(size.y, size.z))
-	return _instance(LowPoly.rounded_box(size, thin * 0.45), at, material)
 
 
 static func _instance(mesh: Mesh, at: Vector3, material: Material) -> MeshInstance3D:

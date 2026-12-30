@@ -15,12 +15,15 @@ class_name CreatureLooks extends RefCounted
 ## - dragon: two small horns between two big darker wings rising in a V from the shoulders.
 ## Sizes are fractions of the radius, so a figure reads the same at any size. Seen head on, from
 ## far and on a small screen. silhouette paints every part in creature-silhouette, flat, unlit
-## and without outline (the album's empty slot).
+## and without outline (the album's empty slot). A creature with a drawing (CreatureData.art) is the
+## same figure painted with it (CreatureArt).
 
 const SEGMENTS := 28
 ## How far the golem's lumps push its stone in and out, as a share of its radius.
 const LUMP := 0.07
 const RINGS := 14
+## How wide the seta's head is, as a share of its ball: narrower than the cap, which covers it.
+const SETA_HEAD := 0.9
 ## Each step of a hand-made profile (drop, slime, dome) is cut in this many, along a smooth curve.
 const PROFILE_SUBDIVISIONS := 4
 ## The primitives' sides (eyes, cheeks, dots, snout, ears, horns).
@@ -62,7 +65,8 @@ static func build(data: CreatureData, silhouette := false) -> Node3D:
 						Vector3(1.3, 0.7, 0.4))
 		"seta":
 			eye_y = -0.05
-			_outlined(r, silhouette, _add(root, _ball_mesh(r), second))
+			_outlined(r, silhouette, _add(root, _ball_mesh(r), second, Vector3.ZERO, Vector3.ZERO,
+				Vector3(SETA_HEAD, 1.0, 1.0)))
 			_outlined(r, silhouette, _add(root, _dome_mesh(1.0 * r, 0.75 * r), main,
 				Vector3(0.0, 0.2 * r, 0.0)))
 			for dot: Vector3 in [Vector3(0.0, 0.82, 0.66), Vector3(-0.55, 0.52, 0.78),
@@ -93,6 +97,8 @@ static func build(data: CreatureData, silhouette := false) -> Node3D:
 		_:
 			_outlined(r, silhouette, _add(root, _ball_mesh(r), main))
 	_eyes(root, r, eye_y, silhouette)
+	if data.art and not silhouette:
+		CreatureArt.paint(root, data.art, r)
 	return root
 
 
