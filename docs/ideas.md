@@ -4,11 +4,11 @@ Ideas y pasos pendientes del juego. Cuando una idea pasa a un spec y al [documen
 
 La idea del juego, su arquitectura y la preparación ya están en el [spec de la 0.1.0](legacy/specs/2026-11-16-version-0-1-0-design.md), en el documento maestro y en [CLAUDE.md](../CLAUDE.md).
 
-## 2026-12-13 · Los evolutivos del usuario: 0.8.0
+## 2026-12-13 · Los evolutivos del usuario
 
 El usuario diseñó cuatro evolutivos; se repartieron en cuatro versiones. La primera, «más jugoso», es la [0.4.0](legacy/specs/2026-12-13-version-0-4-0-design.md); la segunda, «la habitación», la [0.5.0](legacy/specs/2026-12-13-version-0-5-0-design.md), y la tercera, «poderes», la [0.7.0](legacy/specs/2026-12-28-version-0-7-0-design.md). Esta es la que queda, con lo que se propuso y lo que hay por decidir.
 
-### 0.8.0 · Legendarias (Coloso y Albor, niveles 9 y 10)
+### Legendarias (Coloso y Albor, niveles 9 y 10)
 
 Ya están hechas, con el arte nuevo, en la rama `arte-nuevo` (su 1.1.0). Lo de abajo es lo que se pensó antes.
 

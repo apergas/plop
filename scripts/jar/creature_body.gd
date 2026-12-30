@@ -8,8 +8,8 @@ class_name CreatureBody extends RigidBody3D
 ## Jar.step() calls before the physics step); merged marks it taken by a merge (it is about to go).
 ## A knock (body_entered) squashes its figure (Impact: only the figure, the collider stays a
 ## sphere) and springs back; of two creatures knocking, the one with the lower instance id reports
-## it (bumped), so the Jar clacks once. Younger than FusionFx.POP_TIME it does not squash: it is
-## still popping out of a merge.
+## it (bumped), so the Jar clacks once. Younger than JarSpec.GROW_TIME it does not squash: it is
+## still growing out of a merge.
 
 signal bumped(body: CreatureBody, strength: float)
 
@@ -57,7 +57,7 @@ func step(delta: float) -> void:
 
 
 func _on_body_entered(other: Node) -> void:
-	if merged or age < FusionFx.POP_TIME:
+	if merged or age < JarSpec.GROW_TIME:
 		return
 	var mate := other as CreatureBody
 	var knock := last_velocity - (mate.last_velocity if mate else Vector2.ZERO)
@@ -88,7 +88,12 @@ func top() -> float:
 
 ## A creature just made by a merge grows into its place: its collider from JarSpec.GROW_FROM
 ## times its radius to the whole of it in JarSpec.GROW_TIME, so it pushes its neighbours aside
-## instead of kicking them.
+## instead of kicking them. Its figure is always as big as its collider: it never covers them.
 func grow() -> void:
-	_sphere.radius = data.radius * JarSpec.GROW_FROM
-	create_tween().tween_property(_sphere, "radius", data.radius, JarSpec.GROW_TIME)
+	_grow_to(JarSpec.GROW_FROM)
+	create_tween().tween_method(_grow_to, JarSpec.GROW_FROM, 1.0, JarSpec.GROW_TIME)
+
+
+func _grow_to(share: float) -> void:
+	_sphere.radius = data.radius * share
+	figure.scale = Vector3.ONE * share

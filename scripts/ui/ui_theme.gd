@@ -1,7 +1,8 @@
 class_name UiTheme extends DsTheme
 ## Constructor: static; the game's theme: the design system core's DsTheme plus the game's own
-## part (the points, the combo and the logo labels, the helps' charge bar, the album's paper and
-## ink) and its big buttons.
+## part (the wood of the windows, the buttons, the selectors and the sliders, WoodStyle's; the
+## points, the combo and the logo labels, the helps' charge bar, the album's paper and ink) and its
+## big buttons.
 ## Its only state is DsTheme's: the fonts and the theme applied, and DsTheme.touch, which it
 ## writes. The screens call everything through UiTheme (UiTheme.big_button(), UiTheme.CAPTION...):
 ## the generic part comes from DsTheme. apply(), ensure() and build() keep DsTheme's signatures
@@ -45,7 +46,7 @@ static func build(extend := Callable()) -> Theme:
 	return DsTheme.build(_extend if extend.is_null() else extend)
 
 
-## A big pill (the core's ACTION_BUTTON) of at least button-big-w × button-big-h, more than a
+## A big plank (the core's ACTION_BUTTON) of at least button-big-w × button-big-h, more than a
 ## finger: every button of the title and of the windows. The finger never leaves a focus mark.
 static func big_button(text: String) -> Button:
 	var button := Button.new()
@@ -70,12 +71,36 @@ static func version_label(parent: Control) -> Label:
 
 ## The game's part of the Theme; DsTheme.build() calls it with the Theme it builds.
 static func _extend(theme: Theme) -> void:
+	_wood(theme)
 	_label(theme, SCORE, &"display-m", &"text-accent", UiTokens.OUTLINE_M)
 	_label(theme, COMBO, &"title-l", &"text-accent", UiTokens.OUTLINE_L)
 	_label(theme, LOGO, &"display-xl", &"text-accent", UiTokens.OUTLINE_XL)
 	_label(theme, LOGO_SUB, &"title-l", &"text-primary", UiTokens.OUTLINE_L)
 	_power_bar(theme)
 	_album(theme)
+
+
+## The wood over the core's windows and buttons: a plank, sunk while pressed (or while its help is
+## being used), and a hole when it can't be used.
+static func _wood(theme: Theme) -> void:
+	theme.set_stylebox(&"panel", &"PanelContainer", WoodStyle.window())
+	theme.set_stylebox(&"panel", CARD, WoodStyle.window())
+	for type: StringName in [ACTION_BUTTON, MENU_BUTTON]:
+		theme.set_stylebox(&"normal", type, WoodStyle.plank())
+		theme.set_stylebox(&"hover", type, WoodStyle.plank())
+		theme.set_stylebox(&"pressed", type, WoodStyle.plank(true))
+		theme.set_stylebox(&"hover_pressed", type, WoodStyle.plank(true))
+		theme.set_stylebox(&"disabled", type, WoodStyle.hole())
+		for color: StringName in [&"font_color", &"font_hover_color", &"font_focus_color"]:
+			theme.set_color(color, type, UiTokens.color(&"text-on-wood"))
+		theme.set_color(&"font_outline_color", type, UiTokens.color(&"wood-outline"))
+		theme.set_constant(&"outline_size", type, UiTokens.OUTLINE_S)
+	for state: StringName in [&"normal", &"hover", &"disabled"]:
+		theme.set_stylebox(state, SELECTOR, WoodStyle.hole())
+	for state: StringName in [&"pressed", &"hover_pressed"]:
+		theme.set_stylebox(state, SELECTOR, WoodStyle.chosen())
+	for state: StringName in [&"grabber", &"grabber_highlight", &"grabber_disabled"]:
+		theme.set_icon(state, &"HSlider", WoodStyle.knob())
 
 
 static func _power_bar(theme: Theme) -> void:
