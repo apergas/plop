@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 1.0.1 (2026)
+
+- Con el design system v1.0.1.
+- Sin cambios en el juego: los archivos del design system conservan sus finales de línea (LF) también en Windows.
+
 ## 1.0.0 (2026)
 
 - Con el design system v1.0.0.
