@@ -10,7 +10,7 @@ El usuario diseñó cuatro evolutivos; se repartieron en cuatro versiones. La pr
 
 ### Legendarias (Coloso y Albor, niveles 9 y 10)
 
-Ya están hechas, con el arte nuevo, en la rama `arte-nuevo` (su 1.1.0). Lo de abajo es lo que se pensó antes.
+Se hicieron una vez, en la 1.1.0 de la rama `arte-nuevo`, borrada el 2027-01-02: habría que hacerlas de nuevo. Lo de abajo es lo que se pensó antes.
 
 - **Por decidir: el tamaño.** Siguiendo la escala, el nivel 10 mediría unos 4,4 m en un tarro de 6 m. Se propone romper la regla para ellas (del tamaño del Dragón o algo más, con su aspecto especial).
 - **Por decidir: cómo se consiguen.** El diseño propone fusionar 3 Dragones, que choca con la regla de pares. Se propone: dos Dragones forman el Coloso (ya no desaparecen), dos Colosos el Albor y dos Albores desaparecen con el bonus. Otra opción: que aparezcan raras veces como pieza que cae.
