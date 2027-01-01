@@ -42,7 +42,7 @@ Lo que se ha hecho y lo que queda por hacer en *¡Plop!*. Una fila por versión 
 | 0.7.0 · M-35 | El sonido se calla cuando no se está mirando el juego | hecho |
 | 0.7.0 · M-36 | La ventana del final sale 1 s después: se ve cómo se perdió | hecho |
 | 0.7.0 · M-37 | El error de Godot que salía a veces al usar Romper | hecho |
-| 0.7.1 · M-38 | El arte nuevo (1.0.0 a 1.2.0) sale de `develop` a la rama `arte-nuevo`; sus guardados siguen valiendo | hecho |
+| 0.7.1 · M-38 | El arte nuevo (1.0.0 a 1.2.0) sale de `develop` a la rama `arte-nuevo` (borrada el 2027-01-02); sus guardados siguen valiendo | hecho |
 | 0.7.2 · M-39 | La Seta, el Murciélago y el Lobo pierden sus habilidades (M-31) | hecho |
 | 1.0.0 · M-40 | El arte pintado de `arte-nuevo` (habitación, tarro, interfaz, icono y carga) sobre el juego de la 0.7.2, sin tocar cómo se juega ([spec](legacy/specs/2026-12-30-version-1-0-0-design.md)) | hecho |
 | 1.0.0 · M-41 | Las ocho criaturas pintadas, con la forma exacta de antes | hecho |
