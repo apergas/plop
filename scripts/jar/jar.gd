@@ -265,12 +265,15 @@ func _on_bumped(body: CreatureBody, strength: float) -> void:
 ## Out of the physics space at once (the frame may still have physics steps to run). Marked
 ## merged (out of play) first: the bodies it touched still list it until the next physics step, and
 ## the MergeWatcher must not pair it in this frame (a Romper tap is followed by this frame's
-## step()).
+## step()). The rest wake up: the engine puts a pile at rest to sleep and taking a body out does not
+## wake the ones lying on it, so they would stay in the air.
 func _remove(body: CreatureBody) -> void:
 	body.merged = true
 	_bodies.erase(body)
 	remove_child(body)
 	body.queue_free()
+	for other in _bodies:
+		other.sleeping = false
 
 
 ## body's figure, moved to the FusionFx where body is, upright and at its own size.

@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 1.0.2 (2027)
+
+- Con el design system v1.0.1.
+- Al usar Romper, las criaturas que estaban encima caen: antes podían quedarse flotando. También pasaba al desaparecer dos Dragones.
+
 ## 1.0.1 (2026)
 
 - Con el design system v1.0.1.
