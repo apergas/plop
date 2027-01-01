@@ -9,7 +9,8 @@ class_name TitleScreen extends Node
 ## or an OptionsWindow over the title; an options change is put into effect at once
 ## (DisplaySettings, the volumes) and saved. It plays the title's tune (MusicScore.TITLE) whenever
 ## it shows itself. Its piece AwayWatch silences the AudioDirector while the player is not looking at
-## the game. With --autoplay the Game starts at once (a new round)
+## the game, and its piece UpdateNotice offers the web's new version, if there is one, over the
+## buttons. With --autoplay the Game starts at once (a new round)
 ## and the run quits when it goes back to the title; with --autoplay-menu too, the title first
 ## shows itself, the album, the options and, with a round kept, the question of Jugar
 ## (_tour()), then starts the Game (resuming the kept round, if there is one). With --qa (on the
@@ -37,6 +38,7 @@ var _buttons: VBoxContainer
 var _window: ModalWindow
 ## The spacer under the buttons: as tall as it takes to lift them over the jar's floor.
 var _bottom: Control
+var _update: UpdateNotice
 var _game: Game
 var _qa: QaBridge
 var _autoplay := false
@@ -57,7 +59,7 @@ func _ready() -> void:
 	add_child(_audio)
 	_audio.set_volumes(_options.music_volume, _options.sfx_volume)
 	var away := AwayWatch.new()
-	away.away_changed.connect(_audio.set_away)
+	away.away_changed.connect(_on_away_changed)
 	add_child(away)
 	if RunFlags.qa():
 		_qa = QaBridge.new()
@@ -97,6 +99,7 @@ func _close_title() -> void:
 		_ui = null
 		_buttons = null
 		_bottom = null
+		_update = null
 
 
 func _fit() -> void:
@@ -131,10 +134,13 @@ func _build_menu() -> void:
 	root.add_child(column)
 	_centered(column, TITLE_TEXT, UiTheme.LOGO)
 	_centered(column, SUBTITLE_TEXT, UiTheme.LOGO_SUB)
-	var gap := Control.new()
+	var gap := CenterContainer.new()
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_child(gap)
+	_update = UpdateNotice.new()
+	_update.setup(_audio)
+	gap.add_child(_update)
 	_buttons = VBoxContainer.new()
 	_buttons.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_buttons.add_theme_constant_override(&"separation", UiTokens.SPACE_4)
@@ -207,6 +213,13 @@ func _open_options() -> void:
 	window.changed.connect(_on_options_changed)
 	window.closed.connect(_close_window)
 	_show_window(window)
+
+
+## The sound goes quiet while the player is away; back at the title, it looks for a new version.
+func _on_away_changed(away: bool) -> void:
+	_audio.set_away(away)
+	if _update and not away:
+		_update.check()
 
 
 ## Every change at once: the volume (with a tick to hear it), the theme, and the save.

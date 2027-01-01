@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 1.1.0 (2027)
+
+- Con el design system v1.0.1.
+- En la web, el título avisa cuando hay una versión nueva. Con «Actualizar», el juego se recarga ya actualizado, sin perder el récord, el álbum ni el tarro a medias. Lo mira al abrirlo y al volver a él.
+
 ## 1.0.2 (2027)
 
 - Con el design system v1.0.1.
